@@ -1,7 +1,7 @@
-# Build provenance of the current private guarded preview candidate
+# Indexed preview build provenance
 
-This package is an x86-64 Linux candidate, not a released artifact. A clean
-source-keyed release requires independent audit and exact package benchmark.
+This guide describes the Linux x86-64 AVX2 indexed preview build. It is separate
+from the raw-video binaries. Use the exact release hash for reproducing reported timings.
 
 ## Upstream and original build fingerprint
 - FFmpeg 9.1 source revision 74e4393595cf2b5857f0da925c4e0dd74ea306e5;
@@ -30,10 +30,10 @@ source-keyed release requires independent audit and exact package benchmark.
    SONAME files in bundle/lib; the file name is not reformatted.
 2. Build Rattle core artifacts from rattle/library/core/src/lib.rt with
    the official compiler: interface, codegen-interface and bodies;
-   then object -O3. Build app bodies from hosted-center-pyramid.rt against
+   then object -O3. Build app bodies from src/sparse-preview/kernel.rt against
    these interfaces, then app object -O3 including the core bodies.
    Generate imports for both app and core objects. The recorded downstream
-   source exactly uses guarded-bridge/avdecode_prefetch.c, avdecode.c and
+   source exactly uses src/sparse-preview/bridge/avdecode_prefetch.c, avdecode.c and
    avdecode.h, not former experimental conditionals.
 3. Compile the imports, avdecode_prefetch.c and included bridge with
    GCC -std=c11 -O2 -Wall -Wextra -Werror -DRVL_HOSTED_MOV_ONLY=1.
@@ -43,7 +43,7 @@ source-keyed release requires independent audit and exact package benchmark.
    Use the resulting image in official rattle link --unproved
    --foreign-stack 2097152 --crate-name app along with app/core objects
    to create bundle/bin/rvl-preview-core. This is not a formal proof.
-4. Compile rvl-preview-launcher-guarded.c using
+4. Compile src/sparse-preview/launcher.c using
    -std=c11 -O2 -Wall -Wextra -Werror into bundle/bin/rvl-preview.
    No external helper is invoked by the resulting packaged CLI.
 5. Verify SHA256SUMS, exact ELF requirements, complete source/distribution

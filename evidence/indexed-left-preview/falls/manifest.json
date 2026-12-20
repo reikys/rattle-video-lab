@@ -1,0 +1,81 @@
+{
+  "time_base": "1/12288",
+  "input_frames": 480,
+  "selected": [
+    {
+      "request": "21/100",
+      "index": 6,
+      "pts": 3072,
+      "time": "1/4",
+      "prior_keyframe_index": 0,
+      "prior_keyframe_pts": 0,
+      "decoded_sha256": "d17e5da1cdbadc2a5e536ade6d1c89aade3c7c63a291667ad1d21f2f2e54e739"
+    },
+    {
+      "request": "11/5",
+      "index": 53,
+      "pts": 27136,
+      "time": "53/24",
+      "prior_keyframe_index": 48,
+      "prior_keyframe_pts": 24576,
+      "decoded_sha256": "e658e5606d0a8b08d1347307d41d4fce91969e4a08a9a2ec3628d45c450037b1"
+    },
+    {
+      "request": "541/100",
+      "index": 130,
+      "pts": 66560,
+      "time": "65/12",
+      "prior_keyframe_index": 96,
+      "prior_keyframe_pts": 49152,
+      "decoded_sha256": "e83a26847f95c9cb1abed0a0dc1d8bbf5627c0af5ded671ba4d406178bdd7f73"
+    },
+    {
+      "request": "46/5",
+      "index": 221,
+      "pts": 113152,
+      "time": "221/24",
+      "prior_keyframe_index": 192,
+      "prior_keyframe_pts": 98304,
+      "decoded_sha256": "3d575fdd5d523e8cd791b2b41fcbfaeae72c7fe2f332518871f28836234e6498"
+    },
+    {
+      "request": "59/5",
+      "index": 284,
+      "pts": 145408,
+      "time": "71/6",
+      "prior_keyframe_index": 240,
+      "prior_keyframe_pts": 122880,
+      "decoded_sha256": "676df7ce2032b170b417ba4141ee5ac9be9e87e87b792950fe1e4828c3a2be8a"
+    },
+    {
+      "request": "801/50",
+      "index": 385,
+      "pts": 197120,
+      "time": "385/24",
+      "prior_keyframe_index": 384,
+      "prior_keyframe_pts": 196608,
+      "decoded_sha256": "8a8765ffe8d656884ce5efd407ecb9bf1e582429b905d862d7a402a6367a1bde"
+    },
+    {
+      "request": "92/5",
+      "index": 442,
+      "pts": 226304,
+      "time": "221/12",
+      "prior_keyframe_index": 432,
+      "prior_keyframe_pts": 221184,
+      "decoded_sha256": "6964570996947394a048ce64215b30a8f0518fa0c696ded5cce202ffbc248fd2"
+    }
+  ],
+  "keyframe_indices": [
+    0,
+    48,
+    96,
+    144,
+    192,
+    240,
+    288,
+    336,
+    384,
+    432
+  ]
+}

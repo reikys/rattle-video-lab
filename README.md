@@ -1,11 +1,13 @@
 # Rattle Video Lab
 
-**Indexed H.264 previews · Linux research alpha.** The alpha.7 benchmark
-extracted seven requested times at **1.40× and 1.59×** the speed of optimized
-FFmpeg 9.1 CLI on two progressive native-4K fixtures. The 1080p and 540p
-outputs and timestamps were identical. Use progressive video only; alpha.8
-rejects detected interlaced input and does not deinterlace.
-[Sparse-preview usage and limits](SPARSE-PREVIEW.md) · [Independent benchmark](BENCHMARK-SPARSE-PREVIEW.md).
+**4K LEFT H.264 indexed previews: 1.50–1.78× as fast as optimized FFmpeg 9.1 CLI**
+for the tested seven-time read-to-write workflow on three normalized camera
+clips. The unused Leopard check was **1.70×**. Every 1080p/540p pixel and
+presentation timestamp matched. [Benchmark, intervals and limits](BENCHMARK-INDEXED-LEFT.md).
+
+Use `--chroma left` for supported progressive LEFT BT.709 limited MP4.
+CENTER remains the default. The indexed preview does not deinterlace.
+[Sparse-preview usage and limits](SPARSE-PREVIEW.md).
 
 **Separate raw workflow.**
 
@@ -23,7 +25,13 @@ as JSON for automation.
 
 ## Benchmarks
 
-### alpha.7 benchmark: progressive indexed H.264 previews
+### alpha.9: 4K LEFT indexed H.264 previews
+
+![Paired file-to-file time for optimized FFmpeg 9.1 CLI and native Rattle LEFT previews](assets/indexed-left-preview.svg)
+
+[LEFT benchmark details](BENCHMARK-INDEXED-LEFT.md). These data are for the exact Linux package, not a standalone scaler or general H.264 conversion.
+
+### alpha.7 benchmark: progressive CENTER indexed H.264 previews
 
 ![Paired performance of the packaged sparse-preview workflow and optimized FFmpeg](assets/indexed-sparse-preview.svg)
 

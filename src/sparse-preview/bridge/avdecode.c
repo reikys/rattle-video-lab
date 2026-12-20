@@ -27,7 +27,7 @@ struct rvl_decoder {
     unsigned count;
     unsigned cap;
     int trace;
-    int allow_dual_4k;
+    int allow_dual_4k, preview_left;
     int trace_phases;
     uint64_t phase_start, open_ns, next_ns, demux_ns, output_syscall_ns, output_syscalls;
     uint64_t input_packets, next_calls;
@@ -119,6 +119,7 @@ int rvl_open(void)
     const char *path = getenv("RVL_INPUT");
     const char *dual = getenv("RVL_ALLOW_DUAL_4K");
     const char *mode = getenv("RVL_DECODE_THREAD_MODE");
+    const char *chroma = getenv("RVL_PREVIEW_CHROMA");
     int thread_type = 0;
     unsigned threads, trace, phases;
     const AVCodec *decoder = NULL;
@@ -156,6 +157,15 @@ int rvl_open(void)
         goto error;
     }
     d.allow_dual_4k = dual && !strcmp(dual, "1");
+    if (chroma && strcmp(chroma,"center") && strcmp(chroma,"left")) {
+        ret = AVERROR(EINVAL);
+        goto error;
+    }
+    d.preview_left = chroma && !strcmp(chroma,"left");
+    if (d.preview_left && !d.allow_dual_4k) {
+        ret = AVERROR(EINVAL);
+        goto error;
+    }
 #ifdef RVL_HOSTED_MOV_ONLY
     /* For candidate CLI validation, only accept local MOV/MP4 demuxing,
      * never HLS, playlists, or external MP4 file data references. */
@@ -240,6 +250,22 @@ error:
     return ret;
 }
 
+static int left_color_is_supported(const AVFrame *f, const AVCodecParameters *p,
+                                   const AVCodecContext *codec)
+{
+    /* The exact supported LEFT profile is bounded to the evidence.
+     * Require both explicit frame and container metadata and reject any
+     * contradictory codec declaration; unknown codec-only fields are allowed. */
+    return f->color_range==AVCOL_RANGE_MPEG && p->color_range==AVCOL_RANGE_MPEG &&
+           (codec->color_range==AVCOL_RANGE_MPEG || codec->color_range==AVCOL_RANGE_UNSPECIFIED) &&
+           f->colorspace==AVCOL_SPC_BT709 && p->color_space==AVCOL_SPC_BT709 &&
+           (codec->colorspace==AVCOL_SPC_BT709 || codec->colorspace==AVCOL_SPC_UNSPECIFIED) &&
+           f->color_primaries==AVCOL_PRI_BT709 && p->color_primaries==AVCOL_PRI_BT709 &&
+           (codec->color_primaries==AVCOL_PRI_BT709 || codec->color_primaries==AVCOL_PRI_UNSPECIFIED) &&
+           f->color_trc==AVCOL_TRC_BT709 && p->color_trc==AVCOL_TRC_BT709 &&
+           (codec->color_trc==AVCOL_TRC_BT709 || codec->color_trc==AVCOL_TRC_UNSPECIFIED);
+}
+
 static int check_planes(void)
 {
     AVFrame *f = d.frame;
@@ -251,17 +277,20 @@ static int check_planes(void)
         (d.allow_dual_4k && (f->flags & AV_FRAME_FLAG_INTERLACED)))
         return AVERROR_INVALIDDATA;
     if (f->width == 3840 && f->height == 2160) {
-        if (f->chroma_location != AVCHROMA_LOC_CENTER) {
-            const enum AVChromaLocation codec_location = d.codec->chroma_sample_location;
-            const enum AVChromaLocation stream_location =
-                d.format->streams[d.stream]->codecpar->chroma_location;
-            if (f->chroma_location != AVCHROMA_LOC_UNSPECIFIED ||
-                (codec_location != AVCHROMA_LOC_CENTER &&
-                 codec_location != AVCHROMA_LOC_UNSPECIFIED) ||
-                (stream_location != AVCHROMA_LOC_CENTER &&
-                 stream_location != AVCHROMA_LOC_UNSPECIFIED) ||
-                (codec_location != AVCHROMA_LOC_CENTER &&
-                 stream_location != AVCHROMA_LOC_CENTER))
+        const enum AVChromaLocation codec = d.codec->chroma_sample_location;
+        const AVCodecParameters *params = d.format->streams[d.stream]->codecpar;
+        const enum AVChromaLocation stream = params->chroma_location;
+        if (d.preview_left) {
+            if (f->chroma_location != AVCHROMA_LOC_LEFT || stream != AVCHROMA_LOC_LEFT ||
+                (codec != AVCHROMA_LOC_LEFT && codec != AVCHROMA_LOC_UNSPECIFIED) ||
+                !left_color_is_supported(f,params,d.codec))
+                return AVERROR_INVALIDDATA;
+        } else {
+            if ((codec != AVCHROMA_LOC_CENTER && codec != AVCHROMA_LOC_UNSPECIFIED) ||
+                (stream != AVCHROMA_LOC_CENTER && stream != AVCHROMA_LOC_UNSPECIFIED) ||
+                (f->chroma_location != AVCHROMA_LOC_CENTER &&
+                 (f->chroma_location != AVCHROMA_LOC_UNSPECIFIED ||
+                  (codec != AVCHROMA_LOC_CENTER && stream != AVCHROMA_LOC_CENTER))))
                 return AVERROR_INVALIDDATA;
         }
     }

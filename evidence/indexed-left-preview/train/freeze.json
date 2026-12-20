@@ -1,0 +1,25 @@
+{
+  "scope": "exact sealed mixed CLI, independent heldout LEFT; same frozen FFmpeg controls",
+  "cli_references": [
+    {
+      "name": "each4",
+      "lane": "each",
+      "decoders": 4,
+      "sws": 2,
+      "graph": 1
+    },
+    {
+      "name": "each3",
+      "lane": "each",
+      "decoders": 3,
+      "sws": 1,
+      "graph": 1
+    }
+  ],
+  "sha256": {
+    "ffmpeg": "bdde9eddd1ab9306841f5234677356d9847389987c0c6c4b37518e5acbf81854",
+    "ffprobe": "026397cbb06826b42acfaf121526b77b4b08645ef4dd394a43ac0d0b8233f5b1",
+    "package": "14f061ca7036cb2364f8cbe233e7732cef87c3fff1a9cb6f12e9d7065b8c4e17",
+    "private_core": "be63c1937b98e97616c2d90aa211c72027b896560f3c383be84ce7d4098529d7"
+  }
+}

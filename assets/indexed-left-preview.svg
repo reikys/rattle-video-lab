@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="637" viewBox="0 0 680 637" role="img" aria-labelledby="title desc">
+<title id="title">End-to-end latency for seven indexed 4K LEFT previews</title>
+<desc id="desc">Median seconds and paired 95% intervals. First row untouched; remaining rows are retests. FFmpeg is the fastest pre-registered exact CLI lane.</desc>
+<rect width="680" height="637" fill="#fff"/>
+<g font-family="Arial, Helvetica, Inter, Liberation Sans, DejaVu Sans, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="50.0" y="48.0" fill="#171717" font-size="33" font-weight="650" text-anchor="start">4K LEFT indexed previews</text>
+<text x="50.0" y="82.0" fill="#5E6462" font-size="22" font-weight="400" text-anchor="start">Seven frames · two outputs · matching pixels and PTS</text>
+<rect x="50.0" y="109.0" width="21.0" height="13.0" fill="#9D9F9B"/>
+<text x="82.0" y="122.0" fill="#171717" font-size="23" font-weight="400" text-anchor="start">Optimized FFmpeg 9.1 CLI</text>
+<rect x="373.0" y="109.0" width="21.0" height="13.0" fill="#1F6F5F"/>
+<text x="405.0" y="122.0" fill="#171717" font-size="23" font-weight="400" text-anchor="start">Rattle Video Lab</text>
+<line x1="50" y1="143" x2="630" y2="143" stroke="#E4E7E5" stroke-width="1"/>
+<text x="50.0" y="180.0" fill="#171717" font-size="25" font-weight="620" text-anchor="start">Leopard · untouched check</text>
+<rect x="50.0" y="192.0" width="365.3" height="21.0" fill="#9D9F9B"/>
+<text x="427.3" y="210.0" fill="#171717" font-size="23" font-weight="400" text-anchor="start">8.21 s</text>
+<rect x="50.0" y="222.0" width="221.1" height="21.0" fill="#1F6F5F"/>
+<text x="283.1" y="240.0" fill="#171717" font-size="23" font-weight="400" text-anchor="start">4.97 s</text>
+<text x="50.0" y="278.0" fill="#5E6462" font-size="22" font-weight="400" text-anchor="start">Paired ratio 1.70× (95% CI 1.61–1.76)</text>
+<line x1="50" y1="292" x2="630" y2="292" stroke="#E4E7E5" stroke-width="1"/>
+<text x="50.0" y="312.0" fill="#171717" font-size="25" font-weight="620" text-anchor="start">Jasper railway · retest</text>
+<rect x="50.0" y="324.0" width="245.8" height="21.0" fill="#9D9F9B"/>
+<text x="307.8" y="342.0" fill="#171717" font-size="23" font-weight="400" text-anchor="start">5.52 s</text>
+<rect x="50.0" y="354.0" width="162.2" height="21.0" fill="#1F6F5F"/>
+<text x="224.2" y="372.0" fill="#171717" font-size="23" font-weight="400" text-anchor="start">3.65 s</text>
+<text x="50.0" y="410.0" fill="#5E6462" font-size="22" font-weight="400" text-anchor="start">Paired ratio 1.50× (95% CI 1.31–1.65)</text>
+<line x1="50" y1="424" x2="630" y2="424" stroke="#E4E7E5" stroke-width="1"/>
+<text x="50.0" y="444.0" fill="#171717" font-size="25" font-weight="620" text-anchor="start">Athirapally Falls · retest</text>
+<rect x="50.0" y="456.0" width="229.8" height="21.0" fill="#9D9F9B"/>
+<text x="291.8" y="474.0" fill="#171717" font-size="23" font-weight="400" text-anchor="start">5.16 s</text>
+<rect x="50.0" y="486.0" width="133.7" height="21.0" fill="#1F6F5F"/>
+<text x="195.7" y="504.0" fill="#171717" font-size="23" font-weight="400" text-anchor="start">3.00 s</text>
+<text x="50.0" y="542.0" fill="#5E6462" font-size="22" font-weight="400" text-anchor="start">Paired ratio 1.78× (95% CI 1.66–1.82)</text>
+<line x1="50" y1="560" x2="630" y2="560" stroke="#E4E7E5" stroke-width="1"/>
+<text x="50.0" y="591.0" fill="#5E6462" font-size="22" font-weight="400" text-anchor="start">Median file-to-file time · lower is better</text>
+<text x="50.0" y="620.0" fill="#5E6462" font-size="22" font-weight="400" text-anchor="start">12 balanced pairs per clip · four logical CPUs</text>
+</g></svg>

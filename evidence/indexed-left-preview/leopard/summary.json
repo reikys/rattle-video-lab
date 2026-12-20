@@ -1,0 +1,43 @@
+{
+  "scope": "exact mixed archive; preregistered independent LEFT camera fixture",
+  "file_output_verified": true,
+  "paired_blocks": 12,
+  "lanes": {
+    "rattle": {
+      "wall_median_s": 4.969372795,
+      "wall_p95_s": 6.15693853035,
+      "cpu_median_s": 13.252884000000002,
+      "max_child_rss_median_kib": 194296.0
+    },
+    "each4": {
+      "wall_median_s": 8.2083334955,
+      "wall_p95_s": 9.5313021868,
+      "cpu_median_s": 17.1044115,
+      "max_child_rss_median_kib": 210508.0
+    },
+    "each3": {
+      "wall_median_s": 9.5155943485,
+      "wall_p95_s": 12.0911944065,
+      "cpu_median_s": 16.399549999999998,
+      "max_child_rss_median_kib": 178850.0
+    }
+  },
+  "comparisons": {
+    "each4": {
+      "paired_speedup": 1.6973469509700172,
+      "ci95": [
+        1.6120353013814457,
+        1.7554070080066455
+      ],
+      "screen_gate": true
+    },
+    "each3": {
+      "paired_speedup": 1.9407975889675155,
+      "ci95": [
+        1.8866469421981287,
+        2.1036634018002447
+      ],
+      "screen_gate": true
+    }
+  }
+}

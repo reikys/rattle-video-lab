@@ -40,7 +40,7 @@ static struct {
     pthread_mutex_t lock;
     pthread_cond_t changed;
     pthread_t producer;
-    int open, stopped, done, result, output_error, reported_thread_mode;
+    int open, stopped, done, result, output_error, reported_thread_mode, preview_left;
     unsigned head, count;
     int trace;
     uint64_t phase_start, consumer_wait_ns, consumer_write_ns, producer_backpressure_ns;
@@ -311,6 +311,7 @@ int rvl_open(void)
     n=preview_init();
     if(n<0){ (void)src_close(); return n; }
     q.reported_thread_mode=src_actual_thread_mode();
+    q.preview_left=d.preview_left;
     q.stopped=q.done=q.result=q.output_error=0;
     q.head=q.count=0;
     n=pthread_create(&q.producer,NULL,run_decoder,NULL);
@@ -322,6 +323,11 @@ int rvl_open(void)
 int rvl_actual_thread_mode(void)
 {
     return q.open ? q.reported_thread_mode : AVERROR(EINVAL);
+}
+
+int rvl_preview_chroma(void)
+{
+    return q.open ? q.preview_left : AVERROR(EINVAL);
 }
 
 int rvl_next(void)
