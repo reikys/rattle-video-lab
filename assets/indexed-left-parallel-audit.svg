@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 450" role="img" aria-labelledby="title desc">
+<title id="title">Alpha.9 versus bounded parallel FFmpeg</title>
+<desc id="desc">Paired end-to-end speed ratios and 95 percent intervals on two known clips. Exact video output and presentation timestamps match. One is equal speed.</desc>
+<rect width="500" height="450" fill="white"/>
+<g font-family="system-ui, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="24" y="44" font-size="26" fill="#171717" font-weight="650" text-anchor="start">Alpha.9 vs. parallel FFmpeg</text>
+<text x="24" y="74" font-size="17" fill="#5E6462" font-weight="400" text-anchor="start">Dual 1080p + 540p output · four logical CPUs</text>
+<text x="24" y="105" font-size="19" fill="#171717" font-weight="600" text-anchor="start">Paired speed ratio with 95% interval</text>
+<line x1="297.0" y1="140" x2="297.0" y2="351" stroke="#646B68" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="297.0" y="134" font-size="16" fill="#5E6462" font-weight="400" text-anchor="middle">Equal speed</text>
+<text x="24" y="160" font-size="19" fill="#171717" font-weight="650" text-anchor="start">Jasper railway</text>
+<text x="24" y="198" font-size="16" fill="#363B39" font-weight="400" text-anchor="start">2 jobs × 2 threads</text>
+<line x1="267.3868030871915" y1="193" x2="383.401325031935" y2="193" stroke="#1F6F5F" stroke-width="3"/>
+<line x1="267.3868030871915" y1="188" x2="267.3868030871915" y2="198" stroke="#1F6F5F" stroke-width="1.4"/>
+<line x1="383.401325031935" y1="188" x2="383.401325031935" y2="198" stroke="#1F6F5F" stroke-width="1.4"/>
+<circle cx="340.312" cy="193" r="5.0" fill="#1F6F5F"/>
+<text x="24" y="227" font-size="16" fill="#363B39" font-weight="400" text-anchor="start">4 jobs × 1 thread</text>
+<line x1="254.16493947510665" y1="222" x2="337.55632607494397" y2="222" stroke="#1F6F5F" stroke-width="3"/>
+<line x1="254.16493947510665" y1="217" x2="254.16493947510665" y2="227" stroke="#1F6F5F" stroke-width="1.4"/>
+<line x1="337.55632607494397" y1="217" x2="337.55632607494397" y2="227" stroke="#1F6F5F" stroke-width="1.4"/>
+<circle cx="304.956" cy="222" r="5.0" fill="#1F6F5F"/>
+<text x="24" y="263" font-size="19" fill="#171717" font-weight="650" text-anchor="start">Leopard at Mount Kenya</text>
+<text x="24" y="301" font-size="16" fill="#363B39" font-weight="400" text-anchor="start">2 jobs × 2 threads</text>
+<line x1="258.9061431918606" y1="296" x2="408.7259381826494" y2="296" stroke="#1F6F5F" stroke-width="3"/>
+<line x1="258.9061431918606" y1="291" x2="258.9061431918606" y2="301" stroke="#1F6F5F" stroke-width="1.4"/>
+<line x1="408.7259381826494" y1="291" x2="408.7259381826494" y2="301" stroke="#1F6F5F" stroke-width="1.4"/>
+<circle cx="399.303" cy="296" r="5.0" fill="#1F6F5F"/>
+<text x="24" y="330" font-size="16" fill="#363B39" font-weight="400" text-anchor="start">4 jobs × 1 thread</text>
+<line x1="208.64280481708187" y1="325" x2="416.0977307228673" y2="325" stroke="#1F6F5F" stroke-width="3"/>
+<line x1="208.64280481708187" y1="320" x2="208.64280481708187" y2="330" stroke="#1F6F5F" stroke-width="1.4"/>
+<line x1="416.0977307228673" y1="320" x2="416.0977307228673" y2="330" stroke="#1F6F5F" stroke-width="1.4"/>
+<circle cx="384.524" cy="325" r="5.0" fill="#1F6F5F"/>
+<line x1="183" y1="352" x2="468" y2="352" stroke="#A3AAA6" stroke-width="1"/>
+<line x1="183.0" y1="352" x2="183.0" y2="358" stroke="#A3AAA6" stroke-width="1"/>
+<text x="183.0" y="376" font-size="15" fill="#5E6462" font-weight="400" text-anchor="middle">0.8×</text>
+<line x1="240.0" y1="352" x2="240.0" y2="358" stroke="#A3AAA6" stroke-width="1"/>
+<text x="240.0" y="376" font-size="15" fill="#5E6462" font-weight="400" text-anchor="middle">0.9×</text>
+<line x1="297.0" y1="352" x2="297.0" y2="358" stroke="#A3AAA6" stroke-width="1"/>
+<text x="297.0" y="376" font-size="15" fill="#5E6462" font-weight="400" text-anchor="middle">1.0×</text>
+<line x1="354.0" y1="352" x2="354.0" y2="358" stroke="#A3AAA6" stroke-width="1"/>
+<text x="354.0" y="376" font-size="15" fill="#5E6462" font-weight="400" text-anchor="middle">1.1×</text>
+<line x1="410.99999999999994" y1="352" x2="410.99999999999994" y2="358" stroke="#A3AAA6" stroke-width="1"/>
+<text x="410.99999999999994" y="376" font-size="15" fill="#5E6462" font-weight="400" text-anchor="middle">1.2×</text>
+<line x1="468.0" y1="352" x2="468.0" y2="358" stroke="#A3AAA6" stroke-width="1"/>
+<text x="468.0" y="376" font-size="15" fill="#5E6462" font-weight="400" text-anchor="middle">1.3×</text>
+<text x="24" y="411" font-size="16" fill="#5E6462" font-weight="400" text-anchor="start">Right of equal speed favors alpha.9.</text>
+<text x="24" y="433" font-size="16" fill="#5E6462" font-weight="400" text-anchor="start">12 paired runs per clip; both outputs and PTS matched.</text>
+</g></svg>

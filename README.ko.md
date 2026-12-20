@@ -1,12 +1,15 @@
 # Rattle Video Lab
 
-**4K LEFT H.264 지정 시점 미리보기: 최적화한 FFmpeg 9.1 CLI 대비 1.50–1.78배.**
-실사 영상 세 편에서 7개 시점의 1080p·540p 출력과 타임스탬프가 모두 일치했습니다.
-튜닝에 쓰지 않은 표범 영상에서는 **1.70배**였습니다. [측정법과 적용 범위](BENCHMARK-INDEXED-LEFT.md)
+**4K LEFT H.264 영상의 지정 시점 7개에서 1080p·540p 미리보기를 함께 출력합니다.**
+alpha.9의 1.50–1.78배는 시점별 FFmpeg 9.1 명령을 한 번에 하나씩 실행한 기준입니다.
+같은 CPU에서 FFmpeg를 병렬로 실행한 재검증은 별도로 비교했습니다.
+픽셀과 타임스탬프는 일치했지만 두 영상 모두 병렬 FFmpeg 대비 속도 우위를 확인하지 못했습니다. [비교 조건·결과](BENCHMARK-INDEXED-LEFT.md)
 
 LEFT는 `--chroma left`로 선택합니다. 프로그레시브 4K BT.709 제한 범위 MP4만 지원합니다.
 기본값은 CENTER이며, 인터레이스 입력은 지원하지 않습니다. Linux x86-64 AVX2에서 검증했으며 macOS와 Windows는 미검증입니다.
 [실행법](SPARSE-PREVIEW.md)
+
+![alpha.9와 병렬 FFmpeg의 동일 CPU 예산 재검증](assets/indexed-left-parallel-audit.svg)
 
 **4K 원시 I420에서 1080p와 540p를 한 번에 출력합니다. 단일 논리 CPU에서 FFmpeg 9.1 대비 2.42–3.29배였습니다.**
 

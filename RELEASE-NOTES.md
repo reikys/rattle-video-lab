@@ -1,3 +1,12 @@
+## v0.1.0-alpha.9 · LEFT preview benchmark clarification
+
+- The original 1.50–1.78× result compares sequential FFmpeg 9.1 accurate seeks.
+- A later matched retest on the same four logical CPUs also evaluated bounded
+  parallel FFmpeg seeks. Both selected pixel outputs and PTS agreed, but
+  neither retest clip demonstrated a speed advantage over the faster parallel
+  control. See the [comparison and reproducible results](BENCHMARK-INDEXED-LEFT.md).
+- This is a documentation correction; the alpha.9 package and tag are unchanged.
+
 ## v0.1.0-alpha.6 · One-read 1080p and 540p from packed 4K CENTER I420
 
 ## v0.1.0-alpha.7 — indexed H.264 preview (Linux, experimental)
