@@ -1,6 +1,6 @@
 # Rebuild the Linux raw-frame alpha
 
-This guide builds only the **v0.1.0-alpha.3 raw-frame** command-line package.
+This guide builds only the **v0.1.0-alpha.4 raw-frame** command-line package.
 It does not include video decoding, audio, container timing, a web service,
 or an automatic release. FFmpeg, Git, and the Rattle compiler are not needed
 to run the completed package. Build and test on Linux x86-64-v3 (AVX2) with
@@ -39,12 +39,12 @@ synthetic raw frames. Neither the compiler nor the source archive is copied
 to the completed package.
 
 ```sh
-bash tools/build-raw-alpha3.sh ./rattle ./rattle-source.tar.gz ./dist-alpha3
-bash tools/check-raw-alpha3.sh ./dist-alpha3
+bash tools/build-raw-alpha4.sh ./rattle ./rattle-source.tar.gz ./dist-alpha4
+bash tools/check-raw-alpha4.sh ./dist-alpha4
 ```
 
 The build generates samples from formulas, runs the actual CLI commands with
-an empty tool search path, and verifies all four output checksums. The package
+an empty tool search path, and verifies four output checksums plus single-output byte parity with the half-size fan-out example. The package
 includes the generated input samples, project and upstream notices, provenance,
 and file checksums. To generate the same synthetic fixtures alone:
 
@@ -58,4 +58,4 @@ proof of application accuracy. The fixture hashes check results in this scope,
 not performance. See the packaged README for examples and filesystem
 requirements. The package does not produce or modify a Git tag or release.
 
-For the earlier Stage0 release, use the tag and build instructions from that release; the command above is for the official O3 raw preview.
+For earlier releases, check out the corresponding verified release tag and follow its own build instructions.

@@ -1,15 +1,26 @@
 # Rattle Video Lab
 
 **Raw video processing for AI agents.** Convert packed 8-bit I420 to NV12,
-apply an explicit full-range luma lookup table, or read one 4K stream and
-write full-size NV12 and half-size CENTER I420. The native Rattle engine
+apply an explicit full-range luma lookup table, resize packed 4K CENTER I420
+to 1080p, or produce full-resolution NV12 and half-size I420 in one read. The native Rattle engine
 handles the frames; it does not call FFmpeg.
 
 **Linux x86-64-v3 only (includes AVX2).** This is an official-toolchain O3
 prerelease, built from the pinned upstream source without an application
-proof. [Download Linux alpha.3](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.3) · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [한국어](README.ko.md)
+proof. [Download Linux alpha.4](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.4) · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [한국어](README.ko.md)
 
-![Raw luma gamma plus NV12, official-toolchain O3 candidate: Sintel 2.28× (paired 95% bootstrap interval 2.09–2.65); Flower 2.10× (1.73–2.22). 24 pairs per clip, one CPU, byte-identical outputs, no codec.](assets/raw-gamma-nv12.svg)
+**2.11× on real raw 4K→1080p footage vs pinned FFmpeg 9.1.**
+The alpha.4 package matched all bytes in 24 pairs (95% interval 1.04–2.54)
+on one logical AMD EPYC 7763 CPU. The earlier candidate measured 2.54× on
+the same fixture, as shown below. No compressed decoding or encoding.
+
+![Candidate study, raw 4K CENTER I420 to 1080p benchmark, independent footage 2.54×](assets/raw-center-box.svg)
+
+![True Cloud timelapse input and Rattle output frames, magnified pixel crops and a zero-difference map versus FFmpeg](assets/center-scale-proof.jpg)
+
+Frame excerpt: [Cloud timelapse](https://commons.wikimedia.org/wiki/File:Cloud_timelapse.webm)
+by John Fowler (away), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+The display shows normalized CENTER source and actual resized output with crops.
 
 ## Quick start
 
@@ -21,19 +32,20 @@ requires a writable filesystem supporting `O_TMPFILE` and `linkat`; fan-out
 requires `renameat2(RENAME_NOREPLACE)`. Raw stdout is streaming and not
 atomic: discard streamed bytes if the command fails.
 
-**Ask your agent:** “Run the three raw-video examples, check exit status and
-frame counts, then verify all four output checksums.”
+**Ask your agent:** “Run the raw-video examples. Check exit status and frame
+counts, verify the checksums, and compare the two 1080p I420 outputs.”
 
 ```sh
 ./bin/rattle-video-lab --input sample/sample-i420.yuv --output sample-output.nv12 --width 8 --height 4 --json
 ./bin/rattle-video-lab --input sample/sample-i420.yuv --output gamma-output.nv12 --width 8 --height 4 --luma-lut sample/gamma08.lut --range-full --json
+./bin/rattle-video-lab --input sample/sample-4k-i420.yuv --output half.i420 --width 3840 --height 2160 --box2-center --json
 ./bin/rattle-fanout --input sample/sample-4k-i420.yuv --output-dir fanout --chroma-center --json
 sha256sum -c sample/expected-output.sha256
+cmp half.i420 fanout/half-1920x1080.i420
 ```
 
-The first two commands return `status: "ok"` and `frames: 3`. The fan-out
-command returns `status: "ok"` and `frames: 2`, with full-resolution NV12
-and 1920×1080 I420. All four checksum lines returned `OK` in the staged
+The first two commands report 3 frames; the last two report 2.
+The standalone resize and fan-out half-size output match byte for byte. All four checksum lines returned `OK` in the staged
 candidate. The Luma LUT changes only full-range luma code values; it is not
 a color-managed transfer. Check the process exit code before trusting JSON.
 If report delivery fails (exit 7), verify the destination before retrying.
@@ -50,6 +62,26 @@ one sample run, not a benchmark.
 ![First frame from the verified bundled 8×4 synthetic sample: gray luma tiles before and after the gamma LUT. The highlighted code value changes from 53 to 73.](assets/gamma-sample.svg)
 
 ## Benchmarks
+
+### Resize packed 4K CENTER I420 to 1080p
+
+On the independent *Cloud timelapse* fixture, the Linux v0.1.0-alpha.4
+candidate wrote the same 1080p I420 bytes as pinned FFmpeg 9.1 with a paired
+median speed ratio of **2.54× (95% interval 2.26–2.69)**. This is the
+**raw 4K→1080p CENTER resize** only: read packed 8-bit I420, apply a 2×2 box
+filter, and close one packed I420 output. It does not measure or support
+H.264 decoding in this mode, and is separate from the NV12 and gamma tests.
+
+```sh
+./bin/rattle-video-lab --box2-center --width 3840 --height 2160 \
+  --input input-3840x2160-center.i420 --output output-1920x1080-center.i420 --json
+```
+
+Use a new output filename. Supply already CENTER-sited, tightly packed raw
+I420; the flag selects the fixed-size raw mode and does not check or convert
+chroma siting. The candidate was built with the official Rattle toolchain at
+O3, without application proof. [Benchmark protocol, data and credits](BENCHMARK-RAW-CENTER.md)
+
 
 **Measured task:** numeric luma gamma 0.8 plus I420→NV12 layout conversion,
 from warm packed raw-file read through output close on cloud disk. Each
@@ -83,6 +115,8 @@ The candidate was built using the official from-source Rattle bootstrap at
 `3237c1496bb7566637d2bacf51c67d8c984d4e56`, optimized O3, **unproved app**.
 The bundle records compiler and source digests in `BUILD-PROVENANCE.txt`.
 [Benchmark protocol, fixture hashes, and fresh measurement commands](BENCHMARKS.md#measure-again-on-linux)
+
+![Raw luma gamma plus NV12, official-toolchain O3 candidate: Sintel 2.28× (paired 95% bootstrap interval 2.09–2.65); Flower 2.10× (1.73–2.22). 24 pairs per clip, one CPU, byte-identical outputs, no codec.](assets/raw-gamma-nv12.svg)
 
 ### Plain I420 → NV12, without a lookup table
 
