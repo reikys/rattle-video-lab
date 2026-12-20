@@ -1,14 +1,9 @@
 # Rattle Video Lab
 
-**4K LEFT H.264 previews at seven requested times, with both 1080p and 540p outputs.**
-The alpha.9 release measured 1.50–1.78× against sequential accurate-seek
-FFmpeg 9.1 CLI commands; this is not a general FFmpeg speed claim.
-A same-CPU benchmark also tests bounded parallel FFmpeg jobs, with the same
-pixels and presentation timestamps. Neither clip established a speed advantage over bounded parallel FFmpeg. [Both benchmark protocols and results](BENCHMARK-INDEXED-LEFT.md).
+**1.41× vs. tested parallel FFmpeg 9.1 for seven 4K LEFT preview times.**
+The alpha.10 package writes both 1080p and 540p raw frames plus exact PTS. On the preselected Ohio Falls Bridge clip, the paired ratio was **1.41×** (95% interval 1.37–1.51); median time was **2.83 s vs. 4.14 s** on the same four logical CPUs. Both pixel outputs and PTS matched. The known railway and leopard retests were **1.24×** and **1.34×**. This is a scoped read-to-write workflow, not a general FFmpeg claim. [Benchmarks and reproduction](BENCHMARK-POOL-ALPHA10.md).
 
-Use `--chroma left` for supported progressive LEFT BT.709 limited MP4.
-CENTER remains the default. The indexed preview does not deinterlace.
-[Sparse-preview usage and limits](SPARSE-PREVIEW.md).
+Use `--parallel 4 --chroma left` for the measured path. Use `--outputs 1080` when you only need 1080p (not the measured two-output path). Default behaviour is unchanged. [Supported Linux inputs and commands](SPARSE-PREVIEW.md).
 
 **Separate raw workflow.**
 
@@ -25,6 +20,12 @@ as JSON for automation.
 [Published Linux downloads](https://github.com/reikys/rattle-video-lab/releases) · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [한국어](README.ko.md)
 
 ## Benchmarks
+
+### alpha.10: native parallel indexed previews
+
+![Paired speed against tested parallel FFmpeg on four logical CPUs](assets/pool-alpha10-parallel.svg)
+
+[Benchmark and exact reproduction](BENCHMARK-POOL-ALPHA10.md).
 
 ### alpha.9: 4K LEFT indexed H.264 previews
 

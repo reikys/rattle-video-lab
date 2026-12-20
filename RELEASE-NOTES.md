@@ -1,3 +1,9 @@
+## v0.1.0-alpha.10 · Bounded parallel 4K indexed previews
+
+- Adds opt-in `--parallel 4` with checked IDR grouping, isolated decoding workers, and native Rattle slot writes. `--outputs 1080` selects a single 1080p output; existing default behavior remains.
+- The exact Linux package demonstrated 1.41× (95% interval 1.37–1.51) on the preselected Ohio Falls Bridge clip vs. the faster tested parallel FFmpeg 9.1 configuration under four logical CPUs. Seven times, two raw outputs, exact bytes and PTS. See [the paired raw evidence](BENCHMARK-POOL-ALPHA10.md).
+- This is Linux x86-64 AVX2 only, on trusted local immutable media. No transcoding or unverified platform claims.
+
 ## v0.1.0-alpha.9 · LEFT preview benchmark clarification
 
 - The original 1.50–1.78× result compares sequential FFmpeg 9.1 accurate seeks.

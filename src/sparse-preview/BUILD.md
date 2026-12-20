@@ -1,9 +1,14 @@
-# Indexed preview build provenance
+# Linux indexed preview build
 
-This guide describes the Linux x86-64 AVX2 indexed preview build. It is separate
-from the raw-video binaries. Use the exact release hash for reproducing reported timings.
+The release candidate targets Linux x86-64 AVX2 and glibc >=2.35. Parallel
+mode needs /proc and close_range support. Use FFmpeg 9.1 revision
+74e4393595cf2b5857f0da925c4e0dd74ea306e5 (configured generated headers and
+matching packaged shared libraries) and native Rattle compiler revision
+3237c1496bb7566637d2bacf51c67d8c984d4e56. Do not mix library versions.
+The independent Rattle resize path uses O3 unproved specialization.
 
-## Upstream and original build fingerprint
+## Pinned upstream fingerprints
+
 - FFmpeg 9.1 source revision 74e4393595cf2b5857f0da925c4e0dd74ea306e5;
   pinned upstream source archive SHA256
   4ae3618b0d38a14bb8f86a6b90de63c4b6b55d4de8e812a4900d07d2188b54de.
@@ -23,36 +28,37 @@ from the raw-video binaries. Use the exact release hash for reproducing reported
   measured glibc up to 2.35 across the bundle; existing execution
   proof is the recorded Linux environment only. Core requires AVX2.
 
-## Rebuild the launcher and genuine Rattle program
-1. In a clean build tree, materialize both exact upstream sources and make
-   the matching shared FFmpeg libraries from the corresponding archive
-   BUILD.md. Use generated FFmpeg headers from that pin. Preserve library
-   SONAME files in bundle/lib; the file name is not reformatted.
-2. Build Rattle core artifacts from rattle/library/core/src/lib.rt with
-   the official compiler: interface, codegen-interface and bodies;
-   then object -O3. Build app bodies from src/sparse-preview/kernel.rt against
-   these interfaces, then app object -O3 including the core bodies.
-   Generate imports for both app and core objects. The recorded downstream
-   source exactly uses src/sparse-preview/bridge/avdecode_prefetch.c, avdecode.c and
-   avdecode.h, not former experimental conditionals.
-3. Compile the imports, avdecode_prefetch.c and included bridge with
-   GCC -std=c11 -O2 -Wall -Wextra -Werror -DRVL_HOSTED_MOV_ONLY=1.
-   Include generated and pinned source headers, dynamically link
-   libavformat.so.63, libavcodec.so.63, libavutil.so.61, libm and pthread.
-   Match the original RPATH of $ORIGIN/../lib using --disable-new-dtags.
-   Use the resulting image in official rattle link --unproved
-   --foreign-stack 2097152 --crate-name app along with app/core objects
-   to create bundle/bin/rvl-preview-core. This is not a formal proof.
-4. Compile src/sparse-preview/launcher.c using
-   -std=c11 -O2 -Wall -Wextra -Werror into bundle/bin/rvl-preview.
-   No external helper is invoked by the resulting packaged CLI.
-5. Verify SHA256SUMS, exact ELF requirements, complete source/distribution
-   notices and replacement-compatible local dynamic libs. Retest real
-   commands in a clean extract, malformed/unsupported admission, output
-   mutation and cancellation, and repeat the frozen native comparison
-   on this same archive rather than transferring previous prototype numbers.
 
-The proof-only alternate Libav source patch adds a fixed diagnostic marker.
-It was locally loaded in a copied archive with the unchanged launcher and
-core; exact bytes and timestamps matched. Do not include the alternate
-binary or patch in the distributed default runtime.
+## Rebuild the Rattle core and launcher
+
+Generate the matching Rattle core interfaces and object from the pinned
+upstream core library. Compile our kernel bodies with those interfaces,
+`rattle object -O3`, and `rattle imports` using the resulting kernel and pinned
+core object. The worker holds the native Rattle resize kernel and a small
+FFmpeg MOV/H.264 integration using pinned file-descriptor IO. The launcher
+and scanner are C, not Python wrappers. FFmpeg's CLI is only a separate
+benchmark reference.
+
+From `src/sparse-preview`, build the compiled parent:
+
+    cc -std=c11 -O2 -Wall -Wextra -Werror launcher.c native-gop-*.c -o rvl-preview
+
+Use the exact generated/pinned FFmpeg source headers. Link the imported
+objects, `bridge/avdecode_prefetch.c` (which includes `bridge/avdecode.c`)
+and `bridge/native-positioned-write.c` before official
+`rattle link --unproved --foreign-stack 2097152 --crate-name app`.
+Use matching `libavformat.so.63`, `libavcodec.so.63`, `libavutil.so.61`,
+`libm` and pthread. Build the helper from `index.c`. Both have the runtime
+search path `$ORIGIN/../lib`. The worker also links
+`bridge/native-positioned-write.c`. Name the scanner `rvl-preview-index` and
+the Rattle worker `rvl-preview-core`. The helper links the controlled local
+MOV/MP4 scan and never launches FFmpeg's CLI. Lay out `bin/` next to `lib/`
+inside the extracted verified package.
+
+Use trusted installed binaries and libraries and trusted immutable local
+progressive files. The output directory must be new under a trusted writable
+parent that supports directory fsync and no-replace rename. Default dual and
+strict CENTER/LEFT scopes are unchanged; `--parallel 4` and `--outputs 1080`
+are explicit choices. Check `--help`, bundled samples and `SHA256SUMS` for
+the exact archived Linux build. Synthetic sample data do not support speed
+claims. See the matching third-party notices and FFmpeg LGPL source archive.

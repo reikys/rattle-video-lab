@@ -18,6 +18,7 @@
 #include <sys/syscall.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#include "native-gop-command.h"
 
 #ifndef RENAME_NOREPLACE
 #define RENAME_NOREPLACE (1U)
@@ -206,34 +207,41 @@ static int pts_manifest(int trace,int out,int count)
 int main(int argc,char **argv)
 {
     if(argc==2&&!strcmp(argv[1],"--help")){
-        puts("rvl-preview --input FILE --times NUM/DEN[,NUM/DEN] --output-dir NEW_DIRECTORY [--chroma center|left]");
+        puts("rvl-preview --input FILE --times NUM/DEN[,NUM/DEN] --output-dir NEW_DIRECTORY [--chroma center|left] [--outputs 1080|dual] [--parallel 4]");
         puts("Linux AVX2 preview for progressive 4K H.264 MP4; CENTER is default, LEFT requires --chroma left and explicit BT.709 limited range. No chroma conversion.");
         return 0;
     }
     if(argc==2&&!strcmp(argv[1],"--version")){
-        puts("rvl-preview 0.1.0-alpha.9 (Linux indexed preview CLI)");
+        puts("rvl-preview 0.1.0-alpha.10 (Linux indexed preview CLI)");
         return 0;
     }
-    const char *source=NULL,*times=NULL,*dest=NULL,*chroma=NULL;
-    if(argc!=7&&argc!=9)return err("arguments");
+    const char *source=NULL,*times=NULL,*dest=NULL,*chroma=NULL,*outputs=NULL,*parallel=NULL;
+    if(argc!=7&&argc!=9&&argc!=11&&argc!=13)return err("arguments");
     for(int i=1;i<argc;i+=2){
         if(!strcmp(argv[i],"--input")&&!source)source=argv[i+1];
         else if(!strcmp(argv[i],"--times")&&!times)times=argv[i+1];
         else if(!strcmp(argv[i],"--output-dir")&&!dest)dest=argv[i+1];
         else if(!strcmp(argv[i],"--chroma")&&!chroma)chroma=argv[i+1];
+        else if(!strcmp(argv[i],"--outputs")&&!outputs)outputs=argv[i+1];
+        else if(!strcmp(argv[i],"--parallel")&&!parallel)parallel=argv[i+1];
         else return err("arguments");
     }
     if(chroma&&strcmp(chroma,"center")&&strcmp(chroma,"left"))return err("arguments");
+    if(outputs&&strcmp(outputs,"dual")&&strcmp(outputs,"1080"))return err("arguments");
+    if(parallel&&strcmp(parallel,"4"))return err("arguments");
+    const int single=outputs&&!strcmp(outputs,"1080");
     const char *decode_threads=chroma&&!strcmp(chroma,"left")?"4":"3";
     int count=parse_times(times);
     if(!source||!dest||!*dest||!count||strlen(dest)>=PATH_MAX)return err("arguments");
-    char bin[PATH_MAX],path[PATH_MAX],stage[64]="";
+    char bin[PATH_MAX],index[PATH_MAX],path[PATH_MAX],stage[64]="";
     ssize_t n=readlink("/proc/self/exe",bin,sizeof(bin)-1);
     if(n<=0||n>=(ssize_t)sizeof(bin)-1)return err("runtime_path");
     bin[n]='\0';char *s=strrchr(bin,'/');
     if(!s)return err("runtime_path");
     *(s+1)='\0';
     if(strlen(bin)+sizeof("rvl-preview-core")>=sizeof(bin))return err("runtime_path");
+    if(strlen(bin)+sizeof("rvl-preview-index")>=sizeof(index))return err("runtime_path");
+    strcpy(index,bin);strcat(index,"rvl-preview-index");
     strcat(bin,"rvl-preview-core");
     strcpy(path,dest); s=strrchr(path,'/');
     const char *name=s?s+1:path;
@@ -265,14 +273,28 @@ int main(int argc,char **argv)
     }
     if(interrupted){why="cancelled";goto done;}
     if(flock(fd,LOCK_SH|LOCK_NB)<0){why="input_busy";goto done;}
-    input_before=st;
+    if(fstat(fd,&input_before)<0 || input_before.st_dev!=st.st_dev || input_before.st_ino!=st.st_ino ||
+       !S_ISREG(input_before.st_mode) || input_before.st_size<=0 ||
+       input_before.st_size>INT64_C(1073741824)){
+        why="input_changed";goto done;
+    }
     if(stage_name(stage,dir)<0){why="staging";goto done;}
     staged=1;
     stage_fd=dup_high(openat(dir,stage,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC));
     if(stage_fd<0){why="staging";goto done;}
-    high=make_file(stage_fd,"out.1080");low=make_file(stage_fd,"out.540");
+    high=make_file(stage_fd,"out.1080");
+    if(!single)low=make_file(stage_fd,"out.540");
     trace=make_file(stage_fd,"trace.tmp");j=make_file(stage_fd,"pts.json");
-    if(high<0||low<0||trace<0||j<0){why="output_access";goto done;}
+    if(high<0||(!single&&low<0)||trace<0||j<0){why="output_access";goto done;}
+    if(parallel){
+        int pool=rvl_pool_write(index,bin,times,stage_fd,fd,high,low,j,
+                                chroma&&!strcmp(chroma,"left"),!single,&interrupted);
+        if(pool<0){
+            why=interrupted?"cancelled":pool==-ETIMEDOUT?"worker_timeout":pool==-EFBIG?"worker_log_limit":"pool_validation";
+            goto done;
+        }
+        goto validate_output;
+    }
     sigset_t mask,original;
     sigemptyset(&mask);sigaddset(&mask,SIGINT);sigaddset(&mask,SIGTERM);
     if(sigprocmask(SIG_BLOCK,&mask,&original)<0){why="signal_setup";goto done;}
@@ -293,10 +315,12 @@ int main(int argc,char **argv)
         signal(SIGINT,SIG_DFL);signal(SIGTERM,SIG_DFL);
         if(prctl(PR_SET_PDEATHSIG,SIGTERM) || getppid()!=parent_pid)_exit(127);
         sigprocmask(SIG_SETMASK,&original,NULL);
-        if(child_budget()||dup2(fd,3)<0||dup2(high,1)<0||dup2(low,4)<0||dup2(pipe_out,2)<0||
+        if(single)close(4);
+        if(child_budget()||dup2(fd,3)<0||dup2(high,1)<0||(!single&&dup2(low,4)<0)||dup2(pipe_out,2)<0||
            clearenv()||setenv("LC_ALL","C",1)||setenv("RVL_INPUT","/proc/self/fd/3",1)||
            setenv("RVL_ALLOW_DUAL_4K","1",1)||setenv("RVL_MAX_FRAMES","600",1)||
            setenv("RVL_PREVIEW_CHROMA",chroma?chroma:"center",1)||
+           setenv("RVL_PREVIEW_OUTPUT",single?"1080":"dual",1)||
            setenv("RVL_DECODE_THREADS",decode_threads,1)||setenv("RVL_DECODE_THREAD_MODE","hybrid",1)||
            setenv("RVL_PREVIEW_INDEX_SELF","1",1)||setenv("RVL_PREVIEW_TRACE","1",1)||
            setenv("RVL_PREVIEW_TIMES",times,1))_exit(127);
@@ -322,12 +346,13 @@ int main(int argc,char **argv)
       case 127:why="worker_setup";goto done;
       default:why="worker_failed";goto done;
     }
+validate_output:;
     struct stat a,b;
-    if(fstat(high,&a)<0||fstat(low,&b)<0||a.st_size!=(off_t)count*3110400||
-       b.st_size!=(off_t)count*777600||pts_manifest(trace,j,count)<0){
+    if(fstat(high,&a)<0||a.st_size!=(off_t)count*3110400||
+       (!single&&(fstat(low,&b)<0||b.st_size!=(off_t)count*777600))||(!parallel&&pts_manifest(trace,j,count)<0)){
         why="output_validation";goto done;
     }
-    if(unlinkat(stage_fd,"trace.tmp",0)<0||fsync(high)||fsync(low)||fsync(j)||fsync(stage_fd)){
+    if(unlinkat(stage_fd,"trace.tmp",0)<0||fsync(high)||(!single&&fsync(low))||fsync(j)||fsync(stage_fd)){
         why="output_sync";goto done;
     }
     if(fstat(fd,&st)<0 || st.st_dev!=input_before.st_dev || st.st_ino!=input_before.st_ino ||
@@ -355,7 +380,8 @@ done:
     for(size_t i=0;i<sizeof(fds)/sizeof(fds[0]);i++)if(fds[i]>=0)close(fds[i]);
     if(result)return err(why);
     signal(SIGPIPE,SIG_IGN);
-    if(printf("{\"ok\":true,\"frames\":%d,\"files\":[\"out.1080\",\"out.540\",\"pts.json\"]}\n",count)<0||
+    const char *files=single?"\"out.1080\",\"pts.json\"":"\"out.1080\",\"out.540\",\"pts.json\"";
+    if(printf("{\"ok\":true,\"frames\":%d,\"files\":[%s]}\n",count,files)<0||
        fflush(stdout)==EOF){
         fprintf(stderr,"{\"ok\":false,\"error\":\"report_delivery\",\"output_committed\":true}\n");
         return 3;

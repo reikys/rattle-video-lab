@@ -1,3 +1,4 @@
+#define _GNU_SOURCE
 /* Private experiment only. Codec/demux remain owned by one dedicated thread.
  * A two-slot queue transfers checked AVFrame references, never pixel copies.
  * No application/release default changes; use a separate research link target.
@@ -297,6 +298,69 @@ static void *run_decoder(void *unused)
     return NULL;
 }
 
+/* Private positioned-output mode: one child owns only validated, disjoint
+ * request slots provided by its parent. Never enabled by the shipped launcher. */
+#include <fcntl.h>
+#include <sys/stat.h>
+#include "native-positioned-write.h"
+enum { MAX_SLOTS=32 };
+static const uint64_t slot_bytes[2]={UINT64_C(3110400),UINT64_C(777600)};
+static struct {
+    int active, low, last;
+    unsigned count, next, slot[MAX_SLOTS];
+    uint64_t wrote[2];
+} slotout;
+int rvl_preview_output_mode(void);
+static int slot_fd(int fd,uint64_t bytes,unsigned greatest,struct stat *st)
+{
+    int flags=fcntl(fd,F_GETFL);
+    if(flags<0 || (flags&O_PATH) || (flags&O_ACCMODE)==O_RDONLY || (flags&O_APPEND) ||
+       fstat(fd,st)<0 || !S_ISREG(st->st_mode) ||
+       st->st_size<0 || (uint64_t)st->st_size%bytes ||
+       (uint64_t)st->st_size/bytes>MAX_SLOTS || (uint64_t)st->st_size/bytes<=greatest)
+        return AVERROR(EINVAL);
+    return 0;
+}
+static int slot_init(void)
+{
+    memset(&slotout,0,sizeof(slotout));
+    const char *s=getenv("RVL_SLOT_ORDER");
+    if(!s)return 0;
+    const int mode=rvl_preview_output_mode();
+    if(mode<0 || !preview.indexed || preview.selfscan)return AVERROR(EINVAL);
+    slotout.low=mode==0;
+    while(*s){
+        int64_t n=0;
+        if(slotout.count>=MAX_SLOTS || decimal(&s,0,&n)<0 || n<0 || n>=MAX_SLOTS ||
+           (slotout.count && n<=slotout.slot[slotout.count-1]))return AVERROR(EINVAL);
+        slotout.slot[slotout.count++]=(unsigned)n;
+        if(!*s)break;
+        if(*s++!=',' || !*s)return AVERROR(EINVAL);
+    }
+    if(!slotout.count || slotout.count!=preview.count)return AVERROR(EINVAL);
+    const unsigned greatest=slotout.slot[slotout.count-1];
+    const char *input=getenv("RVL_INPUT");
+    if(!input)input="/media/input.mp4";
+    struct stat st[2], srcst;
+    if(stat(input,&srcst)<0 || !S_ISREG(srcst.st_mode))return AVERROR(EINVAL);
+    if(slot_fd(1,slot_bytes[0],greatest,&st[0])<0 ||
+       (slotout.low && (slot_fd(4,slot_bytes[1],greatest,&st[1])<0 ||
+          (st[0].st_dev==st[1].st_dev && st[0].st_ino==st[1].st_ino) ||
+          (uint64_t)st[0].st_size/slot_bytes[0]!=(uint64_t)st[1].st_size/slot_bytes[1])))
+        return AVERROR(EINVAL);
+    if((st[0].st_dev==srcst.st_dev && st[0].st_ino==srcst.st_ino) ||
+       (slotout.low && (st[1].st_dev==srcst.st_dev && st[1].st_ino==srcst.st_ino)))
+        return AVERROR(EINVAL);
+    slotout.active=1;
+    return 0;
+}
+static int slot_complete(void)
+{
+    if(!slotout.active || !slotout.last)return 1;
+    return slotout.wrote[0]==slot_bytes[0] &&
+        (!slotout.low || slotout.wrote[1]==slot_bytes[1]);
+}
+
 int rvl_open(void)
 {
     if (q.open) return AVERROR(EBUSY);
@@ -309,6 +373,7 @@ int rvl_open(void)
     int n=src_open();
     if (n!=0) return n;
     n=preview_init();
+    if(n==0)n=slot_init();
     if(n<0){ (void)src_close(); return n; }
     q.reported_thread_mode=src_actual_thread_mode();
     q.preview_left=d.preview_left;
@@ -325,6 +390,15 @@ int rvl_actual_thread_mode(void)
     return q.open ? q.reported_thread_mode : AVERROR(EINVAL);
 }
 
+/* Private worker preset; not a user environment override in alpha.9. */
+int rvl_preview_output_mode(void)
+{
+    const char *s=getenv("RVL_PREVIEW_OUTPUT");
+    if(!s || !strcmp(s,"dual"))return 0;
+    if(!strcmp(s,"1080"))return 1;
+    return -1;
+}
+
 int rvl_preview_chroma(void)
 {
     return q.open ? q.preview_left : AVERROR(EINVAL);
@@ -334,6 +408,7 @@ int rvl_next(void)
 {
     if (!q.open) return AVERROR(EINVAL);
     if (q.output_error) return q.output_error;
+    if(!slot_complete())return q.output_error=AVERROR(EIO);
     av_frame_free(&q.current.frame);
     pthread_mutex_lock(&q.lock);
     while (!q.count && !q.done) {
@@ -352,6 +427,16 @@ int rvl_next(void)
         value=1;
     }
     pthread_mutex_unlock(&q.lock);
+    if(slotout.active){
+        if(value==1){
+            if(slotout.next>=slotout.count)return q.output_error=AVERROR(EOVERFLOW);
+            slotout.last=1;
+            slotout.next++;
+            slotout.wrote[0]=slotout.wrote[1]=0;
+        }else if(value==0 && slotout.next!=slotout.count){
+            return q.output_error=AVERROR(EIO);
+        }
+    }
     return value;
 }
 
@@ -371,6 +456,8 @@ int rvl_close(void)
     const int trace_phase=d.trace_phases;
     int n=src_close();
     int result=q.output_error ? q.output_error : (q.result ? q.result : n);
+    if(!result && slotout.active && (slotout.next!=slotout.count || !slot_complete()))
+        result=AVERROR(EIO);
     if (trace_phase || q.trace)
         fprintf(stderr,"RVL_PREVIEW_INDEX anchors_verified=%u seek_calls=%u decoded_frames=%u indexed=%u\n",
             anchors_verified,seek_calls,decoded_frames,preview.indexed);
@@ -401,6 +488,18 @@ int rvl_write_fd(uint32_t fd,const uint8_t *bytes,size_t length)
         return q.output_error=AVERROR(EINVAL);
     if (length>UINTPTR_MAX-(uintptr_t)bytes)
         return q.output_error=AVERROR(EOVERFLOW);
+    if(slotout.active){
+        const unsigned lane=fd==STDOUT_FILENO?0:1;
+        if(!slotout.last || !slotout.next || (lane && !slotout.low) ||
+           slotout.wrote[lane]>slot_bytes[lane] || length>slot_bytes[lane]-slotout.wrote[lane])return q.output_error=AVERROR(EOVERFLOW);
+        const uint64_t pos=slot_bytes[lane]*slotout.slot[slotout.next-1]+slotout.wrote[lane];
+        const uint64_t begin=sample_time();
+        const int rc=rvl_pwrite_exact_at((int)fd,bytes,length,pos);
+        if(q.trace){q.consumer_write_ns+=interval(begin);++q.out_syscalls;}
+        if(rc<0)return q.output_error=rc;
+        slotout.wrote[lane]+=length;
+        return 0;
+    }
     while (length) {
         size_t request=length>(size_t)SSIZE_MAX?(size_t)SSIZE_MAX:length;
         uint64_t begin=sample_time();
@@ -425,6 +524,13 @@ int rvl_write_rows_fd(uint32_t fd,const uint8_t *p,size_t stride,size_t cols,siz
         (rows-1)*stride+cols>UINTPTR_MAX-(uintptr_t)p)
         return q.output_error=AVERROR(EOVERFLOW);
     if (stride==cols) return rvl_write_fd(fd,p,rows*cols);
+    if(slotout.active){
+        for(size_t row=0;row<rows;row++){
+            const int rc=rvl_write_fd(fd,p+row*stride,cols);
+            if(rc<0)return rc;
+        }
+        return 0;
+    }
     for (size_t row=0;row<rows;) {
         struct iovec spans[16];
         int count=0;
