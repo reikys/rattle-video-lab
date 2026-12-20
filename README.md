@@ -1,8 +1,10 @@
 # Rattle Video Lab
 
-**Indexed H.264 previews · Linux research alpha.** Extract seven requested
-times at **1.40× and 1.59×** the speed of optimized FFmpeg 9.1 CLI on two
-native-4K fixtures, with byte-identical 1080p and 540p frames and timestamps.
+**Indexed H.264 previews · Linux research alpha.** The alpha.7 benchmark
+extracted seven requested times at **1.40× and 1.59×** the speed of optimized
+FFmpeg 9.1 CLI on two progressive native-4K fixtures. The 1080p and 540p
+outputs and timestamps were identical. Use progressive video only; alpha.8
+rejects detected interlaced input and does not deinterlace.
 [Sparse-preview usage and limits](SPARSE-PREVIEW.md) · [Independent benchmark](BENCHMARK-SPARSE-PREVIEW.md).
 
 **Separate raw workflow.**
@@ -21,7 +23,7 @@ as JSON for automation.
 
 ## Benchmarks
 
-### New in alpha.7: indexed H.264 previews
+### alpha.7 benchmark: progressive indexed H.264 previews
 
 ![Paired performance of the packaged sparse-preview workflow and optimized FFmpeg](assets/indexed-sparse-preview.svg)
 

@@ -211,7 +211,7 @@ int main(int argc,char **argv)
         return 0;
     }
     if(argc==2&&!strcmp(argv[1],"--version")){
-        puts("rvl-preview 0.1.0-alpha.7 (Linux indexed preview CLI)");
+        puts("rvl-preview 0.1.0-alpha.8 (Linux indexed preview CLI)");
         return 0;
     }
     const char *source=NULL,*times=NULL,*dest=NULL;
