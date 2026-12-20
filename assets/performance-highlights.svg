@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620" role="img" aria-label="Rattle Video Lab: separate successful speed controls and exact Rattle output">
+<rect width="1280" height="620" rx="24" fill="#101a22"/>
+<text x="50" y="60" fill="#80e9c6" font-family="system-ui,sans-serif" font-size="24" font-weight="650">RATTLE VIDEO LAB     /     PERFORMANCE RESEARCH</text>
+<text x="47" y="134" fill="#edf6fa" font-family="system-ui,sans-serif" font-size="66" font-weight="730">Where the gains are</text>
+<text x="50" y="179" fill="#b2c3cc" font-family="system-ui,sans-serif" font-size="28" font-weight="400">Two separate workloads. One exact-output Rattle engine under development.</text>
+<rect x="48" y="212" width="576" height="272" rx="16" fill="#192a35" stroke="#3a5661"/>
+<rect x="656" y="212" width="576" height="272" rx="16" fill="#192a35" stroke="#3a5661"/>
+<text x="75" y="252" fill="#80e9c6" font-family="system-ui,sans-serif" font-size="24" font-weight="680">01  /  RESIZE KERNEL</text>
+<text x="75" y="366" fill="#edf6fa" font-family="system-ui,sans-serif" font-size="100" font-weight="760">8.15×</text>
+<text x="75" y="416" fill="#edf6fa" font-family="system-ui,sans-serif" font-size="25" font-weight="560">Optimized C vs FFmpeg, Apple M4 Max</text>
+<text x="75" y="451" fill="#b2c3cc" font-family="system-ui,sans-serif" font-size="24" font-weight="400">2:1 resize kernel only · user-reported</text>
+<text x="684" y="252" fill="#80e9c6" font-family="system-ui,sans-serif" font-size="24" font-weight="680">02  /  REAL H.264 DECODE</text>
+<text x="684" y="366" fill="#edf6fa" font-family="system-ui,sans-serif" font-size="100" font-weight="760">1.88×</text>
+<text x="684" y="416" fill="#edf6fa" font-family="system-ui,sans-serif" font-size="25" font-weight="560">FFmpeg 9.1 · 4 threads vs 1 thread</text>
+<text x="684" y="451" fill="#b2c3cc" font-family="system-ui,sans-serif" font-size="24" font-weight="400">469 ms → 228 ms medians · 12 paired rounds</text>
+<path d="M48 510h1184" stroke="#3a5661"/>
+<text x="50" y="552" fill="#80e9c6" font-family="system-ui,sans-serif" font-size="23" font-weight="700">RATTLE ALPHA</text>
+<text x="274" y="552" fill="#edf6fa" font-family="system-ui,sans-serif" font-size="27" font-weight="570">Exact FFmpeg output at four tested sizes up to 1080p.</text>
+<text x="274" y="584" fill="#b2c3cc" font-family="system-ui,sans-serif" font-size="23" font-weight="400">The speed figures above are controls, not Rattle speed claims.</text>
+</svg>

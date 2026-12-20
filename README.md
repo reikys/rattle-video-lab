@@ -10,9 +10,24 @@ It does not run FFmpeg internally.
 [Linux x86-64 release](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.1)
 · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [한국어](README.ko.md)
 
-![Actual I420 input, Rattle NV12 output, and a zero difference map against FFmpeg 9.1](assets/alpha-sample-diff.png)
+![Performance highlights: Mac optimized C resize kernel 8.15×, real FFmpeg H.264 decoder tuning 1.88×, and exact Rattle output through 1080p](assets/performance-highlights.svg)
+
+**8.15×** · Reported Mac C resize-kernel acceleration.  
+**1.88×** · Independently measured FFmpeg H.264 decoder-thread speedup on one real clip.  
+**4/4** · Tested sizes where the Linux Rattle alpha matched FFmpeg output byte for byte.
 
 **[Download the Linux alpha](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.1)** · **[Watch the actual output](assets/alpha-real-output.gif)** · **[Benchmarks](#benchmarks)** · **[한국어](README.ko.md)**
+
+## Why Rattle?
+
+Rattle Video Lab moves custom frame operations into a standalone Rattle engine,
+rather than wrapping another FFmpeg command. That lets us test pixel parity at
+the boundary between decoding and encoding and work on the frame-processing
+hot path without changing codecs or output quality. The published alpha is the
+executable correctness baseline; optimized Rattle performance is the next
+separate measurement, not a claim borrowed from C or FFmpeg.
+
+![Actual I420 input, Rattle NV12 output, and a zero difference map against FFmpeg 9.1](assets/alpha-sample-diff.png)
 
 ## Quick start
 
