@@ -1,26 +1,22 @@
 # Rattle Video Lab
 
 **Raw video processing for AI agents.** Convert packed 8-bit I420 to NV12,
-apply an explicit full-range luma lookup table, resize packed 4K CENTER I420
+apply an explicit full-range luma lookup table, resize packed 4K CENTER or explicitly declared LEFT I420
 to 1080p, or produce full-resolution NV12 and half-size I420 in one read. The native Rattle engine
 handles the frames; it does not call FFmpeg.
 
 **Linux x86-64-v3 only (includes AVX2).** This is an official-toolchain O3
 prerelease, built from the pinned upstream source without an application
-proof. [Download Linux alpha.4](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.4) · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [한국어](README.ko.md)
+proof. [Download Linux alpha.5](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.5) · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [한국어](README.ko.md)
 
-**2.11× on real raw 4K→1080p footage vs pinned FFmpeg 9.1.**
-The alpha.4 package matched all bytes in 24 pairs (95% interval 1.04–2.54)
-on one logical AMD EPYC 7763 CPU. The earlier candidate measured 2.54× on
-the same fixture, as shown below. No compressed decoding or encoding.
+**New in alpha.5: raw 4K LEFT → 1080p I420 at 2.17× vs FFmpeg 9.1**
+on one logical CPU, and **1.34×** with four logical CPUs available to each
+tool. The packaged build matched every byte in 24 pairs at each CPU budget
+on independent real footage. Compressed decode and encode are not included.
 
-![Candidate study, raw 4K CENTER I420 to 1080p benchmark, independent footage 2.54×](assets/raw-center-box.svg)
+![Clean alpha.5 volume-matched raw LEFT package: 2.17x on one logical CPU and 1.34x with a four-CPU budget](assets/raw-left-packaged.svg)
 
-![True Cloud timelapse input and Rattle output frames, magnified pixel crops and a zero-difference map versus FFmpeg](assets/center-scale-proof.jpg)
-
-Frame excerpt: [Cloud timelapse](https://commons.wikimedia.org/wiki/File:Cloud_timelapse.webm)
-by John Fowler (away), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
-The display shows normalized CENTER source and actual resized output with crops.
+[Clean-package replay, methods and earlier candidate ranges](BENCHMARK-RAW-LEFT.md#clean-alpha5-package-replay).
 
 ## Quick start
 
@@ -33,7 +29,7 @@ requires `renameat2(RENAME_NOREPLACE)`. Raw stdout is streaming and not
 atomic: discard streamed bytes if the command fails.
 
 **Ask your agent:** “Run the raw-video examples. Check exit status and frame
-counts, verify the checksums, and compare the two 1080p I420 outputs.”
+counts, verify the checksums, and compare the two CENTER 1080p I420 outputs.”
 
 ```sh
 ./bin/rattle-video-lab --input sample/sample-i420.yuv --output sample-output.nv12 --width 8 --height 4 --json
@@ -42,9 +38,12 @@ counts, verify the checksums, and compare the two 1080p I420 outputs.”
 ./bin/rattle-fanout --input sample/sample-4k-i420.yuv --output-dir fanout --chroma-center --json
 sha256sum -c sample/expected-output.sha256
 cmp half.i420 fanout/half-1920x1080.i420
+./bin/rattle-video-lab --input sample/sample-left-4k.i420 --output left-output.i420 --width 3840 --height 2160 --box2-left --json
+sha256sum -c sample/left-output.sha256
 ```
 
-The first two commands report 3 frames; the last two report 2.
+The NV12 and LUT commands report 3 frames; CENTER and fan-out report 2.
+The LEFT sample reports 1 frame and `chroma_location: "left"`.
 The standalone resize and fan-out half-size output match byte for byte. All four checksum lines returned `OK` in the staged
 candidate. The Luma LUT changes only full-range luma code values; it is not
 a color-managed transfer. Check the process exit code before trusting JSON.
@@ -62,6 +61,46 @@ one sample run, not a benchmark.
 ![First frame from the verified bundled 8×4 synthetic sample: gray luma tiles before and after the gamma LUT. The highlighted code value changes from 53 to 73.](assets/gamma-sample.svg)
 
 ## Benchmarks
+
+### Fixed 4K LEFT I420 → 1080p I420
+
+The standalone alpha.5 adds `--box2-left` for 3840×2160 tightly packed
+8-bit I420 with limited-range BT.709 and LEFT chroma. It writes one 1920×1080
+packed LEFT I420 file. This mode targets the exact pinned FFmpeg 9.1 x86
+AVX2 SWS_AREA rounding for that profile. Headerless input carries no
+chroma metadata: `--box2-left` is a caller declaration, not auto-detection
+or a color-space conversion. The existing CENTER, NV12 and LUT modes are
+separate.
+
+```sh
+./bin/rattle-video-lab --box2-left --width 3840 --height 2160 \
+  --input 4k-left-bt709-limited.i420 --output 1080p-left.i420 --json
+```
+
+![Actual bundled sample U values, resized LEFT samples and exact difference against FFmpeg](assets/raw-left-exact-example.svg)
+
+On the independent La Jolla Cove fixture, the candidate measured **2.91×**
+(95% paired interval 2.40–3.44) under the one-logical-CPU budget and **1.56×**
+(1.48–1.78) under four. This is candidate evidence, not a replay of a
+published package. These are warm raw-file read-to-close benchmarks, not H.264, MP4,
+encoder, NV12 or full-pipeline results. The one- and four-logical-CPU
+budgets are separate. [Protocol, measured rows and fixture credit](BENCHMARK-RAW-LEFT.md)
+
+
+
+**2.11× on real raw 4K→1080p footage vs pinned FFmpeg 9.1.**
+The alpha.4 package matched all bytes in 24 pairs (95% interval 1.04–2.54)
+on one logical AMD EPYC 7763 CPU. The earlier candidate measured 2.54× on
+the same fixture, as shown below. No compressed decoding or encoding.
+
+![Candidate study, raw 4K CENTER I420 to 1080p benchmark, independent footage 2.54×](assets/raw-center-box.svg)
+
+![True Cloud timelapse input and Rattle output frames, magnified pixel crops and a zero-difference map versus FFmpeg](assets/center-scale-proof.jpg)
+
+Frame excerpt: [Cloud timelapse](https://commons.wikimedia.org/wiki/File:Cloud_timelapse.webm)
+by John Fowler (away), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+The display shows normalized CENTER source and actual resized output with crops.
+
 
 ### Resize packed 4K CENTER I420 to 1080p
 

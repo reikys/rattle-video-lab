@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360" role="img" aria-labelledby="t d">
+<title id="t">Linux alpha.5 packaged raw LEFT benchmark</title>
+<desc id="d">On independent La Jolla Cove, paired median 2.17 times on one logical CPU and 1.34 times with a four-CPU budget; exact I420 bytes.</desc>
+<rect x="0" y="0" width="800" height="360" rx="12" fill="#12232d"/>
+<text x="32" y="40" font-family="sans-serif" font-size="19" fill="#86ead0" text-anchor="start">RATTLE VIDEO LAB / ALPHA.5 PACKAGE</text>
+<text x="32" y="83" font-family="sans-serif" font-size="40" fill="#f3f9fc" text-anchor="start">Raw LEFT 4K → 1080p</text>
+<text x="32" y="111" font-family="sans-serif" font-size="19" fill="#a9bfca" text-anchor="start">La Jolla Cove · exact output · tuned FFmpeg 9.1 comparison</text>
+<path d="M301.9 133L301.9 275" stroke="#d3dce0" stroke-width="1" fill="none"/>
+<text x="32" y="165" font-family="sans-serif" font-size="21" fill="#f3f9fc" text-anchor="start">1 logical CPU</text>
+<text x="32" y="195" font-family="sans-serif" font-size="20" fill="#86ead0" text-anchor="start">2.17×  [1.62, 2.69]</text>
+<path d="M409.58594110324464 170L594.9445144113249 170" stroke="#86ead0" stroke-width="5" fill="none"/>
+<path d="M409.58594110324464 162L409.58594110324464 178" stroke="#86ead0" stroke-width="2" fill="none"/>
+<path d="M594.9445144113249 162L594.9445144113249 178" stroke="#86ead0" stroke-width="2" fill="none"/>
+<circle cx="503.5865486462964" cy="170" r="9" fill="#86ead0" stroke="#12232d" stroke-width="2"/>
+<text x="32" y="235" font-family="sans-serif" font-size="21" fill="#f3f9fc" text-anchor="start">4 logical CPUs</text>
+<text x="32" y="265" font-family="sans-serif" font-size="20" fill="#86ead0" text-anchor="start">1.34×  [1.10, 1.57]</text>
+<path d="M319.38408680983423 240L401.22661046231934 240" stroke="#86ead0" stroke-width="5" fill="none"/>
+<path d="M319.38408680983423 232L319.38408680983423 248" stroke="#86ead0" stroke-width="2" fill="none"/>
+<path d="M401.22661046231934 232L401.22661046231934 248" stroke="#86ead0" stroke-width="2" fill="none"/>
+<circle cx="360.9219559116283" cy="240" r="9" fill="#86ead0" stroke="#12232d" stroke-width="2"/>
+<path d="M250.0 275L613.3 275" stroke="#425c68" stroke-width="2" fill="none"/>
+<path d="M301.9 275L301.9 281" stroke="#425c68" stroke-width="2" fill="none"/>
+<text x="301.9" y="302" font-family="sans-serif" font-size="17" fill="#a9bfca" text-anchor="middle">1×</text>
+<path d="M388.4 275L388.4 281" stroke="#425c68" stroke-width="2" fill="none"/>
+<text x="388.4" y="302" font-family="sans-serif" font-size="17" fill="#a9bfca" text-anchor="middle">1.5×</text>
+<path d="M474.9 275L474.9 281" stroke="#425c68" stroke-width="2" fill="none"/>
+<text x="474.9" y="302" font-family="sans-serif" font-size="17" fill="#a9bfca" text-anchor="middle">2×</text>
+<path d="M561.4000000000001 275L561.4000000000001 281" stroke="#425c68" stroke-width="2" fill="none"/>
+<text x="561.4000000000001" y="302" font-family="sans-serif" font-size="17" fill="#a9bfca" text-anchor="middle">2.5×</text>
+<text x="32" y="337" font-family="sans-serif" font-size="18" fill="#a9bfca" text-anchor="start">24 matched pairs per budget · 95% intervals · no decoding or encoding</text>
+</svg>

@@ -1,3 +1,23 @@
+## v0.1.0-alpha.5 · Exact raw 4K LEFT resize
+
+The new `--box2-left` mode produces one 1080p LEFT I420 file from packed
+4K limited-range BT.709 LEFT input, matching the pinned x86 FFmpeg 9.1
+profile. The verified package was **2.17× (1.62–2.69) with one logical CPU**
+and **1.34× (1.10–1.57) with a four-logical-CPU budget**, compared with the
+fastest exact pilot route in each budget. Independent La Jolla Cove
+fixture, 24 balanced exact pairs per budget. Warm input read through closed
+raw output only; no H.264, NV12 conversion or encoding speed claim.
+
+![Exact LEFT output and zero difference on the bundled synthetic sample](assets/raw-left-exact-example.svg)
+
+The archive needs Linux x86-64-v3 (AVX2), glibc 2.34+, /proc and a
+compatible writable filesystem. Linux only, no native macOS/Windows.
+Existing CENTER, NV12, LUT and fan-out modes are unchanged. Native O3
+Rattle build without application proof. No media decoder is bundled.
+[Full protocol, actual chart and replay logs](BENCHMARK-RAW-LEFT.md)
+
+---
+
 ## v0.1.0-alpha.4 · Exact 4K-to-1080p raw CENTER resize
 
 This preview adds a native fixed-size `--box2-center` mode for packed

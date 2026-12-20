@@ -1,0 +1,174 @@
+{
+  "device": "AMD EPYC 7763",
+  "frames_per_run": 24,
+  "ffmpeg_revision": "74e4393595cf2b5857f0da925c4e0dd74ea306e5",
+  "candidate": "official Rattle O3; application unproved",
+  "task": "packed BT.709 limited LEFT I420 3840\u00d72160 to packed LEFT I420 1920\u00d71080; no codec",
+  "results": [
+    {
+      "fixture": "cove",
+      "cpu_count": 1,
+      "logical_cpu_indices": [
+        2
+      ],
+      "pairs": 24,
+      "label": "La Jolla Cove \u00b7 holdout",
+      "baseline": "F1",
+      "speed": 2.9131502409694914,
+      "ci": [
+        2.3972670232629145,
+        3.4445750934012973
+      ],
+      "output_sha256": "0793fcd7a53d7449a26ee8ebd59e424405a3ab7218ae80b8277e8422eae16efd",
+      "wall_ms_median_p95": {
+        "R": [
+          101.57623699999999,
+          122.965043
+        ],
+        "F1": [
+          275.9372625,
+          761.449549
+        ]
+      }
+    },
+    {
+      "fixture": "low",
+      "cpu_count": 1,
+      "logical_cpu_indices": [
+        2
+      ],
+      "pairs": 24,
+      "label": "Low motion \u00b7 development",
+      "baseline": "F0",
+      "speed": 2.6254429978185616,
+      "ci": [
+        2.560476062161233,
+        2.9241035713891548
+      ],
+      "output_sha256": "571518f41b9f809928b98f8c86887059b2073492f4f1aff308a22b7be27390fc",
+      "wall_ms_median_p95": {
+        "R": [
+          98.749364,
+          156.297025
+        ],
+        "F0": [
+          272.1833585,
+          377.225577
+        ]
+      }
+    },
+    {
+      "fixture": "motion",
+      "cpu_count": 1,
+      "logical_cpu_indices": [
+        2
+      ],
+      "pairs": 24,
+      "label": "Higher motion \u00b7 development",
+      "baseline": "F1",
+      "speed": 2.4378479282826158,
+      "ci": [
+        2.1139234324031464,
+        2.653901537418494
+      ],
+      "output_sha256": "3a296c3cdbf3507874615bc62fc789e77393c092ffd4b4ef520690b732dc49c7",
+      "wall_ms_median_p95": {
+        "R": [
+          111.315776,
+          318.853124
+        ],
+        "F1": [
+          265.85960250000005,
+          464.374128
+        ]
+      }
+    },
+    {
+      "fixture": "cove",
+      "cpu_count": 4,
+      "logical_cpu_indices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "pairs": 24,
+      "label": "La Jolla Cove \u00b7 holdout",
+      "baseline": "F2",
+      "speed": 1.560504572193667,
+      "ci": [
+        1.4824917703989027,
+        1.7776953453164899
+      ],
+      "output_sha256": "0793fcd7a53d7449a26ee8ebd59e424405a3ab7218ae80b8277e8422eae16efd",
+      "wall_ms_median_p95": {
+        "R": [
+          96.01013599999999,
+          170.389995
+        ],
+        "F2": [
+          153.5430055,
+          302.901501
+        ]
+      }
+    },
+    {
+      "fixture": "low",
+      "cpu_count": 4,
+      "logical_cpu_indices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "pairs": 24,
+      "label": "Low motion \u00b7 development",
+      "baseline": "F2",
+      "speed": 1.5106629164436143,
+      "ci": [
+        1.3437299225474348,
+        1.7460719750840428
+      ],
+      "output_sha256": "571518f41b9f809928b98f8c86887059b2073492f4f1aff308a22b7be27390fc",
+      "wall_ms_median_p95": {
+        "R": [
+          98.7556495,
+          124.115027
+        ],
+        "F2": [
+          156.6502285,
+          206.743081
+        ]
+      }
+    },
+    {
+      "fixture": "motion",
+      "cpu_count": 4,
+      "logical_cpu_indices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "pairs": 24,
+      "label": "Higher motion \u00b7 development",
+      "baseline": "F2",
+      "speed": 1.478484793095825,
+      "ci": [
+        1.4041291147666033,
+        1.6689171419256628
+      ],
+      "output_sha256": "3a296c3cdbf3507874615bc62fc789e77393c092ffd4b4ef520690b732dc49c7",
+      "wall_ms_median_p95": {
+        "R": [
+          95.826398,
+          119.399517
+        ],
+        "F2": [
+          143.4087845,
+          262.326618
+        ]
+      }
+    }
+  ]
+}

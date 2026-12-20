@@ -1,0 +1,89 @@
+[
+  {
+    "fixture": "low",
+    "cpus": [
+      2
+    ],
+    "baseline": "F0",
+    "pairs": 24,
+    "paired_median_speed": 2.6254429978185616,
+    "paired_95pct": [
+      2.560476062161233,
+      2.9241035713891548
+    ]
+  },
+  {
+    "fixture": "motion",
+    "cpus": [
+      2
+    ],
+    "baseline": "F1",
+    "pairs": 24,
+    "paired_median_speed": 2.4378479282826158,
+    "paired_95pct": [
+      2.1139234324031464,
+      2.653901537418494
+    ]
+  },
+  {
+    "fixture": "low",
+    "cpus": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "baseline": "F2",
+    "pairs": 24,
+    "paired_median_speed": 1.5106629164436143,
+    "paired_95pct": [
+      1.3437299225474348,
+      1.7460719750840428
+    ]
+  },
+  {
+    "fixture": "motion",
+    "cpus": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "baseline": "F2",
+    "pairs": 24,
+    "paired_median_speed": 1.478484793095825,
+    "paired_95pct": [
+      1.4041291147666033,
+      1.6689171419256628
+    ]
+  },
+  {
+    "fixture": "cove",
+    "cpus": [
+      2
+    ],
+    "baseline": "F1",
+    "pairs": 24,
+    "paired_median_speed": 2.9131502409694914,
+    "paired_95pct": [
+      2.3972670232629145,
+      3.4445750934012973
+    ]
+  },
+  {
+    "fixture": "cove",
+    "cpus": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "baseline": "F2",
+    "pairs": 24,
+    "paired_median_speed": 1.560504572193667,
+    "paired_95pct": [
+      1.4824917703989027,
+      1.7776953453164899
+    ]
+  }
+]
