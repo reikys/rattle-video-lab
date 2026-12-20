@@ -9,7 +9,7 @@ NV12로 바꾸고, 밝기 LUT를 적용하고, 4K I420을 1080p로 줄입니다.
 FFmpeg를 호출하지 않고 Rattle 엔진으로 직접 처리하며, 처리 프레임 수와
 오류를 JSON으로 읽을 수 있습니다.
 
-[Linux alpha.6 다운로드](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.6) · [실행 예제](README.md#quick-start) · [English](README.md)
+[공개 Linux 다운로드](https://github.com/reikys/rattle-video-lab/releases) · [실행 예제](README.md#quick-start) · [English](README.md)
 
 ## alpha.6: 1080p·540p 동시 출력
 
