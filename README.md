@@ -1,29 +1,32 @@
 # Rattle Video Lab
 
-**Alpha.5: 31.4× alpha.1’s speed on the same raw I420→NV12 job.**
+**Raw I420 → NV12 at 3.42× the speed of FFmpeg 9.1, with byte-identical output.**
 
-Raw video tools for AI agents. The native Rattle CLI converts I420 to NV12,
-applies a luma LUT, resizes 4K CENTER or LEFT I420 to 1080p, and can produce
-full-size NV12 plus half-size CENTER I420 in one read. It does not call FFmpeg.
+Rattle Video Lab is a Linux CLI for preparing raw video frames. Use it to
+convert planar I420 to NV12, apply a luma lookup table, or resize packed
+4K I420 to 1080p. The operations run in native Rattle and do not launch
+FFmpeg. The CLI reports frame counts and errors as JSON for automation.
 
-**Linux x86-64-v3 (AVX2).** Official Rattle toolchain, O3, without application
-proof checking. No compressed media, macOS, or Windows support.
+[Download Linux alpha.5](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.5) · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [한국어](README.ko.md)
 
-[Download alpha.5](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.5) · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [한국어](README.ko.md)
+## Benchmarks
 
-## Release speed: the same raw NV12 job
+![Published alpha.5 vs FFmpeg 9.1 on raw NV12: 9.3 ms and 38.8 ms median wall time. The median of matched pairs was 3.42×, with a 95% interval of 2.36–6.21.](assets/ffmpeg-nv12-comparison.svg)
 
-On the same 24 raw 960×540 frames, alpha.5 was **31.4×** as fast as alpha.1
-and **3.42×** as fast as FFmpeg 9.1. Median wall time across separate runs
-was 295.8 ms for alpha.1, 38.8 ms for FFmpeg and 9.3 ms for alpha.5. All six
-binaries produced byte-identical output in 12 matched blocks on one logical CPU.
+| Raw task | Alpha.5 vs FFmpeg 9.1 | Paired 95% interval |
+|:--|--:|--:|
+| 960×540 I420 → NV12, one logical CPU | **3.42×** | 2.36–6.21 |
+| 4K LEFT I420 → 1080p I420, one logical CPU | **2.17×** | 1.62–2.69 |
+| 4K LEFT I420 → 1080p I420, four-logical-CPU budget | **1.34×** | 1.10–1.57 |
 
-![Raw NV12 release comparison: alpha.1 295.8 ms, alpha.2 300.4 ms, alpha.3 9.7 ms, alpha.4 9.0 ms, alpha.5 9.3 ms and FFmpeg 9.1 38.8 ms.](assets/release-nv12-comparison.svg)
+The NV12 test processed the same 24 frames from input file to output close
+in 12 matched blocks. Alpha.5's median was 9.3 ms against 38.8 ms for FFmpeg;
+the speedup is the median of the paired ratios, not a division of those two
+medians. The separate 4K LEFT tests used 24 matched pairs per CPU budget.
+Every output matched the corresponding FFmpeg result byte for byte. No
+claim here covers compressed decoding, encoding, or an entire FFmpeg pipeline.
 
-The main speed jump came with native O3 in alpha.3. Alpha.4 and alpha.5
-extended what the tool can process; the same NV12 test did not show a
-further clear speed gain. [Full intervals, raw runs and replay](BENCHMARK-RELEASE-NV12.md).
-These figures are for raw layout conversion, not 4K resize or H.264.
+[NV12 methods, raw runs and version history](BENCHMARK-RELEASE-NV12.md) · [4K LEFT methods and raw runs](BENCHMARK-RAW-LEFT.md)
 
 ## Quick start
 
@@ -66,41 +69,21 @@ one sample run, not a benchmark.
 
 ![First frame from the verified bundled 8×4 synthetic sample: gray luma tiles before and after the gamma LUT. The highlighted code value changes from 53 to 73.](assets/gamma-sample.svg)
 
-## Benchmarks
+## Supported jobs
 
-### Fixed 4K LEFT I420 → 1080p I420
-
-In the **published alpha.5 package**, 4K LEFT downscaling was **2.17×**
-as fast as pinned FFmpeg 9.1 on one logical CPU (95% interval 1.62–2.69)
-and **1.34×** with a four-logical-CPU budget (1.10–1.57), with 24 paired
-trials per budget and byte-identical output on the independent La Jolla Cove fixture.
-
-![Actual alpha.5 package measurements for raw LEFT resizing, 2.17× on one logical CPU and 1.34× using a four-CPU budget.](assets/raw-left-packaged.svg)
-
-`--box2-left` takes tightly packed 3840×2160 8-bit I420 with limited-range
-BT.709 and explicitly declared LEFT chroma. It writes 1920×1080 packed LEFT
-I420 using the tested FFmpeg 9.1 x86 AVX2 SWS_AREA rounding. Raw input has no
-chroma metadata; the flag does not detect siting or convert color space.
-[Pixel comparison, methods and run data](BENCHMARK-RAW-LEFT.md).
-
-### Resize packed 4K CENTER I420 to 1080p
-
-Alpha.5 retains standalone CENTER resizing and one-read fan-out. The prior
-**published alpha.4** package clocked **2.11×** versus pinned FFmpeg 9.1
-on an independent raw CENTER fixture (95% interval 1.04–2.54, 24 paired
-trials, one logical CPU, byte-identical output). This is an alpha.4 result,
-not an alpha.5 measurement. Use `--box2-center` on already CENTER-sited
-3840×2160 8-bit packed I420. [Protocol, data and footage credit](BENCHMARK-RAW-CENTER.md).
-
-### Earlier release benchmarks
-
-- [Alpha.3 raw I420→NV12, no LUT](BENCHMARK-PLAIN-NV12.md): two separate fixtures and comparable FFmpeg 9.1 runs.
-- [Earlier gamma LUT + NV12 study](BENCHMARKS.md): distinct inputs, methods and raw results.
-- [Release notes and feature history](RELEASE-NOTES.md).
+- **Raw I420 → NV12:** convert packed 8-bit planar input. An optional
+  full-range luma LUT changes code values, not the color space.
+- **4K I420 → 1080p I420:** choose `--box2-center` for CENTER or
+  `--box2-left` for limited-range BT.709 LEFT input. Raw files carry no
+  chroma metadata; the caller declares siting. See the [LEFT contract](BENCHMARK-RAW-LEFT.md)
+  and [CENTER contract](BENCHMARK-RAW-CENTER.md).
+- **One-read fan-out:** produce full-size NV12 and half-size CENTER I420
+  together with `rattle-fanout`.
 
 ## Limits
 
-This bundle does not accept compressed media or containers and does not
-process audio or timestamps. There is no native macOS or Windows build.
-The separate H.264 full-pipeline performance target remains unmet. Do not
-read the raw timings as an H.264 or general FFmpeg replacement claim.
+Linux x86-64-v3 with AVX2, glibc 2.34 or later and a mounted `/proc`.
+The published application is built with the official Rattle O3 toolchain
+without application proof checking. It does not accept compressed media or
+containers, process audio or timestamps, or ship native macOS/Windows
+binaries. [Release notes](RELEASE-NOTES.md).
