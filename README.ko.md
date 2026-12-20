@@ -5,6 +5,20 @@ I420을 NV12로 변환하고, full-range 밝기 LUT를 적용하거나, 4K 입�
 번 읽어 원본 크기 NV12와 절반 크기 CENTER I420으로 저장할 수 있습니다.
 동봉 예제에는 Git, Rattle 컴파일러, FFmpeg 설치가 필요 없습니다.
 
+
+## 릴리즈 간 속도 개선
+
+같은 960×540 raw I420→NV12 변환에서 **alpha.5가 alpha.1보다 31.4배,
+FFmpeg 9.1보다 3.42배** 빨랐습니다. 가장 큰 개선은 alpha.2→alpha.3에서
+나왔습니다(중앙 시간 300.4→9.7 ms). alpha.3~.5 사이의 추가 속도 차이는
+뚜렷하지 않았고, 이후 버전은 4K CENTER·LEFT 같은 기능 범위를 넓혔습니다.
+
+![공개 릴리즈 5개의 동일한 NV12 작업 속도와 95% 구간](assets/release-nv12-comparison.svg)
+
+[측정 방법, 원자료, 재실행 방법](BENCHMARK-RELEASE-NV12.md).
+이 수치는 압축 영상 처리나 4K 축소에 해당하지 않습니다.
+
+
 ![원시 감마 0.8 및 NV12 출력 비교: Sintel 2.28배, Flower 2.10배. 각 24쌍, 단일 CPU, 출력 바이트 일치.](assets/raw-gamma-nv12.svg)
 
 고정 FFmpeg 9.1과 같은 단일 논리 CPU에서 비교했습니다. 원시 파일

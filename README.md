@@ -18,6 +18,21 @@ on independent real footage. Compressed decode and encode are not included.
 
 [Clean-package replay, methods and earlier candidate ranges](BENCHMARK-RAW-LEFT.md#clean-alpha5-package-replay).
 
+## Release speed: the same raw NV12 job
+
+**Alpha.5 ran at 31.4× alpha.1's speed and 3.42× FFmpeg 9.1's speed** in a
+same-input test: 24 raw 960×540 I420 frames converted to NV12, including
+file I/O, on one logical Linux CPU. Output matched byte for byte.
+The main jump was alpha.2 → alpha.3 (300.4 → 9.7 ms median) with the move
+to native O3. Alpha.3 through alpha.5 all ran in roughly 9–10 ms;
+those later releases add features rather than a demonstrated further gain
+on the same NV12 job.
+
+![Release comparison: alpha.1 295.8 ms, alpha.2 300.4 ms, alpha.3 9.7 ms, alpha.4 9.0 ms, alpha.5 9.3 ms, FFmpeg 9.1 38.8 ms; 12 blocks each](assets/release-nv12-comparison.svg)
+
+[Raw measurements, methodology, and replay](BENCHMARK-RELEASE-NV12.md).
+This is not a codec or 4K resize speed claim.
+
 ## Quick start
 
 From the unpacked Linux candidate bundle, keep the CLI and engine executables
