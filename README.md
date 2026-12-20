@@ -2,6 +2,8 @@
 
 **Raw I420 → NV12 at 3.42× the speed of FFmpeg 9.1, with byte-identical output.**
 
+**Release progress:** On that exact NV12 job, the current release ran at **31.4×** the speed of our first public release (295.8 ms → 9.3 ms median). [Version-by-version results](BENCHMARK-RELEASE-NV12.md).
+
 Rattle Video Lab is a Linux CLI for preparing raw video frames. Use it to
 convert planar I420 to NV12, apply a luma lookup table, or resize packed
 4K I420 to 1080p. The operations run in native Rattle and do not launch
