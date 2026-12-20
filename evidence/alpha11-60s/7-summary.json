@@ -1,0 +1,93 @@
+{
+  "source": "https://svs.gsfc.nasa.gov/14593/",
+  "original_sha256": "b06f353846d74cb812c2724fa133292dca460103a1c2e0a2155bc2186f9335d7",
+  "range_s": [
+    8,
+    68
+  ],
+  "scope": "Seven late timestamps",
+  "result": {
+    "label": "Independent SDO May 2024 CENTER late seven over 60s with seek-optimized strongest FFmpeg",
+    "lanes": {
+      "rattle": {
+        "median_s": 3.0461218385,
+        "p95_s": 3.5514014556499998,
+        "output_fps": 2.29800394440132,
+        "cpu_s": 8.635444499999998,
+        "max_child_rss_kib": 103628.0
+      },
+      "stream42": {
+        "median_s": 3.8889134415,
+        "p95_s": 5.50558667695,
+        "output_fps": 1.79998863572032,
+        "cpu_s": 12.1920645,
+        "max_child_rss_kib": 206232.0
+      },
+      "group22": {
+        "median_s": 3.932094213,
+        "p95_s": 5.5972929350500005,
+        "output_fps": 1.7802218412918784,
+        "cpu_s": 12.851526,
+        "max_child_rss_kib": 153522.0
+      }
+    },
+    "strongest": "group22",
+    "comparisons": {
+      "stream42": {
+        "paired_median_ratio": 1.2776026389519903,
+        "ci95": [
+          1.113039186167346,
+          1.3662826799354013
+        ],
+        "pair_ratios": [
+          1.0869263917955965,
+          1.1183843705254979,
+          1.304665415809769,
+          2.1721707585519887,
+          1.107694001809194,
+          1.365176732777458,
+          1.2950146077255014,
+          1.6551128463531313,
+          1.2601906701784793,
+          1.3673886270933446,
+          1.0991117308872949,
+          1.1308555793309427
+        ]
+      },
+      "group22": {
+        "paired_median_ratio": 1.2374247365765898,
+        "ci95": [
+          1.173031752821501,
+          1.3237633003180291
+        ],
+        "pair_ratios": [
+          1.1888098952576398,
+          1.1676476732996048,
+          1.1267710023018451,
+          2.1775654948672294,
+          1.3024807466334174,
+          1.2833148493418618,
+          1.191534623811318,
+          1.1784158323433973,
+          1.938734524577485,
+          1.3015812160421119,
+          1.3450458540026409,
+          1.1188309433317876
+        ]
+      }
+    },
+    "output_verified": true,
+    "gate": true
+  },
+  "hashes": {
+    "native": "762a50f6b94d06a007fde1a0889356913410d64e0e450f3efa8fb4c3a176b5fc",
+    "core": "9975cb787a4992b7c32dd31e44b89bf421739fcfbe34092e9267f032ac0cc6b4",
+    "index": "49fa375b2c0a4c250420df8eb20a04e1ed0d99398ea455a85d3f0061c18dbe99",
+    "ffmpeg": "1871c915690d3518bb29774c5d11030b94ae9801ceeb36e6c09c72f76f6460f7",
+    "fixture": "001606c6dd937ffb0622d85bf7ba1598f9de22bcb728d4313735b3191625d43e",
+    "comparator": "8d6a892e04b647f0a946c0964082cec59212bfa3a3c702d5250a891112956763",
+    "manifest": "8e82d97f1831c489df55f41c8af6fb0d9a30381d5600e316e32eeae0e0dfa8ee",
+    "oracle_pixels": "5a4eb2a9a46372ede4cb0bb994c7ce4e29912884ecd099bd05f674fe9e104a67",
+    "oracle_low": "6805f83f3e02bdee060fe5db5f49e790a3c019e8a8ed777f5a3a029b3722ced2"
+  }
+}
