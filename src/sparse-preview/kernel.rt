@@ -3,6 +3,7 @@ unsafe extern "C" {
     fn rvl_open() -> i32;
     fn rvl_next() -> i32;
     fn rvl_preview_chroma() -> i32;
+    fn rvl_preview_output_mode() -> i32;
     fn rvl_close() -> i32;
     fn rvl_width() -> usize;
     fn rvl_height() -> usize;
@@ -137,7 +138,41 @@ fn cascade_left(src: &[u8], stride: usize, w: usize, h: usize, half: &mut [u8], 
     true
 }
 
-fn fan_out(scratch: &mut [u8], left: bool) -> bool {
+// Research: select a real one-output job rather than discarding a second
+// stream after computing it. Preserve registered LEFT rounding exactly.
+fn half_plane(src: &[u8], stride: usize, w: usize, h: usize, out: &mut [u8], left: bool) -> bool {
+    let hw = w/2;
+    let hh = h/2;
+    let mut used = 0usize;
+    let mut y = 0usize;
+    while y < hh {
+        if used+hw > out.len() {
+            if unsafe { rvl_write_fd(1,out.as_ptr(),used) } != 0 { return false; }
+            used = 0;
+        }
+        let a = 2*y*stride;
+        let b = a+stride;
+        let mut x = 0usize;
+        if left {
+            let tail = y+1==hh;
+            while x < hw {
+                out[used+x] = left_pixel(src,a,b,x,tail);
+                x += 1;
+            }
+        } else {
+            while x < hw {
+                out[used+x] = box4(src,a,b,2*x);
+                x += 1;
+            }
+        }
+        used += hw;
+        y += 1;
+    }
+    if used != 0 && unsafe { rvl_write_fd(1,out.as_ptr(),used) } != 0 { return false; }
+    true
+}
+
+fn fan_out(scratch: &mut [u8], left: bool, half_only: bool) -> bool {
     let Some(y) = plane(0, W, H) else { return false; };
     let Some(u) = plane(1, CW, CH) else { return false; };
     let Some(v) = plane(2, CW, CH) else { return false; };
@@ -145,6 +180,11 @@ fn fan_out(scratch: &mut [u8], left: bool) -> bool {
     let ud = unsafe { core::slice::from_raw_parts(u.ptr, u.len) };
     let vd = unsafe { core::slice::from_raw_parts(v.ptr, v.len) };
     let (half, quarter) = scratch.split_at_mut(BATCH_BYTES);
+    if half_only {
+        return half_plane(yd,y.stride,W,H,half,false)
+            && half_plane(ud,u.stride,CW,CH,half,left)
+            && half_plane(vd,v.stride,CW,CH,half,left);
+    }
     if !cascade_plane(yd,y.stride,W,H,half,quarter) { return false; }
     if left {
         cascade_left(ud,u.stride,CW,CH,half,quarter)
@@ -155,7 +195,7 @@ fn fan_out(scratch: &mut [u8], left: bool) -> bool {
     }
 }
 
-fn process(scratch: &mut [u8], left: bool) -> u8 {
+fn process(scratch: &mut [u8], left: bool, half_only: bool) -> u8 {
     // The C bridge validates decoded and stream siting before any plane is used.
     loop {
         let state = unsafe { rvl_next() };
@@ -165,7 +205,7 @@ fn process(scratch: &mut [u8], left: bool) -> u8 {
             return 3;
         }
         // Slices local to fan_out are dead before any next or close call.
-        if !fan_out(scratch,left) { return 5; }
+        if !fan_out(scratch,left,half_only) { return 5; }
     }
 }
 
@@ -173,8 +213,9 @@ fn main() -> u8 {
     if unsafe { rvl_open() } != 0 { return 2; }
     let mut scratch = [0u8; SCRATCH_BYTES];
     let mode = unsafe { rvl_preview_chroma() };
-    let result = if mode == 0 || mode == 1 {
-        process(scratch.as_mut_slice(),mode == 1)
+    let output = unsafe { rvl_preview_output_mode() };
+    let result = if (mode == 0 || mode == 1) && (output == 0 || output == 1) {
+        process(scratch.as_mut_slice(),mode == 1,output == 1)
     } else {
         3
     };

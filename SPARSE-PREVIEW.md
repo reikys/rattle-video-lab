@@ -1,4 +1,4 @@
-# Rattle Video Lab alpha.9 — indexed H.264 sparse previews
+# Rattle Video Lab alpha.10 — indexed H.264 sparse previews
 
 Experimental Linux x86-64 AVX2 component. This does not replace the alpha.6
 raw-video tools; those remain available in their existing release. Sparse
@@ -12,6 +12,12 @@ No external FFmpeg executable or Python is needed.
 
     ./bin/rvl-preview --input clip.mp4 --times 21/100,11/5,541/100 --output-dir preview-out
 
+For four bounded workers and both outputs:
+
+    ./bin/rvl-preview --input clip.mp4 --times 21/100,11/5,541/100 --chroma left --parallel 4 --output-dir preview-parallel
+
+Use `--outputs 1080` to produce only `out.1080` and `pts.json`. `--outputs dual` is the default. The measured path uses both outputs; single-output speed is not claimed.
+
 Input: one zero-origin seekable progressive 3840×2160 8-bit H.264 video stream in
 MP4, immutable local file, validated closed IDR anchors. Default is CENTER.
 Use --chroma left for effective LEFT with explicit BT.709 limited-range
@@ -24,8 +30,7 @@ The component requires AVX2 and imports glibc symbols through 2.35;
 execution was tested in the recorded Linux environment, not across all
 distributions, macOS or Windows. Unsupported inputs are rejected. Exit 3
 means files were committed but the stdout report could not be delivered.
-The process uses memory, CPU, 90-second wall, and 64 KiB diagnostic limits;
-it is defense in depth, not a hostile-media sandbox. No power-loss durability
+Both modes bound memory, CPU and diagnostics. The parallel scanner and worker pool share a 90-second runtime watchdog, not a bound on all filesystem calls. Parallel mode additionally needs `close_range` (Linux 5.9 or compatible backport). This is defense in depth, not a hostile-media sandbox. No power-loss durability
 or cleanup after uncatchable termination is promised.
 
 Use the binary and corresponding-source assets together. The source asset
@@ -51,5 +56,6 @@ all H.264 processing.
 
 For the LEFT verification command, see sample-left/README.md inside the release archive.
 
-[Exact LEFT benchmark and reproduction](BENCHMARK-INDEXED-LEFT.md) ·
+[Alpha.10 parallel benchmark](BENCHMARK-POOL-ALPHA10.md) ·
+[Alpha.9 sequential and parallel baseline audit](BENCHMARK-INDEXED-LEFT.md) ·
 [Earlier CENTER benchmark](BENCHMARK-SPARSE-PREVIEW.md).
