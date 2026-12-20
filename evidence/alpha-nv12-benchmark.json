@@ -1,0 +1,45 @@
+{
+  "workload": "48 packed I420 1080p frames to NV12, warm file read to file write and close",
+  "cpu": 0,
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "pairs": 12,
+  "input_sha256": "f478de933e341baed021c0c5eb4568c7be8968ec124a28abba10e9404c4c6cd6",
+  "output_sha256": "96dec6e6909b7396e10c7b8e8646a739c223a4e81c6feda58fdc16479fd57c58",
+  "ffmpeg_lane": "ff-format",
+  "route_trial_seconds": {
+    "ff-format": [
+      0.391914233,
+      0.141174684,
+      0.176205986
+    ],
+    "ff-pixfmt": [
+      0.249289932,
+      0.212631442,
+      0.172041695
+    ]
+  },
+  "ffmpeg": {
+    "wall_median_s": 0.338143816,
+    "wall_p95_s": 0.82049006,
+    "wall_variance_s2": 0.03400321089444578,
+    "cpu_median_s": 0.33436699999999997,
+    "max_wait4_rss_kib": 67656,
+    "fps_median": 142.71485203741884,
+    "output_MBps_median": 443.9002757771876
+  },
+  "rattle_stage0": {
+    "wall_median_s": 3.224887831,
+    "wall_p95_s": 3.665323334,
+    "wall_variance_s2": 0.05511818046174148,
+    "cpu_median_s": 3.1299710000000003,
+    "max_wait4_rss_kib": 27708,
+    "fps_median": 14.890468899721691,
+    "output_MBps_median": 46.31531446569434
+  },
+  "paired_ffmpeg_over_rattle_median": 0.10034557534540264,
+  "paired_median_bootstrap_95_ci": [
+    0.09088264782952238,
+    0.14023214901055855
+  ],
+  "limits": "Synthetic warm Stage0. No codec, O3, fsync, multicore, holdout, or final acceptance. Linux wait4 max RSS is not simultaneous total group RSS."
+}

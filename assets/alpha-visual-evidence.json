@@ -1,0 +1,9 @@
+{
+  "frames": 12,
+  "width": 96,
+  "height": 54,
+  "mismatched_nv12_bytes_vs_ffmpeg": 0,
+  "input_sha256": "0d79fc1113edc41b4eea1eec78a77ea7d46960465300c5c3be82303fa8aab645",
+  "output_sha256": "58bc36a79fc17cb06270b3fd29545990f8225fd5a149fd324d0af4576f9d22fb",
+  "speed_chart_source": "alpha-nv12-benchmark.json"
+}

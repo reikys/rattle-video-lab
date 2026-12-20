@@ -12,3 +12,14 @@ stride 패딩, Mac·Windows는 이 버전의 지원 범위가 아닙니다.
 읽기·쓰기가 신뢰되는 작업 폴더와 검증된 설치 경로에서만 사용하세요.
 이 버전은 공식 Stage0의 `--unproved` 빌드입니다. O3, 형식적 검증,
 종단간 속도 우위는 주장하지 않습니다.
+
+## 성능 비교
+
+![FFmpeg와 Rattle Stage0 알파의 전체 변환 시간](assets/alpha-nv12-wall-time.svg)
+
+Linux 1080p 48프레임의 I420→NV12 전체 변환을 같은 CPU 코어에서 12쌍 측정했습니다.
+중앙값은 FFmpeg 0.338초, Rattle Stage0 알파 3.225초이며, 출력은 모두 바이트 단위로 일치했습니다.
+별도로 보고된 Mac M4 Max의 8.15배 수치는 최적화 C의 2:1 축소 커널 단독 결과입니다.
+H.264 전체 흐름의 별도 비교는 약 1.05배와 1.007배였으며, 이 수치는 Linux Rattle 결과가 아닙니다.
+
+[실제 출력 GIF](assets/alpha-real-output.gif) · [입출력 및 차이맵](assets/alpha-sample-diff.png) · [측정 원자료](evidence/alpha-nv12-runs.csv)
