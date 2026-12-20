@@ -3,7 +3,7 @@
 Measured Linux x86-64 AVX2 release: **v0.1.0-alpha.9**, package SHA-256
 **3d637ea43428f94f3133cc881a57a356880a5753ff85803a08ddffe45349c184**.
 
-![Median end-to-end time for the pinned optimized FFmpeg CLI and Rattle; paired speed ratios and 95% intervals](assets/indexed-left-preview.svg)
+![Original median end-to-end time for sequential FFmpeg CLI commands and Rattle; paired speed ratios and 95% intervals](assets/indexed-left-preview.svg)
 
 Each job opens one local progressive 4K LEFT BT.709 limited H.264 MP4 and writes
 the first display frame at or after each of seven requested times. It writes
@@ -12,15 +12,15 @@ With two successive AREA reductions, both byte streams and the presentation
 timestamps matched on every warm-up and timed observation. Both chroma stages
 preserve LEFT; neither tool changes chroma siting during the timed job.
 
-## Read-to-write time
+## Original sequential FFmpeg comparison
 
-| 4K camera clip | Optimized FFmpeg median / p95 (s) | Rattle median / p95 (s) | Paired speed ratio (95% CI) |
+| 4K camera clip | Sequential FFmpeg median / p95 (s) | Rattle median / p95 (s) | Paired speed ratio (95% CI) |
 | :-- | --: | --: | --: |
 | Leopard at Mount Kenya (untouched) | 8.21 / 9.53 | 4.97 / 6.16 | 1.70× (1.61–1.76) |
 | Jasper railway (retest) | 5.52 / 6.89 | 3.65 / 4.71 | 1.50× (1.31–1.65) |
 | Athirapally Falls (retest) | 5.16 / 7.01 | 3.00 / 3.96 | 1.78× (1.66–1.82) |
 
-| Clip | Fastest FFmpeg option | FFmpeg / Rattle CPU median (s) | FFmpeg / Rattle child peak RSS median (MiB) |
+| Clip | Faster of two sequential FFmpeg options | FFmpeg / Rattle CPU median (s) | FFmpeg / Rattle child peak RSS median (MiB) |
 | :-- | :-- | --: | --: |
 | Leopard at Mount Kenya (untouched) | 4 decode, 2 scale | 17.10 / 13.25 | 205.6 / 189.7 |
 | Jasper railway (retest) | 4 decode, 2 scale | 11.86 / 9.38 | 200.7 / 184.9 |
@@ -36,9 +36,48 @@ blocks per clip after one warm-up per lane. Both CLI thread configurations
 were fixed before the new Leopard footage was evaluated. Retests are
 labelled because the railway was used to diagnose thread contention and
 the waterfall was already measured with an earlier private build. The
-earlier railway passed exactness but reached only 1.18× with the fastest
+earlier railway passed exactness but reached only 1.18× with the faster sequential
 reference and had a slower p95. The posted package changes only LEFT
 decoder scheduling from 3 to 4 threads relative to the mixed candidate.
+
+## Same-CPU bounded parallel FFmpeg retest
+
+![Paired speed ratios and intervals for the two bounded parallel FFmpeg controls](assets/indexed-left-parallel-audit.svg)
+
+The same public alpha.9 binary was separately compared against multiple
+independent FFmpeg CLI seek processes on the same four logical CPUs:
+`parallel22` uses two commands with two decoder threads each;
+`parallel41` uses four commands with one decoder thread each.
+Each command uses one scale thread and one filter graph thread; outputs are
+collected in request order and synced before atomic publication. Both pixel
+streams and PTS matched in every warm-up and timed job. These are retests of
+known clips, not fresh independent holdouts. The waterfall was not retested
+with these parallel controls. There are 12 paired blocks per clip; intervals
+use the same paired bootstrap convention as above.
+
+| Clip | Bounded FFmpeg control | FFmpeg median / p95 (s) | Rattle median / p95 (s) | Paired ratio (95% CI) |
+| :-- | :-- | --: | --: | --: |
+| Jasper railway | parallel22 | 3.62 / 3.83 | 3.31 / 4.16 | 1.08× (0.95–1.15) |
+| Jasper railway | parallel41 | 3.44 / 3.87 | 3.31 / 4.16 | 1.01× (0.92–1.07) |
+| Leopard at Mount Kenya | parallel22 | 5.60 / 6.22 | 4.74 / 7.60 | 1.18× (0.93–1.20) |
+| Leopard at Mount Kenya | parallel41 | 5.45 / 6.10 | 4.74 / 7.60 | 1.15× (0.84–1.21) |
+
+Against the faster bounded parallel control on each clip, both 95% intervals
+include equal speed, and Rattle has a slower p95 on both clips. The retest
+does not establish a speed advantage over this parallel baseline.
+
+Use [the full raw retest logs](evidence/indexed-left-parallel/) or
+[the parallel control script](tools/sparse-preview/ffmpeg-dual-parallel.py)
+for exact parameters. For the normalized fixtures and pinned FFmpeg build:
+
+```sh
+taskset -c 2-5 python3 tools/sparse-preview/ffmpeg-dual-parallel.py \
+  --ffmpeg ./ffmpeg --input fixture.mp4 --output ff-parallel --lane parallel41
+taskset -c 2-5 ./bin/rvl-preview --input fixture.mp4 --chroma left \
+  --times 21/100,11/5,541/100,46/5,59/5,801/50,92/5 --output-dir rattle-run
+cmp ff-parallel/out.1080 rattle-run/out.1080
+cmp ff-parallel/out.540 rattle-run/out.540
+```
 
 ## Exact comparator and reproduction
 
@@ -47,7 +86,7 @@ The comparator uses native x86 assembly, AVX2 and pthreads, accurate
 input seek per requested time, two SWS_AREA LEFT/LEFT filter stages,
 one graph thread, and unrounded encode-input PTS. Settings: 4 decoder
 threads / 2 swscale threads, or 3 / 1. Both references write both files
-and sync before publishing. The table uses the faster tested lane per clip.
+and sync before publishing. The original table uses the faster of two sequential lanes per clip. It does not rank bounded parallel execution.
 Rattle uses its native O3 kernels for resizing and bundled FFmpeg
 libraries for H.264 demux/decode. The comparison is of whole workflows,
 not a claim that the Rattle kernel alone accounts for the difference.

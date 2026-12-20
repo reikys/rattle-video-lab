@@ -1,9 +1,10 @@
 # Rattle Video Lab
 
-**4K LEFT H.264 indexed previews: 1.50–1.78× as fast as optimized FFmpeg 9.1 CLI**
-for the tested seven-time read-to-write workflow on three normalized camera
-clips. The unused Leopard check was **1.70×**. Every 1080p/540p pixel and
-presentation timestamp matched. [Benchmark, intervals and limits](BENCHMARK-INDEXED-LEFT.md).
+**4K LEFT H.264 previews at seven requested times, with both 1080p and 540p outputs.**
+The alpha.9 release measured 1.50–1.78× against sequential accurate-seek
+FFmpeg 9.1 CLI commands; this is not a general FFmpeg speed claim.
+A same-CPU benchmark also tests bounded parallel FFmpeg jobs, with the same
+pixels and presentation timestamps. Neither clip established a speed advantage over bounded parallel FFmpeg. [Both benchmark protocols and results](BENCHMARK-INDEXED-LEFT.md).
 
 Use `--chroma left` for supported progressive LEFT BT.709 limited MP4.
 CENTER remains the default. The indexed preview does not deinterlace.
@@ -27,9 +28,9 @@ as JSON for automation.
 
 ### alpha.9: 4K LEFT indexed H.264 previews
 
-![Paired file-to-file time for optimized FFmpeg 9.1 CLI and native Rattle LEFT previews](assets/indexed-left-preview.svg)
+![Alpha.9 paired speed ratios against bounded parallel FFmpeg under the same four-CPU budget](assets/indexed-left-parallel-audit.svg)
 
-[LEFT benchmark details](BENCHMARK-INDEXED-LEFT.md). These data are for the exact Linux package, not a standalone scaler or general H.264 conversion.
+[LEFT benchmark details and the separate parallel FFmpeg retest](BENCHMARK-INDEXED-LEFT.md). The chart shows the bounded parallel retest. These data are for the exact Linux package, not a standalone scaler or general H.264 conversion.
 
 ### alpha.7 benchmark: progressive CENTER indexed H.264 previews
 
