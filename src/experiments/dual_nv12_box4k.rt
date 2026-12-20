@@ -1,0 +1,157 @@
+// Private two-output raw-video workload; not a released engine.
+// stdin header: 8 bytes, struct <4sHH>, "DU2P" (payload follows on stdin)
+// or "DU2F" (all payload on inherited fd3; stdin contains the header only).
+// Dimensions MUST be 3840x2160. No per-frame headers; tightly packed 8-bit
+// I420 in frame order, caller declares CENTER siting for 2:1 scaling.
+// stdout: packed 3840x2160 NV12 (12,441,600 bytes/frame).
+// inherited fd4: packed 1920x1080 CENTER I420 (3,110,400 bytes/frame).
+// Parent must provide three distinct objects (source, stdout, fd4), drain
+// both outputs concurrently or stage as regular files, and verify status
+// and lengths before promotion. Output paths cannot be atomic as a pair.
+// No bytes for a truncated input frame; an output error can leave partial
+// data from a complete input frame. Discard both outputs on any error.
+// Exit 0 at frame-boundary EOF, 2 bad/truncated header, 3 unsupported
+// header/dimensions, 5 read/write/allocation failure (or SIGPIPE externally).
+// Test: exact output bytes/order for two different 4K frames on DU2P and
+// DU2F against one-pass independent Y/UV packing and CENTER oracle; one
+// frame + truncated second, foreign magic/geometry, closed/not-writable
+// fd4, and EOF with zero frames. Confirm no cross-stream bytes.
+// Stage0 or O3 behavior, correctness, and speed are not yet measured.
+use os::{read, write};
+
+const W: usize = 3840;
+const H: usize = 2160;
+const Y_BYTES: usize = W * H;
+const C_BYTES: usize = (W/2) * (H/2);
+const FRAME_BYTES: usize = Y_BYTES + 2*C_BYTES;
+const BATCH_BYTES: usize = 65536;
+const FRAME_MAP: usize = ((FRAME_BYTES + 4095) / 4096) * 4096;
+const MAP_BYTES: usize = FRAME_MAP + BATCH_BYTES;
+// 4 KiB Linux page granularity. Stage0 can materialize several copies of a
+// large local array, exceeding its fixed 8 MiB stack before main reads input.
+
+
+// The caller supplies a complete planar frame and nonempty bounded scratch.
+fn emit_nv12(fd: u32, y: &[u8], u: &[u8], v: &[u8], scratch: &mut [u8]) -> bool {
+    if !write_exact(fd, y) { return false; }
+    let mut at = 0usize;
+    while at < u.len() {
+        let mut count = u.len() - at;
+        if count > scratch.len()/2 { count = scratch.len()/2; }
+        let mut i = 0usize;
+        while i < count {
+            scratch[2*i] = u[at+i];
+            scratch[2*i+1] = v[at+i];
+            i += 1;
+        }
+        if !write_exact(fd, scratch.split_at(2*count).0) { return false; }
+        at += count;
+    }
+    true
+}
+
+// Exact rounded 2x2 box on the sample grid; this is the explicit CENTER
+// mode, not a substitute for LEFT/TOPLEFT chroma-location-aware processing.
+fn emit_box_plane(fd: u32, src: &[u8], w: usize, h: usize, scratch: &mut [u8]) -> bool {
+    let out_w = w/2;
+    let mut used = 0usize;
+    let mut y = 0usize;
+    while y < h/2 {
+        let a = y*2*w;
+        let b = a+w;
+        let mut x = 0usize;
+        while x < out_w {
+            let i = 2*x;
+            let sum = (src[a+i] as u32) + (src[a+i+1] as u32)
+                + (src[b+i] as u32) + (src[b+i+1] as u32);
+            scratch[used] = ((sum+2)>>2) as u8;
+            used += 1;
+            if used == scratch.len() {
+                if !write_exact(fd, scratch) { return false; }
+                used = 0;
+            }
+            x += 1;
+        }
+        y += 1;
+    }
+    if used != 0 && !write_exact(fd, scratch.split_at(used).0) { return false; }
+    true
+}
+
+// 0 complete; 1 clean EOF; 2 I/O fault; 3 truncated.
+fn read_exact_or_eof(fd: u32, buf: &mut [u8]) -> u8 {
+    let mut at = 0usize;
+    while at < buf.len() {
+        let rest = buf.split_at_mut(at).1;
+        let n = unsafe { read(fd, rest.as_mut_ptr(), rest.len()) };
+        if n == -4 { continue; } // EINTR
+        if n < 0 { return 2; }
+        if n == 0 {
+            if at == 0 { return 1; }
+            return 3;
+        }
+        let got = n as usize;
+        if got > buf.len() - at { return 2; }
+        at += got;
+    }
+    0
+}
+
+fn write_exact(fd: u32, buf: &[u8]) -> bool {
+    let mut at = 0usize;
+    while at < buf.len() {
+        let rest = buf.split_at(at).1;
+        let n = unsafe { write(fd, rest.as_ptr(), rest.len()) };
+        if n == -4 { continue; }
+        if n <= 0 { return false; }
+        let got = n as usize;
+        if got > buf.len() - at { return false; }
+        at += got;
+    }
+    true
+}
+
+fn main() -> u8 {
+    let mut header = [0u8; 8];
+    if read_exact_or_eof(0, header.as_mut_slice()) != 0 { return 2; }
+    // First three ASCII bytes are DU2; fourth chooses the input fd.
+    if header[0] != 68 || header[1] != 85 || header[2] != 50 { return 3; }
+    let in_fd = if header[3] == 80 {
+        0u32
+    } else if header[3] == 70 {
+        3u32
+    } else {
+        return 3;
+    };
+    let w = (header[4] as usize) | ((header[5] as usize) << 8);
+    let h = (header[6] as usize) | ((header[7] as usize) << 8);
+    if w != W || h != H { return 3; }
+
+    // One whole input frame and a reusable 64 KiB output batch, never
+    // allocate a full second frame. Only this function owns the mapping.
+    let backing = unsafe { core::operations::map_pages(MAP_BYTES) };
+    if backing.is_null() { return 5; }
+    let memory = unsafe { core::slice::from_raw_parts_mut(backing, MAP_BYTES) };
+    let (pixels, scratch) = memory.split_at_mut(FRAME_MAP);
+    let frame = pixels.split_at_mut(FRAME_BYTES).0;
+    let result = process_frames(in_fd, frame, scratch);
+    unsafe { core::operations::unmap_pages(backing, MAP_BYTES); }
+    result
+}
+
+fn process_frames(in_fd: u32, frame: &mut [u8], scratch: &mut [u8]) -> u8 {
+    loop {
+        let state = read_exact_or_eof(in_fd, frame);
+        if state == 1 { return 0; }
+        if state != 0 { return 5; }
+        // Both representations are produced from the *same* complete read.
+        let (y, chroma) = frame.split_at(Y_BYTES);
+        let (u, v) = chroma.split_at(C_BYTES);
+        // Write the secondary stream first so a closed fd4 fails before any
+        // of this frame appears on stdout. No claim of atomic dual writes.
+        if !emit_box_plane(4, y, W, H, scratch) { return 5; }
+        if !emit_box_plane(4, u, W/2, H/2, scratch) { return 5; }
+        if !emit_box_plane(4, v, W/2, H/2, scratch) { return 5; }
+        if !emit_nv12(1, y, u, v, scratch) { return 5; }
+    }
+}

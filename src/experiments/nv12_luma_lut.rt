@@ -1,0 +1,175 @@
+// Private fused luma LUT → NV12 experiment, not a released engine.
+// Bytes 0..7 on stdin: little-endian <4sHH> magic, width, height.
+// LUTP: 256 unsigned table bytes (entry for each Y code 0..255) follow
+//        on stdin, then complete tightly packed 8-bit I420 frames.
+// LUTF: same header + table on stdin; payload is on inherited readable fd3.
+// Old NV12, NV1F and BX2C dispatch and byte semantics stay unchanged.
+// All LUT modes accept even dimensions 2..1920 × 2..1080. No PTS, color
+// metadata, resampling, range conversion or chroma transforms. Each Y byte
+// is replaced with the corresponding table entry; each U,V pair is unchanged
+// except layout. Table can be identity, nonmonotonic, or any byte function.
+// The complete current input frame is acquired once, then updated in place;
+// no full-frame output allocation. Short metadata: exit 2; bad dimensions/
+// magic: exit 3; short frame/I/O failure: exit 5. At clean frame EOF: exit 0.
+// No output for a partial input frame, but caller must discard incomplete
+// files after output I/O failure. This prototype has not run natively.
+use os::{read, write};
+
+const MAX_W: usize = 1920;
+const MAX_H: usize = 1080;
+const MAX_BYTES: usize = MAX_W * MAX_H * 3 / 2;
+const BATCH_BYTES: usize = 65536;
+// 4 KiB Linux page granularity. Stage0 can materialize several copies of a
+// large local array, exceeding its fixed 8 MiB stack before main reads input.
+const FRAME_MAP: usize = ((MAX_BYTES + 4095) / 4096) * 4096;
+const MAP_BYTES: usize = FRAME_MAP + BATCH_BYTES;
+
+// The caller supplies a complete planar frame and nonempty bounded scratch.
+fn emit_nv12(y: &[u8], u: &[u8], v: &[u8], scratch: &mut [u8]) -> bool {
+    if !write_exact(y) { return false; }
+    let mut at = 0usize;
+    while at < u.len() {
+        let mut count = u.len() - at;
+        if count > scratch.len()/2 { count = scratch.len()/2; }
+        let mut i = 0usize;
+        while i < count {
+            scratch[2*i] = u[at+i];
+            scratch[2*i+1] = v[at+i];
+            i += 1;
+        }
+        if !write_exact(scratch.split_at(2*count).0) { return false; }
+        at += count;
+    }
+    true
+}
+
+// Exact rounded 2x2 box on the sample grid; this is the explicit CENTER
+// mode, not a substitute for LEFT/TOPLEFT chroma-location-aware processing.
+fn emit_box_plane(src: &[u8], w: usize, h: usize, scratch: &mut [u8]) -> bool {
+    let out_w = w/2;
+    let mut used = 0usize;
+    let mut y = 0usize;
+    while y < h/2 {
+        let a = y*2*w;
+        let b = a+w;
+        let mut x = 0usize;
+        while x < out_w {
+            let i = 2*x;
+            let sum = (src[a+i] as u32) + (src[a+i+1] as u32)
+                + (src[b+i] as u32) + (src[b+i+1] as u32);
+            scratch[used] = ((sum+2)>>2) as u8;
+            used += 1;
+            if used == scratch.len() {
+                if !write_exact(scratch) { return false; }
+                used = 0;
+            }
+            x += 1;
+        }
+        y += 1;
+    }
+    if used != 0 && !write_exact(scratch.split_at(used).0) { return false; }
+    true
+}
+
+// 0 complete; 1 clean EOF; 2 I/O fault; 3 truncated.
+fn read_exact_or_eof(fd: u32, buf: &mut [u8]) -> u8 {
+    let mut at = 0usize;
+    while at < buf.len() {
+        let rest = buf.split_at_mut(at).1;
+        let n = unsafe { read(fd, rest.as_mut_ptr(), rest.len()) };
+        if n == -4 { continue; } // EINTR
+        if n < 0 { return 2; }
+        if n == 0 {
+            if at == 0 { return 1; }
+            return 3;
+        }
+        let got = n as usize;
+        if got > buf.len() - at { return 2; }
+        at += got;
+    }
+    0
+}
+
+fn write_exact(buf: &[u8]) -> bool {
+    let mut at = 0usize;
+    while at < buf.len() {
+        let rest = buf.split_at(at).1;
+        let n = unsafe { write(1, rest.as_ptr(), rest.len()) };
+        if n == -4 { continue; }
+        if n <= 0 { return false; }
+        let got = n as usize;
+        if got > buf.len() - at { return false; }
+        at += got;
+    }
+    true
+}
+
+fn main() -> u8 {
+    // Private launcher protocol: NV12 or BX2C magic, LE16 width/height;
+    // followed by tightly packed I420 frames. No container or PTS metadata.
+    let mut header = [0u8; 8];
+    if read_exact_or_eof(0, header.as_mut_slice()) != 0 { return 2; }
+    let lut_prefix = header[0] == 76 && header[1] == 85 && header[2] == 84;
+    let lut_fd = lut_prefix && header[3] == 70;
+    let lut = lut_fd || (lut_prefix && header[3] == 80);
+    let nv12_fd = header[0] == 78 && header[1] == 86 && header[2] == 49 && header[3] == 70;
+    let from_fd = nv12_fd || lut_fd;
+    let nv12 = lut || nv12_fd || (header[0] == 78 && header[1] == 86 && header[2] == 49 && header[3] == 50);
+    let video_fd = if from_fd { 3u32 } else { 0u32 };
+    let box2 = header[0] == 66 && header[1] == 88 && header[2] == 50 && header[3] == 67;
+    if !nv12 && !box2 { return 3; }
+    let w = (header[4] as usize) | ((header[5] as usize) << 8);
+    let h = (header[6] as usize) | ((header[7] as usize) << 8);
+    if w < 2 || h < 2 || (w & 1) != 0 || (h & 1) != 0 || w > MAX_W || h > MAX_H {
+        return 3;
+    }
+    if box2 && ((w & 3) != 0 || (h & 3) != 0) { return 3; }
+    let mut table = [0u8; 256];
+    if lut && read_exact_or_eof(0, table.as_mut_slice()) != 0 { return 2; }
+    let transform = if lut { Some(&table) } else { None };
+    // Complete-frame buffering avoids publishing any bytes from a truncated frame.
+    let y_size = w*h;
+    let chroma_w = w/2;
+    let chroma_h = h/2;
+    let chroma_size = chroma_w*chroma_h;
+    let byte_count = y_size+2*chroma_size;
+    let backing = unsafe { core::operations::map_pages(MAP_BYTES) };
+    if backing.is_null() { return 5; }
+    // Only one mapping, exclusively owned by this function. All paths from
+    // process_frames return here before unmapping, with no escaping reference.
+    let memory = unsafe { core::slice::from_raw_parts_mut(backing, MAP_BYTES) };
+    let (pixels, scratch) = memory.split_at_mut(FRAME_MAP);
+    let frame = pixels.split_at_mut(byte_count).0;
+    let result = process_frames(frame, scratch, y_size, chroma_size, w, h, nv12, video_fd, transform);
+    unsafe { core::operations::unmap_pages(backing, MAP_BYTES); }
+    result
+}
+
+fn process_frames(frame: &mut [u8], scratch: &mut [u8], y_size: usize,
+                  chroma_size: usize, w: usize, h: usize, nv12: bool, video_fd: u32,
+                  transform: Option<&[u8; 256]>) -> u8 {
+    loop {
+        let state = read_exact_or_eof(video_fd, frame);
+        if state == 1 { return 0; }
+        if state != 0 { return 5; }
+        // Do not begin writing a frame until its complete byte count was read.
+        // End the mutable luma borrow before borrowing the Y/U/V slices.
+        if let Some(table) = transform {
+            let luma = frame.split_at_mut(y_size).0;
+            let mut i = 0usize;
+            while i < luma.len() {
+                luma[i] = table[luma[i] as usize];
+                i += 1;
+            }
+        }
+        let (y, chroma) = frame.split_at(y_size);
+        let (u, v) = chroma.split_at(chroma_size);
+        if nv12 {
+            if !emit_nv12(y, u, v, scratch) { return 5; }
+        } else {
+            if !emit_box_plane(y, w, h, scratch) { return 5; }
+            if !emit_box_plane(u, w/2, h/2, scratch) { return 5; }
+            if !emit_box_plane(v, w/2, h/2, scratch) { return 5; }
+        }
+    }
+}

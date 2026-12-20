@@ -1,0 +1,53 @@
+{
+  "scope": "Independent Sintel trailer. Unspecified range in source treated as limited for fixture generation; pre-normalized to full range and assigned BT.709 tags for matched test inputs, no transfer conversion; numeric luma gamma 0.8 plus byte-exact NV12 layout, warm packed raw file read to output close; official from-source O3 package candidate, no transfer conversion, codec or distribution.",
+  "pairs": 24,
+  "frames": 120,
+  "cpu": 7,
+  "output_storage": "cloud disk",
+  "width": 854,
+  "height": 480,
+  "source_hash": "e4d32ade83fdc020c2a4628a386cd5d00344de06a59e61a4770f217d822c53b5",
+  "output_hash": "ca6b9cb45dd7bbba7776e875ce2ae714f45628351aa5fad58629d74c8bd1ebba",
+  "ffmpeg_route": "ff-pixfmt",
+  "route_trials": {
+    "ff-format": [
+      0.11273232199999939,
+      0.11162850900001331,
+      0.11028973700001643,
+      0.10981267699997943
+    ],
+    "ff-pixfmt": [
+      0.10890794399998072,
+      0.09150688299999388,
+      0.11331962599999201,
+      0.10627236499999526
+    ]
+  },
+  "stats": {
+    "ff-pixfmt": {
+      "wall_median_s": 0.12584162550000144,
+      "p95_s": 0.32217014300002234,
+      "variance_s2": 0.0063658885028286755,
+      "median_cpu_s": 0.125236,
+      "median_user_cpu_s": 0.0863755,
+      "median_system_cpu_s": 0.041791999999999996,
+      "max_rss_kib": 17056,
+      "fps_by_wall_median": 953.5795451084556
+    },
+    "rattle-o3-fused": {
+      "wall_median_s": 0.05451607300000205,
+      "p95_s": 0.07556840399999487,
+      "variance_s2": 9.034230862212238e-05,
+      "median_cpu_s": 0.0542175,
+      "median_user_cpu_s": 0.031098,
+      "median_system_cpu_s": 0.025663,
+      "max_rss_kib": 14820,
+      "fps_by_wall_median": 2201.185694354681
+    }
+  },
+  "paired_ffmpeg_over_rattle": [
+    2.2811738415369884,
+    2.0871322480414554,
+    2.6485149086068316
+  ]
+}
