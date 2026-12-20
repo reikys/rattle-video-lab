@@ -1,0 +1,92 @@
+name: Build pinned official Rattle toolchain
+
+on:
+  push:
+    branches: [rvl/toolchain-3237c1496]
+    paths: [.github/workflows/rattle-official-bootstrap.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rvl-toolchain-3237c1496
+  cancel-in-progress: false
+
+jobs:
+  full-official-bootstrap:
+    runs-on: ubuntu-24.04
+    env:
+      RATTLE_SHA: 3237c1496bb7566637d2bacf51c67d8c984d4e56
+      JOBS: 4
+      JOB_MEMORY: 4
+      CARGO_BUILD_JOBS: 4
+      SOURCE_SHA256: 4e5d430bc3da0ac290af65d97899923e08cb2941e95258d198666c8b752446f0
+    steps:
+      - name: Pin the upstream source and prepare disposable runner resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          uname -sm
+          lscpu | sed -n '1,23p'
+          free -h
+          df -h "$RUNNER_TEMP" /mnt
+          grep -qw avx2 /proc/cpuinfo
+          work="/mnt/rvl-official-${GITHUB_RUN_ID:?}"
+          [[ "$GITHUB_RUN_ID" =~ ^[0-9]+$ && ! -e "$work" ]]
+          test "$(df -B1 --output=avail /mnt | tail -1)" -ge $((40*1024*1024*1024))
+          sudo install -d -m 700 -o "$(id -u)" -g "$(id -g)" "$work"
+          printf 'RVL_WORK=%s\n' "$work" >> "$GITHUB_ENV"
+          cd "$work"
+          # Only this disposable runner's new swap file, never other swap.
+          umask 077
+          fallocate -l 24G "$work/swap"
+          sudo mkswap "$work/swap"
+          sudo swapon "$work/swap"
+          free -h
+          awk '/^(MemTotal|SwapTotal):/ { t+=$2 } END { exit(t < 30*1024*1024) }' /proc/meminfo
+          curl --proto =https --proto-redir =https --fail --silent --show-error --location \
+            "https://codeload.github.com/anthropics/rattle/tar.gz/$RATTLE_SHA" -o source.tgz
+          printf '%s  source.tgz\n' "$SOURCE_SHA256" | sha256sum -c -
+          mkdir -p source
+          tar --no-same-owner --no-same-permissions --strip-components=1 -xzf source.tgz -C source
+          for program in cc make git cmake rustup zstd; do command -v "$program"; done
+      - name: Build all upstream bootstrap stages without a downloaded compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RVL_WORK/source/antt"
+          rustup target add x86_64-unknown-linux-musl
+          cd ../rattle
+          ./bootstrap.sh 2>&1 | tee "$RVL_WORK/bootstrap.log"
+          grep -F 'Stages 4 and 5 are equal' "$RVL_WORK/bootstrap.log"
+          cmp build/stage4/rattle build/stage5/rattle
+          sha256sum build/rattle
+          build/rattle --help | sed -n '1,15p'
+          mkdir -p "$RVL_WORK/verified"
+          install -m 755 build/rattle "$RVL_WORK/verified/rattle"
+          cp ../LICENSE ../NOTICE "$RVL_WORK/verified/"
+          (
+            cd "$RVL_WORK/verified"
+            sha256sum rattle > SHA256SUMS
+            printf 'source_commit=%s\nworkflow_run=%s\nbootstrap_stage4_and_stage5_equal=yes\n' "$RATTLE_SHA" "$GITHUB_RUN_ID" > BUILD-PROVENANCE.txt
+            zstd -T2 -q -f rattle -o rattle.zst
+            rm -- rattle
+          )
+      - name: Preserve toolchain for validation, not a release
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rvl-official-toolchain-3237c1496
+          path: |
+            ${{ env.RVL_WORK }}/verified/
+            ${{ env.RVL_WORK }}/bootstrap.log
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
+      - name: Preserve only this failed bootstrap log
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rvl-bootstrap-failure-log
+          path: ${{ env.RVL_WORK }}/bootstrap.log
+          retention-days: 3
+          if-no-files-found: ignore
