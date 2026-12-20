@@ -206,22 +206,25 @@ static int pts_manifest(int trace,int out,int count)
 int main(int argc,char **argv)
 {
     if(argc==2&&!strcmp(argv[1],"--help")){
-        puts("rvl-preview --input FILE --times NUM/DEN[,NUM/DEN] --output-dir NEW_DIRECTORY");
-        puts("Linux AVX2 research preview for 4K CENTER H.264 MP4, 1080p/540p I420 plus PTS.");
+        puts("rvl-preview --input FILE --times NUM/DEN[,NUM/DEN] --output-dir NEW_DIRECTORY [--chroma center|left]");
+        puts("Linux AVX2 preview for progressive 4K H.264 MP4; CENTER is default, LEFT requires --chroma left and explicit BT.709 limited range. No chroma conversion.");
         return 0;
     }
     if(argc==2&&!strcmp(argv[1],"--version")){
-        puts("rvl-preview 0.1.0-alpha.8 (Linux indexed preview CLI)");
+        puts("rvl-preview 0.1.0-alpha.9 (Linux indexed preview CLI)");
         return 0;
     }
-    const char *source=NULL,*times=NULL,*dest=NULL;
-    if(argc!=7)return err("arguments");
+    const char *source=NULL,*times=NULL,*dest=NULL,*chroma=NULL;
+    if(argc!=7&&argc!=9)return err("arguments");
     for(int i=1;i<argc;i+=2){
         if(!strcmp(argv[i],"--input")&&!source)source=argv[i+1];
         else if(!strcmp(argv[i],"--times")&&!times)times=argv[i+1];
         else if(!strcmp(argv[i],"--output-dir")&&!dest)dest=argv[i+1];
+        else if(!strcmp(argv[i],"--chroma")&&!chroma)chroma=argv[i+1];
         else return err("arguments");
     }
+    if(chroma&&strcmp(chroma,"center")&&strcmp(chroma,"left"))return err("arguments");
+    const char *decode_threads=chroma&&!strcmp(chroma,"left")?"4":"3";
     int count=parse_times(times);
     if(!source||!dest||!*dest||!count||strlen(dest)>=PATH_MAX)return err("arguments");
     char bin[PATH_MAX],path[PATH_MAX],stage[64]="";
@@ -293,7 +296,8 @@ int main(int argc,char **argv)
         if(child_budget()||dup2(fd,3)<0||dup2(high,1)<0||dup2(low,4)<0||dup2(pipe_out,2)<0||
            clearenv()||setenv("LC_ALL","C",1)||setenv("RVL_INPUT","/proc/self/fd/3",1)||
            setenv("RVL_ALLOW_DUAL_4K","1",1)||setenv("RVL_MAX_FRAMES","600",1)||
-           setenv("RVL_DECODE_THREADS","3",1)||setenv("RVL_DECODE_THREAD_MODE","hybrid",1)||
+           setenv("RVL_PREVIEW_CHROMA",chroma?chroma:"center",1)||
+           setenv("RVL_DECODE_THREADS",decode_threads,1)||setenv("RVL_DECODE_THREAD_MODE","hybrid",1)||
            setenv("RVL_PREVIEW_INDEX_SELF","1",1)||setenv("RVL_PREVIEW_TRACE","1",1)||
            setenv("RVL_PREVIEW_TIMES",times,1))_exit(127);
         execl(bin,bin,(char*)NULL);

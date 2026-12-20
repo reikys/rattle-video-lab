@@ -9,9 +9,11 @@
  * and only until the next next/close. Extent includes inter-row padding, not
  * padding after the last active row. Plane 0: Y, 1: U, 2: V. */
 /* The only geometry above the 1920x1080 cap is exact 3840x2160,
- * enabled only when RVL_ALLOW_DUAL_4K=1 and CENTER chroma is explicit. */
+ * enabled only for the exact validated CENTER or LEFT chroma mode. */
 int rvl_open(void);
 int rvl_next(void);
+/* The immutable prefetch mode after open: 0 CENTER, 1 LEFT, negative on failure. */
+int rvl_preview_chroma(void);
 /* libavcodec FF_THREAD_* bitmask actually selected, 0 when single-threaded.
  * A negative return means the decoder is not open. No production option. */
 int rvl_actual_thread_mode(void);

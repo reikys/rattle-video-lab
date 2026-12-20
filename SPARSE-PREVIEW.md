@@ -1,21 +1,21 @@
-# Rattle Video Lab alpha.8 — indexed H.264 sparse previews
+# Rattle Video Lab alpha.9 — indexed H.264 sparse previews
 
 Experimental Linux x86-64 AVX2 component. This does not replace the alpha.6
 raw-video tools; those remain available in their existing release. Sparse
 preview reads a supported local MP4 and writes the first displayed frame at
-or after each requested time as packed 1080p and 540p CENTER I420, with
+or after each requested time as packed 1080p and 540p I420, preserving the selected siting, with
 PTS in JSON. This is not full-frame H.264 conversion, encoding or audio
-processing. It uses bundled FFmpeg libraries for demuxing and decoding,
+processing. Interlaced streams or frames detected during decoding are rejected;
+no deinterlacing is performed. It uses bundled FFmpeg libraries for demuxing and decoding,
 and native official O3 (linked unproved) Rattle to compute the pixel outputs.
-No external FFmpeg executable or Python is needed. Interlaced streams or
-frames detected during decoding are rejected. No deinterlacing is performed.
-The published alpha.7 performance study was limited to progressive inputs;
-this corrective release makes no new performance claim.
+No external FFmpeg executable or Python is needed.
 
     ./bin/rvl-preview --input clip.mp4 --times 21/100,11/5,541/100 --output-dir preview-out
 
-Input: one zero-origin seekable progressive 3840×2160 8-bit CENTER H.264 video stream in
-MP4, immutable local file, validated closed IDR anchors. Use nonnegative
+Input: one zero-origin seekable progressive 3840×2160 8-bit H.264 video stream in
+MP4, immutable local file, validated closed IDR anchors. Default is CENTER.
+Use --chroma left for effective LEFT with explicit BT.709 limited-range
+frame and stream metadata. No chroma conversion or deinterlacing. Use nonnegative
 NUM/DEN seconds; request ticks or selected frames cannot repeat. Expect
 out.1080, out.540 and pts.json, published together to a new directory.
 Use a trusted existing output parent on a Linux filesystem that supports
@@ -34,7 +34,22 @@ and reproduction steps for the shared libraries. Package notices include
 Rattle licensing and attribution. This project is not affiliated with
 FFmpeg and makes no blanket patent or platform-certification claim.
 
-## Verify the included synthetic sample
+The output parent filesystem must support renameat2(RENAME_NOREPLACE) and
+directory fsync. Four matching FFmpeg shared libraries are replaceable with
+ABI-compatible builds. For notices covering vendored Rattle core code, see
+licenses/THIRD-PARTY-NOTICES.txt.
+
+## Offline synthetic self-check
 
     ./bin/rvl-preview --input sample/clip.mp4 --times 0/1,1/8,1/4,1/2 --output-dir smoke
     (cd smoke && sha256sum -c ../sample/expected.sha256)
+
+The sample is a generated video pattern, not a timing fixture or native
+footage. The previous alpha.7 published timing covers only progressive 4K inputs.
+The LEFT profile is a scoped sparse-preview workflow, not a claim about
+all H.264 processing.
+
+For the LEFT verification command, see sample-left/README.md inside the release archive.
+
+[Exact LEFT benchmark and reproduction](BENCHMARK-INDEXED-LEFT.md) ·
+[Earlier CENTER benchmark](BENCHMARK-SPARSE-PREVIEW.md).

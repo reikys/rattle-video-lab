@@ -1,7 +1,8 @@
-// Private one-decode 1080p/540p CENTER pyramid. Rattle owns pixels.
+// Private one-decode 1080p/540p CENTER or LEFT pyramid; do not infer siting.
 unsafe extern "C" {
     fn rvl_open() -> i32;
     fn rvl_next() -> i32;
+    fn rvl_preview_chroma() -> i32;
     fn rvl_close() -> i32;
     fn rvl_width() -> usize;
     fn rvl_height() -> usize;
@@ -82,7 +83,61 @@ fn cascade_plane(src: &[u8], stride: usize, w: usize, h: usize, half: &mut [u8],
     true
 }
 
-fn fan_out(scratch: &mut [u8]) -> bool {
+// LEFT/LEFT 8-bit area, pinned FFmpeg 9.1 native x86 rounding profile.
+// At vertical end, the reference switches back to rounded scalar filtering.
+fn left_h(src: &[u8], row: usize, x: usize) -> u32 {
+    if x == 0 {
+        return (9362u32*(src[row] as u32)+7022u32*(src[row+1] as u32))>>7;
+    }
+    let i = row + 2*x;
+    16*((src[i-1] as u32) + 4*(src[i] as u32) + 3*(src[i+1] as u32))
+}
+
+fn left_pixel(src: &[u8], a: usize, b: usize, x: usize, tail: bool) -> u8 {
+    let fa = left_h(src, a, x);
+    let fb = left_h(src, b, x);
+    (if tail { (fa+fb+128)>>8 } else { ((fa>>5)+(fb>>5)+4)>>3 }) as u8
+}
+
+fn cascade_left(src: &[u8], stride: usize, w: usize, h: usize, half: &mut [u8], quarter: &mut [u8]) -> bool {
+    let hw = w/2;
+    let qw = hw/2;
+    let mut hi = 0usize;
+    let mut qi = 0usize;
+    let mut y = 0usize;
+    while y < h/4 {
+        if hi+2*hw > half.len() || qi+qw > quarter.len() {
+            if unsafe { rvl_write_fd(4, quarter.as_ptr(), qi) } != 0 { return false; }
+            if unsafe { rvl_write_fd(1, half.as_ptr(), hi) } != 0 { return false; }
+            hi = 0;
+            qi = 0;
+        }
+        let a = 4*y*stride;
+        let b = a+stride;
+        let c = b+stride;
+        let d = c+stride;
+        let tail = y+1 == h/4;
+        let mut x = 0usize;
+        while x < hw {
+            half[hi+x] = left_pixel(src,a,b,x,false);
+            half[hi+hw+x] = left_pixel(src,c,d,x,tail);
+            x += 1;
+        }
+        x = 0;
+        while x < qw {
+            quarter[qi+x] = left_pixel(half,hi,hi+hw,x,tail);
+            x += 1;
+        }
+        hi += 2*hw;
+        qi += qw;
+        y += 1;
+    }
+    if qi != 0 && unsafe { rvl_write_fd(4, quarter.as_ptr(), qi) } != 0 { return false; }
+    if hi != 0 && unsafe { rvl_write_fd(1, half.as_ptr(), hi) } != 0 { return false; }
+    true
+}
+
+fn fan_out(scratch: &mut [u8], left: bool) -> bool {
     let Some(y) = plane(0, W, H) else { return false; };
     let Some(u) = plane(1, CW, CH) else { return false; };
     let Some(v) = plane(2, CW, CH) else { return false; };
@@ -90,13 +145,18 @@ fn fan_out(scratch: &mut [u8]) -> bool {
     let ud = unsafe { core::slice::from_raw_parts(u.ptr, u.len) };
     let vd = unsafe { core::slice::from_raw_parts(v.ptr, v.len) };
     let (half, quarter) = scratch.split_at_mut(BATCH_BYTES);
-    cascade_plane(yd,y.stride,W,H,half,quarter)
-      && cascade_plane(ud,u.stride,CW,CH,half,quarter)
-      && cascade_plane(vd,v.stride,CW,CH,half,quarter)
+    if !cascade_plane(yd,y.stride,W,H,half,quarter) { return false; }
+    if left {
+        cascade_left(ud,u.stride,CW,CH,half,quarter)
+          && cascade_left(vd,v.stride,CW,CH,half,quarter)
+    } else {
+        cascade_plane(ud,u.stride,CW,CH,half,quarter)
+          && cascade_plane(vd,v.stride,CW,CH,half,quarter)
+    }
 }
 
-fn process(scratch: &mut [u8]) -> u8 {
-    // The C helper only accepts actual CENTER when RVL_ALLOW_DUAL_4K=1.
+fn process(scratch: &mut [u8], left: bool) -> u8 {
+    // The C bridge validates decoded and stream siting before any plane is used.
     loop {
         let state = unsafe { rvl_next() };
         if state == 0 { return 0; }
@@ -105,14 +165,19 @@ fn process(scratch: &mut [u8]) -> u8 {
             return 3;
         }
         // Slices local to fan_out are dead before any next or close call.
-        if !fan_out(scratch) { return 5; }
+        if !fan_out(scratch,left) { return 5; }
     }
 }
 
 fn main() -> u8 {
     if unsafe { rvl_open() } != 0 { return 2; }
     let mut scratch = [0u8; SCRATCH_BYTES];
-    let result = process(scratch.as_mut_slice());
+    let mode = unsafe { rvl_preview_chroma() };
+    let result = if mode == 0 || mode == 1 {
+        process(scratch.as_mut_slice(),mode == 1)
+    } else {
+        3
+    };
     let closed = unsafe { rvl_close() };
     if result == 0 && closed != 0 { 6 } else { result }
 }
