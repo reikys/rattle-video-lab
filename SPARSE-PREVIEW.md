@@ -1,4 +1,4 @@
-# Rattle Video Lab alpha.7 — indexed H.264 sparse previews
+# Rattle Video Lab alpha.8 — indexed H.264 sparse previews
 
 Experimental Linux x86-64 AVX2 component. This does not replace the alpha.6
 raw-video tools; those remain available in their existing release. Sparse
@@ -7,11 +7,14 @@ or after each requested time as packed 1080p and 540p CENTER I420, with
 PTS in JSON. This is not full-frame H.264 conversion, encoding or audio
 processing. It uses bundled FFmpeg libraries for demuxing and decoding,
 and native official O3 (linked unproved) Rattle to compute the pixel outputs.
-No external FFmpeg executable or Python is needed.
+No external FFmpeg executable or Python is needed. Interlaced streams or
+frames detected during decoding are rejected. No deinterlacing is performed.
+The published alpha.7 performance study was limited to progressive inputs;
+this corrective release makes no new performance claim.
 
     ./bin/rvl-preview --input clip.mp4 --times 21/100,11/5,541/100 --output-dir preview-out
 
-Input: one zero-origin seekable 3840×2160 8-bit CENTER H.264 video stream in
+Input: one zero-origin seekable progressive 3840×2160 8-bit CENTER H.264 video stream in
 MP4, immutable local file, validated closed IDR anchors. Use nonnegative
 NUM/DEN seconds; request ticks or selected frames cannot repeat. Expect
 out.1080, out.540 and pts.json, published together to a new directory.

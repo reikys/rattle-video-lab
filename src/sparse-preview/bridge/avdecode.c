@@ -205,7 +205,9 @@ int rvl_open(void)
     }
     AVStream *stream = d.format->streams[d.stream];
 #ifdef RVL_HOSTED_MOV_ONLY
-    if (stream->codecpar->codec_id != AV_CODEC_ID_H264) {
+    if (stream->codecpar->codec_id != AV_CODEC_ID_H264 ||
+        (stream->codecpar->field_order != AV_FIELD_PROGRESSIVE &&
+         stream->codecpar->field_order != AV_FIELD_UNKNOWN)) {
         ret = AVERROR_INVALIDDATA;
         goto error;
     }
@@ -245,7 +247,8 @@ static int check_planes(void)
         f->width <= 0 || f->height <= 0 || (f->width & 1) || (f->height & 1) ||
         ((f->width > 1920 || f->height > 1080) &&
          !(d.allow_dual_4k && f->width == 3840 && f->height == 2160)) ||
-        (f->flags & AV_FRAME_FLAG_CORRUPT))
+        (f->flags & AV_FRAME_FLAG_CORRUPT) ||
+        (d.allow_dual_4k && (f->flags & AV_FRAME_FLAG_INTERLACED)))
         return AVERROR_INVALIDDATA;
     if (f->width == 3840 && f->height == 2160) {
         if (f->chroma_location != AVCHROMA_LOC_CENTER) {
