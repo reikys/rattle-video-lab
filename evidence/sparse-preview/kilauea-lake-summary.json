@@ -1,0 +1,43 @@
+{
+  "same_preregistered_camera_fixtures": true,
+  "file_output_verified": true,
+  "paired_blocks": 12,
+  "lanes": {
+    "rattle": {
+      "wall_median_s": 2.7489955865,
+      "wall_p95_s": 3.3043409637,
+      "cpu_median_s": 5.9368175,
+      "max_child_rss_median_kib": 150934.0
+    },
+    "each4": {
+      "wall_median_s": 4.3553565445,
+      "wall_p95_s": 4.85332261005,
+      "cpu_median_s": 8.605944000000001,
+      "max_child_rss_median_kib": 197402.0
+    },
+    "each3": {
+      "wall_median_s": 4.5857237795,
+      "wall_p95_s": 5.2094503497,
+      "cpu_median_s": 8.136389000000001,
+      "max_child_rss_median_kib": 166676.0
+    }
+  },
+  "comparisons": {
+    "each4": {
+      "paired_speedup": 1.5935449546457034,
+      "ci95": [
+        1.4344244107986515,
+        1.69592897589206
+      ],
+      "screen_gate": true
+    },
+    "each3": {
+      "paired_speedup": 1.669862581353069,
+      "ci95": [
+        1.5366311172765015,
+        1.757944432528499
+      ],
+      "screen_gate": true
+    }
+  }
+}

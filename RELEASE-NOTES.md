@@ -1,5 +1,19 @@
 ## v0.1.0-alpha.6 · One-read 1080p and 540p from packed 4K CENTER I420
 
+## v0.1.0-alpha.7 — indexed H.264 preview (Linux, experimental)
+
+- Added the separate rvl-preview CLI for seven or other explicitly requested
+  times in a supported local 4K CENTER H.264 MP4, with paired 1080p/540p
+  raw outputs and exact PTS. Existing raw releases remain available.
+- Packaged comparison against pinned FFmpeg 9.1 CLI: 1.40× and 1.59× on two
+  native-4K camera sources, 12 balanced paired blocks per source and exact
+  pixels/timestamps. This is a sparse-preview workflow, not a general
+  transcoding or isolated-kernel claim.
+- Linux x86-64 AVX2 only, trusted immutable local media, plus accompanying
+  FFmpeg LGPL corresponding sources and Rattle notices.
+
+See [usage and limits](SPARSE-PREVIEW.md) and the [benchmark](BENCHMARK-SPARSE-PREVIEW.md).
+
 `rattle-pyramid` produces both raw CENTER I420 outputs in one pass. The
 second output cascades two separately rounded 2×2 box operations. Both
 use exact pinned FFmpeg 9.1 reference bytes. Across two independent

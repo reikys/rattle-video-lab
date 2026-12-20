@@ -1,5 +1,14 @@
 # Rattle Video Lab
 
+**지정 시점 H.264 미리보기 · Linux 연구 프리릴리스.** 독립 4K 영상 두 편에서
+요청한 7개 시점을 최적화한 FFmpeg 9.1 CLI보다 **1.40배·1.59배** 빠르게
+추출했습니다. 1080p·540p 픽셀과 타임스탬프는 모두 일치했습니다.
+[사용법과 지원 범위](SPARSE-PREVIEW.md) · [동일 입력 벤치마크](BENCHMARK-SPARSE-PREVIEW.md)
+
+기존 원시 프레임 도구와 별개입니다. 이 기능은 FFmpeg 라이브러리로
+압축 영상을 읽고, 두 해상도 변환은 Rattle로 처리합니다. 현재 4K CENTER
+H.264 MP4의 제한된 입력만 지원하며 macOS와 Windows에서는 검증하지 않았습니다.
+
 **4K 원시 I420에서 1080p와 540p를 한 번에 출력합니다. 단일 논리 CPU에서 FFmpeg 9.1 대비 2.42–3.29배였습니다.**
 
 **별도 NV12 변환 비교:** alpha.5는 같은 작업에서 **FFmpeg 9.1 대비 3.42배**, **첫 공개판 대비 31.4배** 빨랐습니다. [원자료](BENCHMARK-RELEASE-NV12.md).
@@ -36,7 +45,7 @@ NV12는 같은 입력 24프레임을 파일 읽기부터 출력 닫기까지 12�
 
 [NV12 측정법·원자료·버전 기록](BENCHMARK-RELEASE-NV12.md) · [4K LEFT 측정 자료](BENCHMARK-RAW-LEFT.md)
 
-## 지원 범위
+## 원시 프레임 도구의 지원 범위
 
 - **I420→NV12:** packed 8비트 원시 프레임 변환. 선택적으로 밝기 LUT 적용.
 - **4K→1080p:** [CENTER](BENCHMARK-RAW-CENTER.md) 또는 [BT.709 제한 범위 LEFT](BENCHMARK-RAW-LEFT.md).
@@ -48,3 +57,4 @@ Linux x86-64-v3(AVX2), glibc 2.34+, 마운트된 `/proc`이 필요합니다.
 공식 Rattle O3 빌드이며 애플리케이션 증명은 수행하지 않았습니다. 압축
 영상 디코딩·인코딩, 컨테이너·오디오 처리, 네이티브 macOS·Windows는
 지원하지 않습니다. 위 배속은 FFmpeg 전체 파이프라인 비교가 아닙니다.
+별도의 [H.264 미리보기](SPARSE-PREVIEW.md)는 Linux AVX2와 glibc 2.35 이상이 필요합니다.

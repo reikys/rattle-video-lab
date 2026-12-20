@@ -1,17 +1,33 @@
 # Rattle Video Lab
 
+**Indexed H.264 previews · Linux research alpha.** Extract seven requested
+times at **1.40× and 1.59×** the speed of optimized FFmpeg 9.1 CLI on two
+native-4K fixtures, with byte-identical 1080p and 540p frames and timestamps.
+[Sparse-preview usage and limits](SPARSE-PREVIEW.md) · [Independent benchmark](BENCHMARK-SPARSE-PREVIEW.md).
+
+**Separate raw workflow.**
+
 **4K raw I420 to 1080p and 540p in one read: 2.42–3.29× the speed of FFmpeg 9.1 on one logical CPU.**
 
 **Raw I420 → NV12:** alpha.5 measured **3.42×** against FFmpeg 9.1 and **31.4×** against our first public release on the same NV12 input. [Separate NV12 study](BENCHMARK-RELEASE-NV12.md).
 
-Rattle Video Lab is a Linux CLI for preparing raw video frames. Use it to
-convert planar I420 to NV12, apply a luma lookup table, or resize packed
-4K I420 to 1080p. The operations run in native Rattle and do not launch
-FFmpeg. The CLI reports frame counts and errors as JSON for automation.
+Rattle Video Lab is a set of Linux CLIs for preparing video frames. The raw
+tools convert I420 to NV12, apply a luma lookup table, or resize packed 4K
+I420 using native Rattle without launching FFmpeg. The separate sparse-preview
+tool also reads supported H.264 MP4. The CLIs report frame counts and errors
+as JSON for automation.
 
 [Published Linux downloads](https://github.com/reikys/rattle-video-lab/releases) · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [한국어](README.ko.md)
 
 ## Benchmarks
+
+### New in alpha.7: indexed H.264 previews
+
+![Paired performance of the packaged sparse-preview workflow and optimized FFmpeg](assets/indexed-sparse-preview.svg)
+
+Read [the matched results and exact scope](BENCHMARK-SPARSE-PREVIEW.md). This
+workflow uses bundled FFmpeg libraries for demux and decoding, and Rattle for
+the two output scales. It is separate from the all-raw workflows below.
 
 ### New in alpha.6: 4K CENTER I420 to 1080p and 540p
 
@@ -97,10 +113,11 @@ one sample run, not a benchmark.
 - **One-read fan-out:** produce full-size NV12 and half-size CENTER I420
   together with `rattle-fanout`.
 
-## Limits
+## Raw-tool limits
 
 Linux x86-64-v3 with AVX2, glibc 2.34 or later and a mounted `/proc`.
 The published application is built with the official Rattle O3 toolchain
 without application proof checking. It does not accept compressed media or
 containers, process audio or timestamps, or ship native macOS/Windows
-binaries. [Release notes](RELEASE-NOTES.md).
+binaries. The separate [H.264 sparse-preview package](SPARSE-PREVIEW.md)
+requires Linux AVX2 and glibc 2.35 or later. [Release notes](RELEASE-NOTES.md).

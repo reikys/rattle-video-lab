@@ -2,5 +2,9 @@ Rattle Video Lab is an independent research project, not an FFmpeg or Anthropic 
 
 The native engine includes material generated with the pinned Rattle toolchain and core
 library developed by Anthropic PBC. See THIRD-PARTY-NOTICES.txt for verbatim upstream
-and vendored dependency notices. FFmpeg is used only as a test comparator and is not
-included. Sample bytes were deterministically generated for this project.
+and vendored dependency notices. The raw-video packages do not include FFmpeg. The separate sparse-preview package uses
+dynamically linked FFmpeg libraries licensed under GNU LGPL 2.1 or later. Its release
+provides the corresponding FFmpeg sources and exact build instructions alongside the
+binary archive. FFmpeg is a trademark of Fabrice Bellard. The project is not affiliated
+with or endorsed by FFmpeg or Anthropic.
+Raw example bytes were deterministically generated for this project.
