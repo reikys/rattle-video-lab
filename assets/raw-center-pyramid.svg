@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 590" role="img" aria-labelledby="title description"><title id="title">4K raw to two resolutions in one read</title><desc id="description">Packaged alpha.6 compared with FFmpeg 9.1. Big Buck Bunny: 3.29 and 1.46 times under one and four logical CPUs. Rheinfall: 2.42 and 1.36 times. Every output matches byte for byte.</desc><rect width="1080" height="590" fill="white"/>
+<text x="55" y="64" fill="#1f6f5f" font-size="23" font-family="system-ui, sans-serif" font-weight="700" text-anchor="start">RATTLE VIDEO LAB / PACKAGED RAW CASCADE</text>
+<text x="55" y="125" fill="#171717" font-size="46" font-family="system-ui, sans-serif" font-weight="700" text-anchor="start">4K to 1080p and 540p in one read</text>
+<text x="55" y="176" fill="#5b635f" font-size="25" font-family="system-ui, sans-serif" font-weight="400" text-anchor="start">Rattle alpha.6 versus FFmpeg 9.1 · same CENTER I420 input and outputs</text>
+<line x1="55" y1="204" x2="1025" y2="204" stroke="#e4e7e5" stroke-width="2"/>
+<text x="55" y="243" fill="#5b635f" font-size="24" font-family="system-ui, sans-serif" font-weight="700" text-anchor="start">Independent content</text>
+<text x="385" y="243" fill="#5b635f" font-size="24" font-family="system-ui, sans-serif" font-weight="700" text-anchor="start">Paired speed ratio vs FFmpeg 9.1</text>
+<text x="1027" y="243" fill="#5b635f" font-size="23" font-family="system-ui, sans-serif" font-weight="700" text-anchor="end">Speedup</text>
+<line x1="467" y1="266" x2="467" y2="475" stroke="#92a59c" stroke-width="2"/>
+<text x="467" y="508" fill="#5b635f" font-size="20" font-family="system-ui, sans-serif" font-weight="400" text-anchor="middle">1×</text>
+<line x1="583" y1="266" x2="583" y2="475" stroke="#e4e7e5" stroke-width="1"/>
+<text x="583" y="508" fill="#5b635f" font-size="20" font-family="system-ui, sans-serif" font-weight="400" text-anchor="middle">2×</text>
+<line x1="699" y1="266" x2="699" y2="475" stroke="#e4e7e5" stroke-width="1"/>
+<text x="699" y="508" fill="#5b635f" font-size="20" font-family="system-ui, sans-serif" font-weight="400" text-anchor="middle">3×</text>
+<line x1="815" y1="266" x2="815" y2="475" stroke="#e4e7e5" stroke-width="1"/>
+<text x="815" y="508" fill="#5b635f" font-size="20" font-family="system-ui, sans-serif" font-weight="400" text-anchor="middle">4×</text>
+<line x1="931" y1="266" x2="931" y2="475" stroke="#e4e7e5" stroke-width="1"/>
+<text x="931" y="508" fill="#5b635f" font-size="20" font-family="system-ui, sans-serif" font-weight="400" text-anchor="middle">5×</text>
+<text x="55" y="284" fill="#1f6f5f" font-size="25" font-family="system-ui, sans-serif" font-weight="700" text-anchor="start">Big Buck Bunny</text>
+<text x="55" y="308" fill="#5b635f" font-size="19" font-family="system-ui, sans-serif" font-weight="400" text-anchor="start">1 logical CPU</text>
+<line x1="597.3" y1="283" x2="906.14" y2="283" stroke="#1f6f5f" stroke-width="4"/>
+<line x1="597.3" y1="277" x2="597.3" y2="289" stroke="#1f6f5f" stroke-width="2"/>
+<line x1="906.14" y1="277" x2="906.14" y2="289" stroke="#1f6f5f" stroke-width="2"/>
+<circle cx="732.63" cy="283" r="8" fill="#1f6f5f"/>
+<text x="1027" y="291" fill="#1f6f5f" font-size="27" font-family="system-ui, sans-serif" font-weight="700" text-anchor="end">3.29×</text>
+<text x="55" y="344" fill="#1f6f5f" font-size="25" font-family="system-ui, sans-serif" font-weight="700" text-anchor="start">Rheinfall</text>
+<text x="55" y="368" fill="#5b635f" font-size="19" font-family="system-ui, sans-serif" font-weight="400" text-anchor="start">1 logical CPU</text>
+<line x1="599.72" y1="343" x2="745.28" y2="343" stroke="#1f6f5f" stroke-width="4"/>
+<line x1="599.72" y1="337" x2="599.72" y2="349" stroke="#1f6f5f" stroke-width="2"/>
+<line x1="745.28" y1="337" x2="745.28" y2="349" stroke="#1f6f5f" stroke-width="2"/>
+<circle cx="631.65" cy="343" r="8" fill="#1f6f5f"/>
+<text x="1027" y="351" fill="#1f6f5f" font-size="27" font-family="system-ui, sans-serif" font-weight="700" text-anchor="end">2.42×</text>
+<text x="55" y="404" fill="#51645d" font-size="25" font-family="system-ui, sans-serif" font-weight="700" text-anchor="start">Big Buck Bunny</text>
+<text x="55" y="428" fill="#5b635f" font-size="19" font-family="system-ui, sans-serif" font-weight="400" text-anchor="start">4 logical CPUs</text>
+<line x1="478.79" y1="403" x2="589.12" y2="403" stroke="#51645d" stroke-width="4"/>
+<line x1="478.79" y1="397" x2="478.79" y2="409" stroke="#51645d" stroke-width="2"/>
+<line x1="589.12" y1="397" x2="589.12" y2="409" stroke="#51645d" stroke-width="2"/>
+<circle cx="520.29" cy="403" r="8" fill="#51645d"/>
+<text x="1027" y="411" fill="#51645d" font-size="27" font-family="system-ui, sans-serif" font-weight="700" text-anchor="end">1.46×</text>
+<text x="55" y="464" fill="#51645d" font-size="25" font-family="system-ui, sans-serif" font-weight="700" text-anchor="start">Rheinfall</text>
+<text x="55" y="488" fill="#5b635f" font-size="19" font-family="system-ui, sans-serif" font-weight="400" text-anchor="start">4 logical CPUs</text>
+<line x1="472.74" y1="463" x2="555.15" y2="463" stroke="#51645d" stroke-width="4"/>
+<line x1="472.74" y1="457" x2="472.74" y2="469" stroke="#51645d" stroke-width="2"/>
+<line x1="555.15" y1="457" x2="555.15" y2="469" stroke="#51645d" stroke-width="2"/>
+<circle cx="508.21" cy="463" r="8" fill="#51645d"/>
+<text x="1027" y="471" fill="#51645d" font-size="27" font-family="system-ui, sans-serif" font-weight="700" text-anchor="end">1.36×</text>
+<line x1="55" y1="534" x2="1025" y2="534" stroke="#e4e7e5" stroke-width="1"/>
+<text x="55" y="565" fill="#5b635f" font-size="22" font-family="system-ui, sans-serif" font-weight="400" text-anchor="start">95% paired intervals · 10 pairs per row · byte-identical · raw only, not H.264.</text>
+</svg>

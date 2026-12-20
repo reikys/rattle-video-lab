@@ -1,0 +1,54 @@
+{
+  "2": {
+    "pairs": 10,
+    "paired_median_ratio": 3.289929377084911,
+    "paired_ci95": [
+      2.1232774152617426,
+      4.785650048124789
+    ],
+    "reference": [
+      1,
+      1
+    ],
+    "Rattle": {
+      "wall_median_ms": 157.80676749999998,
+      "wall_p95_ms": 202.08745644999993,
+      "wall_variance_ms2": 1306.0002597300452,
+      "cpu_median_s": 0.157326,
+      "rss_median_kib": 13592.0
+    },
+    "FFmpeg": {
+      "wall_median_ms": 415.4262015,
+      "wall_p95_ms": 1074.1917490499998,
+      "wall_variance_ms2": 92228.68545273048,
+      "cpu_median_s": 0.413361,
+      "rss_median_kib": 140862.0
+    }
+  },
+  "2,3,4,5": {
+    "pairs": 10,
+    "paired_median_ratio": 1.4594264691247454,
+    "paired_ci95": [
+      1.1016805517429016,
+      2.052767221577821
+    ],
+    "reference": [
+      4,
+      4
+    ],
+    "Rattle": {
+      "wall_median_ms": 184.6526875,
+      "wall_p95_ms": 474.33871674999955,
+      "wall_variance_ms2": 26300.40061234513,
+      "cpu_median_s": 0.18260949999999998,
+      "rss_median_kib": 13592.0
+    },
+    "FFmpeg": {
+      "wall_median_ms": 260.5604875,
+      "wall_p95_ms": 459.0256046999998,
+      "wall_variance_ms2": 10767.227029463436,
+      "cpu_median_s": 0.531266,
+      "rss_median_kib": 130934.0
+    }
+  }
+}
