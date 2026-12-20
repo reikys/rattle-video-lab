@@ -70,6 +70,8 @@ static uint64_t interval(uint64_t begin)
  * validated stream ticks, NOT preselected frame indices from an oracle. */
 static struct {
     int64_t target[32], last;
+    int64_t last_output;
+    int have_output;
     unsigned count, at;
     int trace, have_last, have_anchor;
     unsigned indexed, scanned_packets;
@@ -236,6 +238,14 @@ static int next_selected(void)
        !same_anchor(&preview.current,&preview.anchors[preview.at]))) {
         int n=begin_anchor(&preview.anchors[preview.at],!preview.have_anchor && !preview.selfscan);
         if(n<0)return n;
+        /* Separate alpha.10 workers started each explicit IDR group
+         * with a fresh decoded-frame budget and monotonic frame sequence.
+         * Preserve that boundary here; never relax order across outputs.
+         * Self-scanning single-job profiles keep their existing total cap. */
+        if(preview.have_anchor && !preview.selfscan) {
+            preview.have_last=0;
+            d.anchor_count=0;
+        }
         preview.current=preview.anchors[preview.at];
         preview.have_anchor=1;
     }
@@ -249,6 +259,10 @@ static int next_selected(void)
         preview.have_last=1;
         preview.last=pts;
         if(pts<preview.target[preview.at])continue;
+        if(preview.have_output && pts<=preview.last_output)
+            return AVERROR_INVALIDDATA;
+        preview.last_output=pts;
+        preview.have_output=1;
         // Duplicate requests are deliberately rejected, not silently collapsed.
         if(preview.at+1<preview.count && pts>=preview.target[preview.at+1]) return AVERROR(EINVAL);
         if(preview.trace && fprintf(stderr,"RVL_PREVIEW row=%u pts=%" PRId64 " tb=%d/%d\n",

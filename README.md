@@ -1,11 +1,13 @@
 # Rattle Video Lab
 
-**1.41× vs. tested parallel FFmpeg 9.1 for seven 4K LEFT preview times.**
-The alpha.10 package writes both 1080p and 540p raw frames plus exact PTS. On the preselected Ohio Falls Bridge clip, the paired ratio was **1.41×** (95% interval 1.37–1.51); median time was **2.83 s vs. 4.14 s** on the same four logical CPUs. Both pixel outputs and PTS matched. The known railway and leopard retests were **1.24×** and **1.34×**. This is a scoped read-to-write workflow, not a general FFmpeg claim. [Benchmarks and reproduction](BENCHMARK-POOL-ALPHA10.md).
+**1.33× against optimized FFmpeg 9.1 for 32 timestamps with dual raw output.**
+On the NASA ISS opening fixture, alpha.11 read normalized 4K H.264 and wrote paired 1080p and 540p I420 files plus exact PTS. It took **3.84 s vs. 5.12 s** on four AMD EPYC 7763 logical CPUs, with identical pixels and timestamps. Paired 95% interval **1.23–1.55×** (12 blocks). [Matched benchmark and replay](BENCHMARK-POOL-ALPHA11.md).
 
-Use `--parallel 4 --chroma left` for the measured path. Use `--outputs 1080` when you only need 1080p. [Separate 1080p-only benchmark](BENCHMARK-POOL-ALPHA10-SINGLE.md). Default behaviour is unchanged. [Supported Linux inputs and commands](SPARSE-PREVIEW.md).
+![32-timestamp dual output: alpha.11 3.84 s vs. optimized FFmpeg 9.1 5.12 s, paired 1.33×, 95% interval 1.23–1.55×. Identical pixels and PTS.](assets/pool-alpha11-dense.svg)
 
-**Separate raw workflow.**
+Use `--parallel 4 --chroma left` for this supported Linux path. Alpha.11 balances verified IDR groups across up to four reusable workers; other supported inputs retain the previous worker layout. The result is specific to sparse timestamp extraction with two raw outputs, not a general FFmpeg or encoding claim. [Supported inputs and commands](SPARSE-PREVIEW.md).
+
+**Separate raw workflows.**
 
 **4K raw I420 to 1080p and 540p in one read: 2.42–3.29× the speed of FFmpeg 9.1 on one logical CPU.**
 
@@ -20,6 +22,10 @@ as JSON for automation.
 [Published Linux downloads](https://github.com/reikys/rattle-video-lab/releases) · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [한국어](README.ko.md)
 
 ## Benchmarks
+
+### alpha.11: 32 timestamps, dual output
+
+[Read the 32-timestamp study and reproducible commands](BENCHMARK-POOL-ALPHA11.md). The independent seven-timestamp and [1080p-only](BENCHMARK-POOL-ALPHA10-SINGLE.md) results below use alpha.10 and are not pooled with this test.
 
 ### alpha.10: native parallel indexed previews
 
@@ -133,3 +139,4 @@ without application proof checking. It does not accept compressed media or
 containers, process audio or timestamps, or ship native macOS/Windows
 binaries. The separate [H.264 sparse-preview package](SPARSE-PREVIEW.md)
 requires Linux AVX2 and glibc 2.35 or later. [Release notes](RELEASE-NOTES.md).
+

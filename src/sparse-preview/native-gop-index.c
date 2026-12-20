@@ -27,6 +27,11 @@ int rvl_read_index(const char *text,size_t size,struct rvl_verified_index *out)
         return -EINVAL;
     r.numerator=(uint32_t)num;r.denominator=(uint32_t)den;
     while(p<end){
+        const char trailer[]="static-config=1\n";
+        if((size_t)(end-p)==sizeof(trailer)-1 && !memcmp(p,trailer,sizeof(trailer)-1)){
+            r.static_config=1;
+            break;
+        }
         uint64_t pts,dts,pos,bytes;
         if(r.count>=RVL_PLAN_ANCHORS||getnum(&p,end,INT64_MAX,&pts,':')<0||p==end)return -EINVAL;
         const int neg=*p=='-';

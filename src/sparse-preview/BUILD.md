@@ -41,7 +41,7 @@ benchmark reference.
 
 From `src/sparse-preview`, build the compiled parent:
 
-    cc -std=c11 -O2 -Wall -Wextra -Werror launcher.c native-gop-*.c -o rvl-preview
+    cc -std=c11 -O2 -Wall -Wextra -Werror -DRVL_REUSE_GROUPS launcher.c native-gop-*.c -o rvl-preview
 
 Use the exact generated/pinned FFmpeg source headers. Link the imported
 objects, `bridge/avdecode_prefetch.c` (which includes `bridge/avdecode.c`)
@@ -62,3 +62,23 @@ strict CENTER/LEFT scopes are unchanged; `--parallel 4` and `--outputs 1080`
 are explicit choices. Check `--help`, bundled samples and `SHA256SUMS` for
 the exact archived Linux build. Synthetic sample data do not support speed
 claims. See the matching third-party notices and FFmpeg LGPL source archive.
+
+The guarded scanner emits the optional static AVC marker after a complete,
+bounded compatible scan. The launcher retains the previous per-IDR worker
+path without that marker or when no more than four groups are present.
+The Rattle worker's global output PTS remain strict across decoder resets.
+Do not interpret the marker as formal verification of arbitrary inputs.
+
+The index translation unit in `index.c` includes the pinned, separate scanner
+bridge snapshot at `index-bridge/avdecode.c`, not the worker decode bridge.
+With `FFBUILD`, `FFSOURCE` and `RUNTIME_LIBS` pointing to the pinned generated
+FFmpeg objects, FFmpeg source and shared library directory, respectively:
+
+    cc -std=c11 -O2 -Wall -Wextra -Werror -DRVL_HOSTED_MOV_ONLY=1 \
+      -I"$FFBUILD" -I"$FFSOURCE" index.c -L"$RUNTIME_LIBS" \
+      -Wl,--disable-new-dtags,-rpath,'$ORIGIN/../lib' -Wl,-rpath-link,"$RUNTIME_LIBS" \
+      -l:libavformat.so.63 -l:libavcodec.so.63 -l:libavutil.so.61 -lm -pthread -o rvl-preview-index
+
+For byte-identical parent layout when using the same compiler, replace the
+`native-gop-*.c` glob above with the files in this order: env, exec, plan,
+results, supervisor, times, coalesce, index, command.

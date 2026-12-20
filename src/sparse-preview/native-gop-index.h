@@ -5,6 +5,7 @@
 struct rvl_verified_index {
     uint32_t numerator,denominator;
     size_t count;
+    int static_config;
     struct rvl_plan_anchor anchors[RVL_PLAN_ANCHORS];
 };
 /* Strict parsing of own small trusted scanner pipe, not an MP4 parser.

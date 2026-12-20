@@ -1,5 +1,8 @@
 #define _GNU_SOURCE
 #include "native-gop-command.h"
+#ifdef RVL_REUSE_GROUPS
+#include "native-gop-coalesce.h"
+#endif
 #include "native-gop-exec.h"
 #include "native-gop-index.h"
 #include "native-gop-results.h"
@@ -243,6 +246,16 @@ int rvl_pool_write(const char *index_bin,const char *core_bin,const char *times,
     struct rvl_plan job;
     rc=rvl_plan_make(&job,lower,n,idx.anchors,idx.count,(uint64_t)file.st_size,slop);
     if(rc<0)goto done;
+#ifdef RVL_REUSE_GROUPS
+    size_t per_slot[RVL_PLAN_TARGETS];
+    const int coalescing=idx.static_config && job.count>4;
+    if(coalescing) {
+        struct rvl_plan smaller;
+        rc=rvl_coalesce_plan(&job,n,4,&smaller,per_slot);
+        if(rc<0)goto done;
+        job=smaller;
+    }
+#endif
     struct rvl_gop_results final;
     rc=rvl_gop_begin(&final,&job,lower,n);
     if(rc<0)goto done;
@@ -251,10 +264,16 @@ int rvl_pool_write(const char *index_bin,const char *core_bin,const char *times,
     }
     p.jobs=job.count;
     for(size_t i=0;i<job.count;i++){
+        unsigned threads=1;
         p.work[i]=(struct rvl_gop_launch){.core_path=core_bin,.values=&p.env[i],
-            .input=input,.high=high,.low=low,.trace=temporary(stage),.dual=dual,.left=left,.threads=1};
+            .input=input,.high=high,.low=low,.trace=temporary(stage),.dual=dual,.left=left,.threads=threads};
         if(p.work[i].trace<0){rc=-errno;goto done;}
-        rc=rvl_gop_job_env(&p.env[i],&job.jobs[i],idx.anchors,idx.count,lower,n,idx.numerator,idx.denominator);
+#ifdef RVL_REUSE_GROUPS
+        if(coalescing)
+            rc=rvl_gop_bundle_env(&p.env[i],&job.jobs[i],idx.anchors,idx.count,lower,n,per_slot,idx.numerator,idx.denominator);
+        else
+#endif
+            rc=rvl_gop_job_env(&p.env[i],&job.jobs[i],idx.anchors,idx.count,lower,n,idx.numerator,idx.denominator);
         if(rc<0)goto done;
     }
     rc=rvl_run_bounded_jobs_until(job.count,4,worker,&p,cancelled,deadline);
