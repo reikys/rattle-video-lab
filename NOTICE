@@ -1,0 +1,6 @@
+Rattle Video Lab is an independent research project, not an FFmpeg or Anthropic product.
+
+The native engine includes material generated with the pinned Rattle toolchain and core
+library developed by Anthropic PBC. See THIRD-PARTY-NOTICES.txt for verbatim upstream
+and vendored dependency notices. FFmpeg is used only as a test comparator and is not
+included. Sample bytes were deterministically generated for this project.
