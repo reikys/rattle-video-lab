@@ -21,6 +21,7 @@ export JOBS="${JOBS:-1}"
 printf 'core %s\nos %s\napp %s core os\n' \
  "$upstream/rattle/library/core/src/lib.rt" "$output/os/lib.rt" "$output/app/main.rt" > "$WORK/crates"
 "$stage0" --unproved "$WORK/crates" "$output/bin/rvl-native-core"
-cc -std=c11 -O2 -Wall -Wextra -Werror '-DRVL_VERSION="v0.1.0-alpha.1"' "$root/tools/launcher.c" -o "$output/bin/rattle-video-lab"
+cc -std=c11 -O2 -Wall -Wextra -Werror '-DRVL_VERSION="v0.1.0-alpha.2"' "$root/tools/launcher.c" -o "$output/bin/rattle-video-lab"
 python3 "$root/tools/check-native-frame-protocol.py" "$output/bin/rvl-native-core"
 python3 "$root/tools/check-agent-cli.py" "$output/bin/rattle-video-lab" "$root/tools/launcher-command-manifest.json"
+python3 "$root/tools/check-hardened-output.py" "$output/bin/rattle-video-lab"
