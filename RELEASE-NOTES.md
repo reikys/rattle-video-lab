@@ -1,3 +1,27 @@
+## v0.1.0-alpha.4 · Exact 4K-to-1080p raw CENTER resize
+
+This preview adds a native fixed-size `--box2-center` mode for packed
+8-bit CENTER I420, from 3840×2160 to one 1920×1080 I420 file.
+It is a raw-frame stage, not a codec or a complete FFmpeg replacement.
+
+**Independent footage: 2.54× paired median speedup** over the selected
+FFmpeg 9.1 route on *Cloud timelapse* (95% paired interval 2.26–2.69). All outputs were byte-identical across 24 pairs. Two labeled
+development fixtures measured 2.52× and 2.62×. Each run processed 24
+frames on one logical CPU of an AMD EPYC 7763. FFmpeg SIMD was enabled.
+No H.264/MP4 decode or encode is included in this number.
+
+The clean release package replay measured **2.11×** on the same independent
+footage (95% interval 1.04–2.54), byte-identical in all 24 pairs. The chart
+below retains the earlier candidate study, separately labeled.
+
+![Verified file-to-file raw CENTER results with paired intervals](assets/raw-center-box.svg)
+
+Built with the official Rattle toolchain at O3, without an application
+proof. Tested against the fixed input/output shape above.
+[Command, exact protocol, data and attribution](BENCHMARK-RAW-CENTER.md)
+
+---
+
 # Rattle Video Lab v0.1.0-alpha.3: faster raw gamma + NV12 on Linux
 
 This preview adds an O3-compiled Rattle core for raw 8-bit video. It can
