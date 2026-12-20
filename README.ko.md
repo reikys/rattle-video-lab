@@ -1,11 +1,11 @@
 # Rattle Video Lab
 
-**4K LEFT 영상의 지정 시점 7개를 미리보기로 만드는 작업에서, 병렬 FFmpeg 9.1 대비 1.41배.**
-튜닝에 쓰지 않은 Ohio Falls Bridge 영상에서 같은 논리 CPU 4개로 1080p·540p와 PTS를 함께 출력했습니다. 중앙 시간은 **2.83초 대 4.14초**, 짝비교 95% 구간은 **1.37~1.51배**였고 픽셀·PTS는 일치했습니다. 기존 열차·표범 영상 재검증은 **1.24배·1.34배**였습니다. [전체 조건과 재현 절차](BENCHMARK-POOL-ALPHA10.md)
+**4K 영상의 32개 시점을 1080p·540p로 동시에 출력할 때, 최적화 FFmpeg 9.1 대비 1.33배.**
+NASA ISS 영상으로 같은 논리 CPU 4개에서 **3.84초 대 5.12초**를 기록했습니다. 픽셀과 PTS는 일치했고 짝비교 95% 구간은 **1.23~1.55배**였습니다(12쌍). [비교 조건과 재현법](BENCHMARK-POOL-ALPHA11.md)
 
-측정한 명령에는 `--parallel 4 --chroma left`를 사용했습니다. `--outputs 1080`은 단일 출력 옵션으로 이 수치에 포함하지 않았습니다. [지원 범위와 사용법](SPARSE-PREVIEW.md)
+![32시점 듀얼 출력에서 alpha.11 3.84초 대 FFmpeg 9.1 5.12초](assets/pool-alpha11-dense.svg)
 
-![alpha.10과 병렬 FFmpeg의 동일 조건 비교](assets/pool-alpha10-parallel.svg)
+`--parallel 4 --chroma left`로 측정한 Linux 경로입니다. 전체 영상 트랜스코딩이나 인코딩 비교가 아닙니다. 이전 [7시점 듀얼](BENCHMARK-POOL-ALPHA10.md)과 [1080p 단일 출력](BENCHMARK-POOL-ALPHA10-SINGLE.md)은 alpha.10 별도 실험입니다. [지원 범위와 사용법](SPARSE-PREVIEW.md)
 
 **4K 원시 I420에서 1080p와 540p를 한 번에 출력합니다. 단일 논리 CPU에서 FFmpeg 9.1 대비 2.42–3.29배였습니다.**
 
@@ -56,3 +56,4 @@ Linux x86-64-v3(AVX2), glibc 2.34+, 마운트된 `/proc`이 필요합니다.
 영상 디코딩·인코딩, 컨테이너·오디오 처리, 네이티브 macOS·Windows는
 지원하지 않습니다. 위 배속은 FFmpeg 전체 파이프라인 비교가 아닙니다.
 별도의 [H.264 미리보기](SPARSE-PREVIEW.md)는 Linux AVX2와 glibc 2.35 이상이 필요합니다.
+

@@ -1,0 +1,97 @@
+{
+  "results": {
+    "label": "Exact private alpha.11 sealed archive: paired independent repeat on the preregistered NASA ISS footage",
+    "lanes": {
+      "rattle": {
+        "median_s": 3.837397013,
+        "p95_s": 4.552167019800001,
+        "output_fps": 8.338986008378383,
+        "cpu_s": 13.562249,
+        "max_child_rss_kib": 109680.0
+      },
+      "stream42": {
+        "median_s": 5.1190096485,
+        "p95_s": 7.0424682355999995,
+        "output_fps": 6.25120915905615,
+        "cpu_s": 15.3515135,
+        "max_child_rss_kib": 204932.0
+      },
+      "group41": {
+        "median_s": 5.785948277,
+        "p95_s": 7.1985100723999995,
+        "output_fps": 5.530640522177623,
+        "cpu_s": 16.0617835,
+        "max_child_rss_kib": 123692.0
+      }
+    },
+    "strongest": "stream42",
+    "comparisons": {
+      "stream42": {
+        "paired_median_ratio": 1.333664818841723,
+        "ci95": [
+          1.234428300947282,
+          1.5463516226172511
+        ],
+        "pair_ratios": [
+          1.4919545561679108,
+          1.0979648943259923,
+          1.0881809268471416,
+          1.357313150980432,
+          1.343379795747326,
+          1.32394984193612,
+          1.3176449751824888,
+          1.249418908002908,
+          1.219437693891656,
+          1.6654223966873316,
+          1.8657149620692606,
+          1.6007486890665914
+        ]
+      },
+      "group41": {
+        "paired_median_ratio": 1.5822551064870836,
+        "ci95": [
+          1.474063496552716,
+          1.6160583577107461
+        ],
+        "pair_ratios": [
+          1.6222625528829724,
+          1.6209338766928854,
+          1.173900608540935,
+          1.580398380412434,
+          1.606240890578737,
+          1.6111828387286071,
+          1.484038698282479,
+          1.318081976157505,
+          1.556659999584423,
+          1.584111832561733,
+          1.464088294822953,
+          1.6232987996885606
+        ]
+      }
+    },
+    "output_verified": true,
+    "gate": true
+  },
+  "hashes": {
+    "native": "762a50f6b94d06a007fde1a0889356913410d64e0e450f3efa8fb4c3a176b5fc",
+    "core": "9975cb787a4992b7c32dd31e44b89bf421739fcfbe34092e9267f032ac0cc6b4",
+    "index": "49fa375b2c0a4c250420df8eb20a04e1ed0d99398ea455a85d3f0061c18dbe99",
+    "ffmpeg": "1871c915690d3518bb29774c5d11030b94ae9801ceeb36e6c09c72f76f6460f7",
+    "fixture": "9d7a077d1f6e45337e9a49a5c0fa55a8c6af827646b44f8e758e628c2f0b1434",
+    "comparator": "8d6a892e04b647f0a946c0964082cec59212bfa3a3c702d5250a891112956763",
+    "manifest": "8c34f68c9e66747e48face11dcb3c13d01c60406ac462577830870d70ab5bbac",
+    "oracle_pixels": "cf95b2b94f15886d15bb7ac5572d3300cc913c5661ef4b52e071c837072ab495",
+    "oracle_low": "d08492aa9c261397610389d4123db360a18b676fd955e542d6da03d6eeceb6bc"
+  },
+  "source": {
+    "url": "https://science.nasa.gov/svs/4k-video-from-the-iss-april-2016/",
+    "sha256": "7b32ed0d0f6402f2e4cb66343857b86b0863634f95d558ff3e3d0dbfc170299f",
+    "normalized_scope": "First 20 seconds, including opening title and Earth footage."
+  },
+  "hardware": "AMD EPYC 7763, four logical CPUs",
+  "timing": "file input through final output sync/publish; normalization not timed",
+  "build": {
+    "ffmpeg": "74e4393595cf2b5857f0da925c4e0dd74ea306e5",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56"
+  }
+}

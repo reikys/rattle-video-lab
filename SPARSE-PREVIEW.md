@@ -1,4 +1,4 @@
-# Rattle Video Lab alpha.10 — indexed H.264 sparse previews
+# Rattle Video Lab alpha.11 — indexed H.264 sparse previews
 
 Experimental Linux x86-64 AVX2 component. This does not replace the alpha.6
 raw-video tools; those remain available in their existing release. Sparse
@@ -12,7 +12,7 @@ No external FFmpeg executable or Python is needed.
 
     ./bin/rvl-preview --input clip.mp4 --times 21/100,11/5,541/100 --output-dir preview-out
 
-For four bounded workers and both outputs:
+For four bounded workers and both outputs (static AVC inputs with more than four eligible IDR groups can reuse workers; other supported inputs keep the original parallel worker layout):
 
     ./bin/rvl-preview --input clip.mp4 --times 21/100,11/5,541/100 --chroma left --parallel 4 --output-dir preview-parallel
 
@@ -59,3 +59,4 @@ For the LEFT verification command, see sample-left/README.md inside the release 
 [Alpha.10 parallel benchmark](BENCHMARK-POOL-ALPHA10.md) ·
 [Alpha.9 sequential and parallel baseline audit](BENCHMARK-INDEXED-LEFT.md) ·
 [Earlier CENTER benchmark](BENCHMARK-SPARSE-PREVIEW.md).
+

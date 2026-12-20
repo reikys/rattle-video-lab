@@ -24,7 +24,8 @@ struct rvl_decoder {
     AVFrame *frame;
     int stream;
     int error;
-    unsigned count;
+    unsigned count;       /* Whole worker lifetime, for diagnostics. */
+    unsigned anchor_count; /* Work charged to the current verified anchor. */
     unsigned cap;
     int trace;
     int allow_dual_4k, preview_left;
@@ -387,7 +388,7 @@ static int next_impl(void)
     av_frame_unref(d.frame);
     if (d.error)
         return d.error;
-    if (d.end || d.count >= d.cap)
+    if (d.end || d.anchor_count >= d.cap)
         return 0;
 
     for (;;) {
@@ -404,6 +405,7 @@ static int next_impl(void)
                     return fail(AVERROR(EIO));
             }
             d.count++;
+            d.anchor_count++;
             d.current = 1;
             return 1;
         }
