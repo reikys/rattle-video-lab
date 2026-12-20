@@ -1,0 +1,5 @@
+{"ffmpeg_version": "ffmpeg version 9.1-74e4393595cf Copyright (c) 2000-2026 the FFmpeg developers"}
+{"scope": "2x2", "frames": 3, "bytes": 18, "sha256": "ed0a8206486a3c60905ed0ff04b27552d23b45830e3777c6c80d59e5337c2581", "independent_ffmpeg_parity": true, "native_parity": "passed"}
+{"scope": "8x4", "frames": 3, "bytes": 144, "sha256": "655295fd0bf630297b48a003a02936fdfc78ec0e37fde93d6882896ffd4ed239", "independent_ffmpeg_parity": true, "native_parity": "passed"}
+{"scope": "66x34", "frames": 3, "bytes": 10098, "sha256": "740e7fe70be2a0645d387df4d08bea4a5f9a798fd86205522ec4ba2eed82a88d", "independent_ffmpeg_parity": true, "native_parity": "passed"}
+{"scope": "1920x1080", "frames": 3, "bytes": 9331200, "sha256": "d06f7fa831a2c0809f145b5a3730894501a8756a9e6fba0619853bd2b9bc7acb", "independent_ffmpeg_parity": true, "native_parity": "passed"}

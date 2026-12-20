@@ -1,0 +1,204 @@
+/* Private Linux CLI candidate. All video operations run in the adjacent
+   native Rattle executable; launcher handles flags, reports and safe files.
+   This is not publishable until the genuine engine is bundled and tested. */
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <inttypes.h>
+#include <limits.h>
+#include <signal.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <time.h>
+#include <unistd.h>
+
+#ifndef RVL_VERSION
+#define RVL_VERSION "development candidate"
+#endif
+
+static const char *const names[] = {NULL,NULL,"invalid_usage","unsupported_input","output_exists","io_error","processing_failed"};
+struct args { const char *input,*output; unsigned w,h; bool json; };
+static void quoted(FILE *f,const char *s) {
+    if(!s){fputs("null",f);return;}
+    fputc('"',f);
+    for(const unsigned char *p=(const unsigned char *)s;*p;p++){
+        if(*p=='"'||*p=='\\'){fputc('\\',f);fputc(*p,f);}
+        else if(*p<32)fprintf(f,"\\u%04x",(unsigned)*p);
+        else fputc(*p,f);
+    }
+    fputc('"',f);
+}
+static bool utf8(const char *s){
+    const unsigned char *p=(const unsigned char *)s;
+    while(*p){
+        unsigned c=*p++, n=0, lo=128, hi=191;
+        if(c<128)continue;
+        if(c>=194&&c<=223)n=1;
+        else if(c>=224&&c<=239){n=2;if(c==224)lo=160;if(c==237)hi=159;}
+        else if(c>=240&&c<=244){n=3;if(c==240)lo=144;if(c==244)hi=143;}
+        else return false;
+        if(*p<lo||*p>hi)return false;
+        ++p;
+        for(unsigned i=1;i<n;i++){if(*p<128||*p>191)return false;++p;}
+    }
+    return true;
+}
+static double clock_ms(void){
+    struct timespec t;
+    return clock_gettime(CLOCK_MONOTONIC,&t)==0 ? t.tv_sec*1000.0+t.tv_nsec/1000000.0 : -1.0;
+}
+static int reply(const struct args *a,int code,const char *msg,const char *fix,uint64_t frames,double started) {
+    const bool raw=a->output&&strcmp(a->output,"-")==0;
+    if(a->json){
+        FILE *f=raw?stderr:stdout;
+        double end=clock_ms();
+        fputs("{\"schema_version\":1,\"status\":",f);quoted(f,code?"error":"ok");
+        fputs(",\"output\":",f);quoted(f,code?NULL:(raw?"stdout":a->output));
+        if(code)fputs(",\"frames\":null",f);
+        else fprintf(f,",\"frames\":%" PRIu64,frames);
+        if(started<0||end<started)fputs(",\"elapsed_ms\":null",f);
+        else fprintf(f,",\"elapsed_ms\":%.3f",end-started);
+        if(code){
+            fputs(",\"error\":{\"code\":",f);quoted(f,names[code]);
+            fputs(",\"message\":",f);quoted(f,msg);
+            fputs(",\"remediation\":",f);quoted(f,fix);fputc('}',f);
+        } else fputs(",\"error\":null",f);
+        fputs("}\n",f);fflush(f);
+    }else if(code)fprintf(stderr,"%s: %s %s\n",names[code],msg,fix);
+    return code;
+}
+static bool uval(const char *s,unsigned *ret){
+    if(!*s)return false;
+    unsigned v=0;
+    for(;*s;s++){if(*s<'0'||*s>'9'||v>100000)return false;v=v*10+(unsigned)(*s-'0');}
+    *ret=v;return true;
+}
+static bool all_write(int fd,const void *buf,size_t n){
+    const uint8_t *p=buf;
+    while(n){ssize_t w=write(fd,p,n);if(w<0&&errno==EINTR)continue;if(w<=0)return false;p+=w;n-=(size_t)w;}
+    return true;
+}
+static bool engine_path(char dst[PATH_MAX]){
+    ssize_t n=readlink("/proc/self/exe",dst,PATH_MAX-1);
+    if(n<0||n>=PATH_MAX-1)return false;
+    dst[n]=0;
+    char *p=strrchr(dst,'/');
+    const char name[]="rvl-native-core";
+    if(!p||(size_t)(p-dst)+sizeof(name)+1>PATH_MAX)return false;
+    memcpy(p+1,name,sizeof(name));
+    return true;
+}
+int main(int argc,char *const argv[]){
+    if(argc==2&&!strcmp(argv[1],"--version")){puts("Rattle Video Lab " RVL_VERSION);return 0;}
+    if(argc==2&&!strcmp(argv[1],"--help")){
+        puts("Rattle Video Lab " RVL_VERSION "\n"
+             "Usage: rattle-video-lab --input FILE --output FILE|- --width N --height N [--json]\n"
+             "Operation: packed 8-bit I420 to NV12; even size up to 1920x1080.\n"
+             "Use - for binary stdout. With - and --json, the result is on stderr.\n"
+             "Existing files are not overwritten.");
+        return 0;
+    }
+    struct args a={0};
+    bool bad=false,has_w=false,has_h=false;
+    for(int i=1;i<argc;i++){
+        const char *arg=argv[i];
+        if(!strcmp(arg,"--json")){if(a.json)bad=true;a.json=true;continue;}
+        if(i+1>=argc){bad=true;break;}
+        if(!strcmp(arg,"--input")&&!a.input)a.input=argv[++i];
+        else if(!strcmp(arg,"--output")&&!a.output)a.output=argv[++i];
+        else if(!strcmp(arg,"--width")&&!has_w){has_w=true;if(!uval(argv[++i],&a.w))bad=true;}
+        else if(!strcmp(arg,"--height")&&!has_h){has_h=true;if(!uval(argv[++i],&a.h))bad=true;}
+        else bad=true;
+    }
+    double start=clock_ms();
+    if(bad||!a.input||!a.output||!a.w||!a.h||!*a.input||!*a.output||
+       (a.json&&(!utf8(a.input)||!utf8(a.output))))
+        return reply(&a,2,"Invalid or duplicate command argument.","See --help; use UTF-8 paths with --json.",0,start);
+    if(a.w<2||a.h<2||a.w>1920||a.h>1080||(a.w&1)||(a.h&1))
+        return reply(&a,3,"Unsupported frame dimensions.","Use even dimensions up to 1920x1080.",0,start);
+    bool raw=!strcmp(a.output,"-");
+    if(!raw){
+        struct stat dst;
+        if(lstat(a.output,&dst)==0)return reply(&a,4,"Output already exists.","Choose a new destination.",0,start);
+        if(errno!=ENOENT)return reply(&a,5,"Output cannot be inspected.","Check directory permissions.",0,start);
+    }
+    int in=open(a.input,O_RDONLY|O_CLOEXEC|O_NONBLOCK);
+    if(in<0)return reply(&a,5,"Input could not be opened.","Check the readable input path.",0,start);
+    struct stat st;
+    if(fstat(in,&st)<0){close(in);return reply(&a,5,"Could not inspect input.","Check path and permissions.",0,start);}
+    const uint64_t frame_bytes=(uint64_t)a.w*a.h*3/2;
+    if(!S_ISREG(st.st_mode)||st.st_size<0||(uint64_t)st.st_size%frame_bytes){
+        close(in);return reply(&a,3,"Input must contain complete packed I420 frames in a regular file.","Check format and frame dimensions.",0,start);
+    }
+    char engine[PATH_MAX];
+    if(!engine_path(engine)||access(engine,X_OK)!=0){
+        close(in);return reply(&a,6,"The native Rattle core is not installed.","Use the intact verified release bundle.",0,start);
+    }
+    int out=STDOUT_FILENO, code=0, fp[2];
+    char *temp=NULL;
+    pid_t child=-1;
+    uint64_t sent=0;
+    if(!raw){
+        size_t name_len=strlen(a.output);
+        if(name_len>PATH_MAX-32){close(in);return reply(&a,2,"Output name too long.","Use a shorter output path.",0,start);}
+        temp=malloc(name_len+16);
+        if(!temp){close(in);return reply(&a,5,"Temporary path could not be allocated.","Retry with available memory.",0,start);}
+        snprintf(temp,name_len+16,"%s.tmp.XXXXXX",a.output);
+        out=mkstemp(temp);
+        if(out<0){free(temp);close(in);return reply(&a,5,"Temporary output could not be opened.","Check disk space and folder permissions.",0,start);}
+    }
+    signal(SIGPIPE,SIG_IGN);
+    if(pipe2(fp,O_CLOEXEC)<0){code=5;goto done;}
+    child=fork();
+    if(child<0){close(fp[0]);close(fp[1]);code=5;goto done;}
+    if(child==0){
+        signal(SIGPIPE,SIG_DFL);
+        close(fp[1]);
+        if(dup2(fp[0],STDIN_FILENO)<0||dup2(out,STDOUT_FILENO)<0)_exit(126);
+        close(fp[0]);
+        if(!raw)close(out);
+        char *const av[]={engine,NULL};execv(engine,av);_exit(126);
+    }
+    close(fp[0]);
+    const uint8_t hdr[8]={'N','V','1','2',a.w&255,a.w>>8,a.h&255,a.h>>8};
+    if(!all_write(fp[1],hdr,sizeof hdr))code=5;
+    uint8_t buf[65536];
+    while(!code) {
+        ssize_t n=read(in,buf,sizeof buf);
+        if(n<0&&errno==EINTR)continue;
+        if(n<0){code=5;break;}
+        if(n==0)break;
+        if(UINT64_MAX-sent<(uint64_t)n||!all_write(fp[1],buf,(size_t)n)){code=5;break;}
+        sent+=(uint64_t)n;
+    }
+    close(fp[1]);
+    int status;
+    pid_t waited;
+    do{waited=waitpid(child,&status,0);}while(waited<0&&errno==EINTR);
+    if(waited<0||!WIFEXITED(status)||WEXITSTATUS(status)!=0)code=6;
+    struct stat end;
+    if(fstat(in,&end)<0||end.st_size!=st.st_size||
+       end.st_mtim.tv_sec!=st.st_mtim.tv_sec||end.st_mtim.tv_nsec!=st.st_mtim.tv_nsec||
+       end.st_ctim.tv_sec!=st.st_ctim.tv_sec||end.st_ctim.tv_nsec!=st.st_ctim.tv_nsec||
+       sent!=(uint64_t)st.st_size||sent%frame_bytes)code=5;
+done:
+    close(in);
+    if(!raw){
+        struct stat actual;
+        if(!code&&(fstat(out,&actual)<0||actual.st_size<0||(uint64_t)actual.st_size!=sent))code=6;
+        if(close(out)<0&&!code)code=5;
+        if(!code&&link(temp,a.output)<0)code=errno==EEXIST?4:5;
+        if(unlink(temp)<0&&!code)fprintf(stderr,"warning: could not remove the private temporary hard link\n");
+        free(temp);
+    }
+    if(code==4)return reply(&a,4,"Output already exists.","Choose a new destination.",0,start);
+    if(code==5)return reply(&a,5,"An input or output operation failed.","Check paths and discard any bytes from a failed pipe.",0,start);
+    if(code==6)return reply(&a,6,"Native frame processing failed.","Check the bundle and discard any bytes from a failed pipe.",0,start);
+    return reply(&a,0,NULL,NULL,sent/frame_bytes,start);
+}

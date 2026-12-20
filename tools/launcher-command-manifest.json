@@ -1,0 +1,5 @@
+{
+  "file_success": ["--input", "{INPUT}", "--output", "{OUTPUT}", "--width", "8", "--height", "4", "--json"],
+  "unsupported": ["--input", "{INPUT}", "--output", "{OUTPUT}", "--width", "7", "--height", "4", "--json"],
+  "raw_with_report": ["--input", "{INPUT}", "--output", "-", "--width", "8", "--height", "4", "--json"]
+}

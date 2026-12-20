@@ -1,0 +1,7 @@
+// The official Stage0 reference permits system-call declarations in the
+// reserved os library crate. Keep this freestanding shim to read and write.
+#[system_call = "read"]
+pub unsafe fn read(fd: u32, buffer: *mut u8, size: usize) -> isize;
+
+#[system_call = "write"]
+pub unsafe fn write(fd: u32, buffer: *const u8, size: usize) -> isize;
