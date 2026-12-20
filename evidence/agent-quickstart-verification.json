@@ -1,0 +1,26 @@
+{
+  "version": "Rattle Video Lab v0.1.0-alpha.1",
+  "success": {
+    "schema_version": 1,
+    "status": "ok",
+    "output": "sample/result-nv12.yuv",
+    "frames": 3,
+    "elapsed_ms": 0.846,
+    "error": null
+  },
+  "output_bytes": 144,
+  "checksum_ok_before_and_after": true,
+  "overwrite_error": {
+    "schema_version": 1,
+    "status": "error",
+    "output": null,
+    "frames": null,
+    "elapsed_ms": 0.114,
+    "error": {
+      "code": "output_exists",
+      "message": "Output already exists.",
+      "remediation": "Choose a new destination."
+    }
+  },
+  "overwrite_exit_code": 4
+}

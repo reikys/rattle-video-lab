@@ -13,13 +13,16 @@ stride 패딩, Mac·Windows는 이 버전의 지원 범위가 아닙니다.
 이 버전은 공식 Stage0의 `--unproved` 빌드입니다. O3, 형식적 검증,
 종단간 속도 우위는 주장하지 않습니다.
 
-## 성능 비교
+![CLI 실제 실행: 3프레임 변환, 144바이트 체크섬 확인, 덮어쓰기 거부 후 기존 파일 보존](assets/agent-quickstart-proof.svg)
 
-![FFmpeg와 Rattle Stage0 알파의 전체 변환 시간](assets/alpha-nv12-wall-time.svg)
+## 검증 결과
 
-Linux 1080p 48프레임의 I420→NV12 전체 변환을 같은 CPU 코어에서 12쌍 측정했습니다.
-중앙값은 FFmpeg 0.338초, Rattle Stage0 알파 3.225초이며, 출력은 모두 바이트 단위로 일치했습니다.
-별도로 보고된 Mac M4 Max의 8.15배 수치는 최적화 C의 2:1 축소 커널 단독 결과입니다.
-H.264 전체 흐름의 별도 비교는 약 1.05배와 1.007배였으며, 이 수치는 Linux Rattle 결과가 아닙니다.
+Mac M4 Max에서 보고된 **8.15배**는 최적화 C의 2:1 축소 커널 단독 결과입니다.
+Rattle이나 전체 영상 처리의 가속 수치가 아닙니다. 공개 Linux Rattle 알파는 네 입력 크기에서
+1080p까지 FFmpeg 9.1과 출력이 바이트 단위로 일치했습니다. Rattle 속도 우위는 아직 검증되지 않았습니다.
 
-[실제 출력 GIF](assets/alpha-real-output.gif) · [입출력 및 차이맵](assets/alpha-sample-diff.png) · [측정 원자료](evidence/alpha-nv12-runs.csv)
+### 실제 H.264 디코딩 시험
+
+![FFmpeg H.264 디코딩 스레드 방식별 시간](assets/h264-ffmpeg-decoder.svg)
+
+동일한 FFmpeg에서 150프레임 실사 클립의 디코딩만 비교했습니다. 프레임·슬라이스 4스레드는 1스레드 대비 짝비교 중앙값 1.88배였으며, Rattle의 속도 우위가 아닙니다. [원자료](evidence/h264-decode-flower-runs.csv)

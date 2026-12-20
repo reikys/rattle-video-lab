@@ -62,61 +62,50 @@ The verified output is 144 bytes. SHA-256:
   go to stdout; the structured report goes to stderr. Get exact options with
   `./bin/rattle-video-lab --help`.
 
+![Actual CLI quick start: 3 frames, verified 144-byte result, exit 4 on a destination collision, and the original output preserved](assets/agent-quickstart-proof.svg)
+
+[Exact quick-start verification data](evidence/agent-quickstart-verification.json)
+
 ## Benchmarks
 
-**Alpha bottleneck:** this Stage0 build is slower in the measured raw conversion.
-The earlier **8.15×** result was a separate, user-reported optimized C kernel
-on an Apple M4 Max, not Rattle and not a whole-video result.
+### Mac resize kernel: 8.15× in the reported kernel test
 
-![Measured median file-to-file time: FFmpeg 0.338 s and Rattle Stage0 alpha 3.225 s](assets/alpha-nv12-wall-time.svg)
+The optimized **C** 2:1 resize kernel on an Apple M4 Max was reported at
+**8.15×** versus FFmpeg in the kernel-only test. This is not a Rattle result,
+a full-video speedup, or a macOS Rattle release. Raw Mac timing data is not included.
 
-### Same task, same Linux CPU
+### Rattle correctness: exact output through 1080p
 
-48 tightly packed 1920×1080 I420 frames → NV12, one logical AMD EPYC 7763 CPU,
-warm file read through output close, 12 interleaved pairs. Every output matched
-the independent NV12 byte oracle. The timer excludes hashing and fsync.
-
-| Implementation | Wall median | Wall p95 | CPU median | FPS median | Output MB/s | Peak RSS¹ |
-|:--|--:|--:|--:|--:|--:|--:|
-| Pinned FFmpeg 9.1 | 0.338 s | 0.820 s | 0.334 s | 142.7 | 443.9 | 66.1 MiB |
-| Rattle v0.1.0-alpha.1, Stage0 | 3.225 s | 3.665 s | 3.130 s | 14.9 | 46.3 | 27.1 MiB |
-
-The paired median Rattle speed relative to FFmpeg was **0.100×**
-(95% bootstrap interval **0.091–0.140×**). ¹Peak RSS is Linux wait4
-accounting, not simultaneous total process-group memory.
-This is a synthetic, warm-cache conversion test, not an H.264 pipeline,
-an O3 result, or a separate real-video holdout.
-
-### Earlier Mac experiments (reported, not reproduced here)
-
-| Scope | Implementation and comparison | Reported result |
-|:--|:--|--:|
-| 2:1 resize kernel only | Optimized C vs FFmpeg, Apple M4 Max | 8.15× speedup |
-| H.264, file-to-file (earlier run) | C acceleration in the full pipeline | about 1.05× |
-| H.264 noise input, tuned four-filter-thread FFmpeg baseline (separate run) | C acceleration, paired 95% interval 0.987–1.029 | 1.007× |
-
-The Mac reports do not establish a Rattle speedup or macOS runtime support.
-No raw Mac timing files are included here; they are not mixed with the Linux chart.
-
-[Raw paired runs](evidence/alpha-nv12-runs.csv) ·
-[Summary and run limits](evidence/alpha-nv12-benchmark.json) ·
-[Four-size byte parity](evidence/ffmpeg-byte-parity.jsonl) ·
-[Visual verification hashes](assets/alpha-visual-evidence.json)
-
-To reproduce the speed baseline with the same pinned FFmpeg build and verified alpha binary:
+The published Linux Rattle alpha matched pinned FFmpeg 9.1 byte for byte on
+4 input sizes (2×2, 8×4, 66×34 and 1920×1080), three frames each. The
+[raw parity records](evidence/ffmpeg-byte-parity.jsonl) are reproducible:
 
 ```sh
-python3 tools/bench-alpha-nv12.py ./new-benchmark /path/to/pinned-ffmpeg /path/to/rattle-video-lab
+python3 tools/check-ffmpeg-reference.py --ffmpeg /path/to/pinned-ffmpeg --require-version 9.1-74e4393595cf --native /path/to/rvl-native-core
 ```
 
-The comparison image and GIF are generated from actual converted video bytes.
-To regenerate with Pillow and the same executables:
+These tests establish output correctness, not a verified Rattle speedup.
 
-```sh
-python3 tools/render-benchmark-visuals.py ./new-visuals ./new-visual-work   /path/to/pinned-ffmpeg /path/to/rattle-video-lab evidence/alpha-nv12-benchmark.json
-```
+### Real H.264 decoder diagnostic
 
-The alpha uses official Stage0 with `--unproved`, not O3 or formal verification.
+![Median FFmpeg H.264 decode time at four thread settings](assets/h264-ffmpeg-decoder.svg)
+
+Pinned FFmpeg 9.1 decoded the [MDN Flower sample](https://github.com/mdn/shared-assets/blob/main/videos/flower.mp4)
+(H.264, 960×540, 150 frames) to a null sink in 12 interleaved rounds on the same four
+logical CPUs. All modes produced identical pixels, frame order, and PTS.
+Frame+slice (four threads) vs one frame thread had a paired median speed ratio
+of **1.88×** (95% bootstrap interval **1.72–2.20×**).
+This is an **FFmpeg decoder tuning control**, not a Rattle or end-to-end gain.
+
+| FFmpeg thread mode | Median wall | Wall p95 | Median CPU |
+|:--|--:|--:|--:|
+| frame 1 | 468.6 ms | 560.5 ms | 495.2 ms |
+| frame 4 | 244.6 ms | 333.8 ms | 560.8 ms |
+| slice 4 | 419.7 ms | 487.9 ms | 446.0 ms |
+| frame+slice 4 | 227.9 ms | 582.4 ms | 529.1 ms |
+
+[Decoder data](evidence/h264-decode-flower-runs.csv) · [Summary](evidence/h264-decode-flower.json) ·
+[Reproduction script](tools/bench-real-h264-decode.py)
 
 ## Build from source
 

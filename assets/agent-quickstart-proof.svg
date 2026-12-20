@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="465" viewBox="0 0 750 465" role="img" aria-labelledby="title description">
+<title id="title">A verified agent run</title>
+<desc id="description">Rattle Video Lab v0.1.0-alpha.1 bundled sample: converts I420 to NV12 and returns status ok for 3 frames. A checksum verifies the 144-byte result. A repeat to the same path returns output_exists and exit code 4 without changing the file.</desc>
+<rect width="750" height="465" rx="24" fill="#111b24"/>
+<text x="36" y="60" font-family="DejaVu Sans, sans-serif" font-size="39" fill="#f1f7fa" font-weight="bold">A verified agent run</text>
+<text x="38" y="96" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#aec2ce">Rattle Video Lab v0.1.0-alpha.1  /  Linux x86-64</text>
+<rect x="36" y="118" width="678" height="85" rx="10" fill="#1d2b36"/>
+<rect x="36" y="217" width="678" height="85" rx="10" fill="#1d2b36"/>
+<rect x="36" y="316" width="678" height="85" rx="10" fill="#1d2b36"/>
+<text x="54" y="150" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#7cebc9" font-weight="bold">01   Convert the bundled I420 sample</text>
+<text x="54" y="181" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#c9d9e3">status: ok   ·   frames: 3   ·   output: NV12</text>
+<text x="54" y="249" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#7cebc9" font-weight="bold">02   Verify the result on disk</text>
+<text x="54" y="283" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#c9d9e3">SHA-256: OK   ·   144 bytes</text>
+<text x="54" y="348" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#7cebc9" font-weight="bold">03   Try the same destination again</text>
+<text x="54" y="382" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#c9d9e3">output_exists   ·   exit 4   ·   file unchanged</text>
+<text x="38" y="435" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#aec2ce">Actual packaged CLI output, abridged. Not a speed benchmark.</text>
+</svg>

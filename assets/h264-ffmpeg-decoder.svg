@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="540" viewBox="0 0 920 540" role="img" aria-label="Same FFmpeg decoder, four thread settings; frame plus slice has shortest median.">
+<rect width="920" height="540" rx="14" fill="white"/>
+<text x="36" y="58" font-family="system-ui, sans-serif" font-weight="650" font-size="33" fill="#171717">H.264 decode: same FFmpeg, four thread settings</text>
+<text x="36" y="99" font-family="system-ui, sans-serif" font-weight="400" font-size="24" fill="#52605c">MDN Flower · 150 frames · 12 timed rounds · frame and PTS parity across modes</text>
+<text x="241" y="145" font-family="system-ui, sans-serif" font-weight="400" font-size="24" fill="#52605c">Median wall time (ms) · lower is better</text>
+<path d="M247.0 172v277" stroke="#e4e7e5"/>
+<text x="242.0" y="479" font-family="system-ui, sans-serif" font-weight="400" font-size="23" fill="#52605c">0</text>
+<path d="M363.0 172v277" stroke="#e4e7e5"/>
+<text x="358.0" y="479" font-family="system-ui, sans-serif" font-weight="400" font-size="23" fill="#52605c">100</text>
+<path d="M479.0 172v277" stroke="#e4e7e5"/>
+<text x="474.0" y="479" font-family="system-ui, sans-serif" font-weight="400" font-size="23" fill="#52605c">200</text>
+<path d="M595.0 172v277" stroke="#e4e7e5"/>
+<text x="590.0" y="479" font-family="system-ui, sans-serif" font-weight="400" font-size="23" fill="#52605c">300</text>
+<path d="M711.0 172v277" stroke="#e4e7e5"/>
+<text x="706.0" y="479" font-family="system-ui, sans-serif" font-weight="400" font-size="23" fill="#52605c">400</text>
+<path d="M827.0 172v277" stroke="#e4e7e5"/>
+<text x="822.0" y="479" font-family="system-ui, sans-serif" font-weight="400" font-size="23" fill="#52605c">500</text>
+<text x="36" y="215" font-family="system-ui, sans-serif" font-weight="550" font-size="24" fill="#171717">Frame · 1 thread</text>
+<rect x="247" y="185" width="543.60" height="36" rx="3" fill="#a4aeaa"/>
+<text x="801.5989714793686" y="213" font-family="system-ui, sans-serif" font-weight="650" font-size="24" fill="#171717">469</text>
+<text x="36" y="280" font-family="system-ui, sans-serif" font-weight="550" font-size="24" fill="#171717">Frame · 4 threads</text>
+<rect x="247" y="250" width="283.72" height="36" rx="3" fill="#a4aeaa"/>
+<text x="541.7164510975708" y="278" font-family="system-ui, sans-serif" font-weight="650" font-size="24" fill="#171717">245</text>
+<text x="36" y="345" font-family="system-ui, sans-serif" font-weight="550" font-size="24" fill="#171717">Slice · 4 threads</text>
+<rect x="247" y="315" width="486.80" height="36" rx="3" fill="#a4aeaa"/>
+<text x="744.8028919793869" y="343" font-family="system-ui, sans-serif" font-weight="650" font-size="24" fill="#171717">420</text>
+<text x="36" y="410" font-family="system-ui, sans-serif" font-weight="550" font-size="24" fill="#171717">Both · 4 threads</text>
+<rect x="247" y="380" width="264.38" height="36" rx="3" fill="#1f6f5f"/>
+<text x="522.3817189997208" y="408" font-family="system-ui, sans-serif" font-weight="650" font-size="24" fill="#171717">228</text>
+<text x="36" y="519" font-family="system-ui, sans-serif" font-weight="400" font-size="23" fill="#52605c">FFmpeg decode-to-null control only. Not Rattle or file-to-file speed.</text>
+</svg>

@@ -1,0 +1,42 @@
+{
+  "source": "https://github.com/mdn/shared-assets/blob/main/videos/flower.mp4",
+  "github_blob": "bd91051dc5b10dc351ea06e5430dd335fb1ffb14",
+  "codec": "h264",
+  "video": "960x540 yuv420p",
+  "frames": 150,
+  "rounds": 12,
+  "logical_cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "pixel_frame_order_pts": "all four lanes agree",
+  "scope": "FFmpeg 9.1 decode process to null; not Rattle, encode or file-to-file performance",
+  "results": {
+    "frame 1": {
+      "median_wall_ms": 468.6198029994557,
+      "p95_wall_ms": 560.5329520003579,
+      "median_cpu_ms": 495.162,
+      "maxrss_kib": 17284
+    },
+    "frame 4": {
+      "median_wall_ms": 244.58314749790588,
+      "p95_wall_ms": 333.76770200266037,
+      "median_cpu_ms": 560.8175,
+      "maxrss_kib": 25524
+    },
+    "slice 4": {
+      "median_wall_ms": 419.6576654994715,
+      "p95_wall_ms": 487.9190979991108,
+      "median_cpu_ms": 445.962,
+      "maxrss_kib": 16512
+    },
+    "frame+slice 4": {
+      "median_wall_ms": 227.91527499975928,
+      "p95_wall_ms": 582.3630060003779,
+      "median_cpu_ms": 529.102,
+      "maxrss_kib": 26340
+    }
+  }
+}
