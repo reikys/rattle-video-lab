@@ -1,35 +1,33 @@
-# v0.1.0-alpha.2 · Safer file output for agents
+# Rattle Video Lab v0.1.0-alpha.3: faster raw gamma + NV12 on Linux
 
-This Linux x86-64 prerelease hardens file output and error handling. The CLI
-still converts tightly packed 8-bit I420 to NV12, with no change to the input
-formats or dimensions it supports. This release makes no speed claim and does
-not add macOS or Windows support.
+This preview adds an O3-compiled Rattle core for raw 8-bit video. It can
+convert packed I420 to NV12, fuse a full-range luma lookup into that conversion,
+and turn a single packed CENTER 4K read into full-size NV12 and half-size I420.
+The standalone tools do not call or redistribute FFmpeg.
 
-- **No partial file at the destination.** The launcher writes file output to an
-  unnamed file on the destination filesystem and only links it to the requested
-  name after successful conversion and a length check. In a simultaneous-writer
-  test, exactly one writer won and its output matched the reference. An existing
-  destination symlink was left untouched.
-- **Check the exit code as well as JSON.** If a requested JSON report cannot be
-  delivered, the CLI exits with code `7`. A completed file output can still
-  exist: verify it before retrying. The failed-report test confirmed that the
-  valid result was retained.
-- **Parent cancellation.** In an isolated test, terminating the launcher while
-  conversion was in flight sent `SIGTERM` to the worker and left neither a
-  named partial output nor a named staging file.
+## Measured: gamma 0.8 + NV12 from raw file to raw file
 
-The candidate passed byte-level Linux acceptance checks for file and raw stdout
-output, including a 1920×1080 file case, and rejection checks for malformed
-input and output conflicts. Atomic publication applies to file output only.
-With `--output -`, discard any streamed bytes if the command fails.
+| 120-frame fixture | Rattle O3 vs tuned FFmpeg 9.1 | Paired 95% interval |
+| --- | ---: | ---: |
+| Sintel, 854×480 | **2.28×** | 2.09–2.65× |
+| MDN Flower, 960×540 | **2.10×** | 1.73–2.22× |
 
-**Requirements:** Linux x86-64, glibc 2.34 or later, mounted `/proc`, and a
-writable destination filesystem that supports `O_TMPFILE` and permits linking
-the unnamed file to its final name. Use a trusted working directory and keep
-the input unchanged during conversion.
+Both ran on the same single Linux CPU with 24 interleaved pairs per fixture.
+Every output matched byte for byte. Timing includes warm input read and output
+close, not decoding, encoding, fixture preparation, output hashing or fsync.
+These numbers do not describe ordinary NV12 conversion or 4K fan-out.
 
-Run the bundled sample without Git, a Rattle compiler, or FFmpeg; keep the
-launcher and Rattle core together in `bin/`. The benchmark highlights are
-separate controls: **8.15×** was reported for a Mac C resize kernel, and
-**1.88×** was measured when changing FFmpeg 9.1 decoder thread settings on one
-H.264 clip. Neither establishes a Rattle speedup.
+## Install and verify
+
+Use the Linux x86-64-v3 (AVX2) archive on a host with glibc 2.34 or later and
+mounted /proc. Verify its SHA-256, then extract it and run the three README
+examples. Keep executables together. Regular-file and fan-out outputs require
+the filesystem features listed in the bundled README; existing outputs are
+not overwritten. No FFmpeg, Rattle compiler or Git installation is required
+to run the bundle.
+
+The application was compiled with official upstream Rattle from source
+(3237c1496bb7566637d2bacf51c67d8c984d4e56), optimized with O3 and built without
+an application proof. This is an independent project, not an official
+FFmpeg or Anthropic product. No compressed inputs, audio, timestamps, or
+native macOS and Windows builds are included.

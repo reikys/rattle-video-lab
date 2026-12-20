@@ -1,0 +1,53 @@
+{
+  "scope": "Real Flower normalized to full-range SMPTE170M before measurement; numeric luma gamma 0.8 plus byte-exact NV12 layout, warm packed raw file read to output close; official from-source O3 package candidate, no transfer conversion, codec or distribution.",
+  "pairs": 24,
+  "frames": 120,
+  "cpu": 7,
+  "output_storage": "cloud disk",
+  "width": 960,
+  "height": 540,
+  "source_hash": "9a3cfb53c05e67fdc138863b913fc48be3c7d96f5b432f1e5806f1e2ba1e778f",
+  "output_hash": "34ff75bd1c6016bc17baf5b23a81a863e91fac954357c36671d5aa52d5b836ad",
+  "ffmpeg_route": "ff-format",
+  "route_trials": {
+    "ff-format": [
+      0.20170331100001704,
+      0.1358584120000046,
+      0.10248558899999693,
+      0.12893755400000373
+    ],
+    "ff-pixfmt": [
+      0.14008810100000346,
+      0.15453917199999978,
+      0.1298221069999954,
+      0.13987919900000634
+    ]
+  },
+  "stats": {
+    "ff-format": {
+      "wall_median_s": 0.14927960200000712,
+      "p95_s": 0.21398654699999042,
+      "variance_s2": 0.002085452300986521,
+      "median_cpu_s": 0.148361,
+      "median_user_cpu_s": 0.09512999999999999,
+      "median_system_cpu_s": 0.0572425,
+      "max_rss_kib": 20380,
+      "fps_by_wall_median": 803.8606640979273
+    },
+    "rattle-o3-fused": {
+      "wall_median_s": 0.07627623449999987,
+      "p95_s": 0.1255403989999877,
+      "variance_s2": 0.0004793048820551527,
+      "median_cpu_s": 0.07583399999999998,
+      "median_user_cpu_s": 0.0453035,
+      "median_system_cpu_s": 0.036124,
+      "max_rss_kib": 15340,
+      "fps_by_wall_median": 1573.2292081093779
+    }
+  },
+  "paired_ffmpeg_over_rattle": [
+    2.0977857468359478,
+    1.7332415690423417,
+    2.219943208409381
+  ]
+}

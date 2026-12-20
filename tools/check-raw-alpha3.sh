@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Launch the three user examples against synthetic data in clean temporary output.
+set -euo pipefail
+if [[ $# != 1 ]]; then
+  echo 'Usage: tools/check-raw-alpha3.sh BUILT_PACKAGE' >&2
+  exit 2
+fi
+package=$(realpath -e "$1")
+(cd "$package"; sha256sum --quiet -c SHA256SUMS)
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+mkdir "$tmp/home"
+cd "$tmp"
+run() { env -i LANG=C PATH=/unavailable HOME="$tmp/home" "$@"; }
+test "$(run "$package/bin/rattle-video-lab" --version)" = "Rattle Video Lab v0.1.0-alpha.3"
+test "$(run "$package/bin/rattle-fanout" --version)" = "Rattle Video Lab Fan-Out v0.1.0-alpha.3"
+run "$package/bin/rattle-video-lab" --input "$package/sample/sample-i420.yuv" \
+  --output sample-output.nv12 --width 8 --height 4 --json
+run "$package/bin/rattle-video-lab" --input "$package/sample/sample-i420.yuv" \
+  --output gamma-output.nv12 --width 8 --height 4 \
+  --luma-lut "$package/sample/gamma08.lut" --range-full --json
+run "$package/bin/rattle-fanout" --input "$package/sample/sample-4k-i420.yuv" \
+  --output-dir fanout --chroma-center --json
+sha256sum -c "$package/sample/expected-output.sha256"

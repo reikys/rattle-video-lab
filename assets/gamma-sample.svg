@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="232" viewBox="0 0 460 232" role="img" aria-labelledby="t desc">
+<title id="t">One sample frame, before and after the lookup table</title>
+<desc id="desc">Synthetic sample, first 8 by 4 frame. Highlighted luma code value changes from 53 to 73 under the full-range gamma look-up table.</desc>
+<rect width="460" height="232" fill="#fff"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<text x="24" y="31" font-size="23" fill="#171717" font-weight="700">What the luma LUT changes</text>
+<text x="24" y="57" font-size="15" fill="#5E6462" font-weight="400">First frame · bundled 8×4 synthetic sample</text>
+<text x="24" y="87" font-size="16" fill="#171717" font-weight="700">Plain NV12</text>
+<rect x="24" y="98" width="22" height="18" fill="#0b0b0b"/>
+<rect x="47" y="98" width="22" height="18" fill="#121212"/>
+<rect x="70" y="98" width="22" height="18" fill="#191919"/>
+<rect x="93" y="98" width="22" height="18" fill="#202020"/>
+<rect x="116" y="98" width="22" height="18" fill="#272727"/>
+<rect x="139" y="98" width="22" height="18" fill="#2e2e2e"/>
+<rect x="162" y="98" width="22" height="18" fill="#353535"/>
+<rect x="185" y="98" width="22" height="18" fill="#3c3c3c"/>
+<rect x="24" y="117" width="22" height="18" fill="#121212"/>
+<rect x="47" y="117" width="22" height="18" fill="#191919"/>
+<rect x="70" y="117" width="22" height="18" fill="#202020"/>
+<rect x="93" y="117" width="22" height="18" fill="#272727"/>
+<rect x="116" y="117" width="22" height="18" fill="#2e2e2e"/>
+<rect x="139" y="117" width="22" height="18" fill="#353535"/>
+<rect x="162" y="117" width="22" height="18" fill="#3c3c3c"/>
+<rect x="185" y="117" width="22" height="18" fill="#0b0b0b"/>
+<rect x="24" y="136" width="22" height="18" fill="#191919"/>
+<rect x="47" y="136" width="22" height="18" fill="#202020"/>
+<rect x="70" y="136" width="22" height="18" fill="#272727"/>
+<rect x="93" y="136" width="22" height="18" fill="#2e2e2e"/>
+<rect x="116" y="136" width="22" height="18" fill="#353535"/>
+<rect x="139" y="136" width="22" height="18" fill="#3c3c3c"/>
+<rect x="162" y="136" width="22" height="18" fill="#0b0b0b"/>
+<rect x="185" y="136" width="22" height="18" fill="#121212"/>
+<rect x="24" y="155" width="22" height="18" fill="#202020"/>
+<rect x="47" y="155" width="22" height="18" fill="#272727"/>
+<rect x="70" y="155" width="22" height="18" fill="#2e2e2e"/>
+<rect x="93" y="155" width="22" height="18" fill="#353535"/>
+<rect x="116" y="155" width="22" height="18" fill="#3c3c3c"/>
+<rect x="139" y="155" width="22" height="18" fill="#0b0b0b"/>
+<rect x="162" y="155" width="22" height="18" fill="#121212"/>
+<rect x="185" y="155" width="22" height="18" fill="#191919"/>
+<rect x="161" y="97" width="24" height="20" fill="none" stroke="#1F6F5F" stroke-width="2.2"/>
+<text x="252" y="87" font-size="16" fill="#171717" font-weight="700">Gamma 0.8 + NV12</text>
+<rect x="252" y="98" width="22" height="18" fill="#151515"/>
+<rect x="275" y="98" width="22" height="18" fill="#1f1f1f"/>
+<rect x="298" y="98" width="22" height="18" fill="#282828"/>
+<rect x="321" y="98" width="22" height="18" fill="#303030"/>
+<rect x="344" y="98" width="22" height="18" fill="#393939"/>
+<rect x="367" y="98" width="22" height="18" fill="#414141"/>
+<rect x="390" y="98" width="22" height="18" fill="#494949"/>
+<rect x="413" y="98" width="22" height="18" fill="#505050"/>
+<rect x="252" y="117" width="22" height="18" fill="#1f1f1f"/>
+<rect x="275" y="117" width="22" height="18" fill="#282828"/>
+<rect x="298" y="117" width="22" height="18" fill="#303030"/>
+<rect x="321" y="117" width="22" height="18" fill="#393939"/>
+<rect x="344" y="117" width="22" height="18" fill="#414141"/>
+<rect x="367" y="117" width="22" height="18" fill="#494949"/>
+<rect x="390" y="117" width="22" height="18" fill="#505050"/>
+<rect x="413" y="117" width="22" height="18" fill="#151515"/>
+<rect x="252" y="136" width="22" height="18" fill="#282828"/>
+<rect x="275" y="136" width="22" height="18" fill="#303030"/>
+<rect x="298" y="136" width="22" height="18" fill="#393939"/>
+<rect x="321" y="136" width="22" height="18" fill="#414141"/>
+<rect x="344" y="136" width="22" height="18" fill="#494949"/>
+<rect x="367" y="136" width="22" height="18" fill="#505050"/>
+<rect x="390" y="136" width="22" height="18" fill="#151515"/>
+<rect x="413" y="136" width="22" height="18" fill="#1f1f1f"/>
+<rect x="252" y="155" width="22" height="18" fill="#303030"/>
+<rect x="275" y="155" width="22" height="18" fill="#393939"/>
+<rect x="298" y="155" width="22" height="18" fill="#414141"/>
+<rect x="321" y="155" width="22" height="18" fill="#494949"/>
+<rect x="344" y="155" width="22" height="18" fill="#505050"/>
+<rect x="367" y="155" width="22" height="18" fill="#151515"/>
+<rect x="390" y="155" width="22" height="18" fill="#1f1f1f"/>
+<rect x="413" y="155" width="22" height="18" fill="#282828"/>
+<rect x="389" y="97" width="24" height="20" fill="none" stroke="#1F6F5F" stroke-width="2.2"/>
+<text x="24" y="198" font-size="16" fill="#1F6F5F" font-weight="700">Highlighted luma code value: 53 → 73 (0–255)</text>
+<text x="24" y="219" font-size="15" fill="#5E6462" font-weight="400">Gray tiles show luma only; both file hashes match the bundle.</text>
+</g>
+</svg>
