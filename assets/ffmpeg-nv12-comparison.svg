@@ -8,7 +8,7 @@
 <text x="56" y="187" font-size="25" fill="#515e59">Same 24 raw frames · 960×540 I420 → NV12 · one logical Linux CPU</text>
 <line x1="56" x2="1024" y1="212" y2="212" stroke="#dce4e0" stroke-width="2"/>
 <text x="56" y="254" font-size="24" fill="#515e59">Median file-to-file wall time (lower is better)</text>
-<text x="56" y="308" font-size="25" fill="#1f6f5f" font-weight="700">Rattle Video Lab alpha.5</text><rect x="386" y="281" width="120.0" height="34" fill="#1f6f5f"/><text x="519.97" y="308" font-size="26" font-weight="700">9.3 ms</text>
+<text x="56" y="308" font-size="25" fill="#1f6f5f" font-weight="700">Rattle alpha.5</text><rect x="386" y="281" width="120.0" height="34" fill="#1f6f5f"/><text x="519.97" y="308" font-size="26" font-weight="700">9.3 ms</text>
 <text x="56" y="378" font-size="25" fill="#6c7975" font-weight="500">FFmpeg 9.1</text><rect x="386" y="351" width="500.5" height="34" fill="#6c7975"/><text x="900.52" y="378" font-size="26" font-weight="700">38.8 ms</text>
 <line x1="386" x2="386" y1="273" y2="389" stroke="#202322"/>
 <line x1="56" x2="1024" y1="433" y2="433" stroke="#dce4e0" stroke-width="2"/>
