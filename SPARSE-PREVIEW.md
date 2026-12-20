@@ -16,7 +16,7 @@ For four bounded workers and both outputs:
 
     ./bin/rvl-preview --input clip.mp4 --times 21/100,11/5,541/100 --chroma left --parallel 4 --output-dir preview-parallel
 
-Use `--outputs 1080` to produce only `out.1080` and `pts.json`. `--outputs dual` is the default. The measured path uses both outputs; single-output speed is not claimed.
+Use `--outputs 1080` to produce only `out.1080` and `pts.json`. `--outputs dual` is the default. The two-output speed result does not apply to this option. See the [separate single-output benchmark](BENCHMARK-POOL-ALPHA10-SINGLE.md).
 
 Input: one zero-origin seekable progressive 3840×2160 8-bit H.264 video stream in
 MP4, immutable local file, validated closed IDR anchors. Default is CENTER.

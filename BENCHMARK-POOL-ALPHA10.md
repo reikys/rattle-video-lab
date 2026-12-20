@@ -1,5 +1,7 @@
 # Alpha.10 indexed dual previews: matched parallel comparison
 
+For `--outputs 1080`, see the [separate single-output benchmark](BENCHMARK-POOL-ALPHA10-SINGLE.md).
+
 Seven requested presentation times from one progressive 4K LEFT H.264 MP4. Rattle produces both raw 1080p and 540p I420 plus an exact PTS manifest. All outputs matched the independent oracle. Both programs publish and sync their complete result, and both ran under Linux on four fixed logical CPUs of the same AMD EPYC 7763 machine.
 
 ![Paired speed ratios with 95% intervals against bounded parallel FFmpeg](assets/pool-alpha10-parallel.svg)

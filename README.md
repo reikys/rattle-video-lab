@@ -3,7 +3,7 @@
 **1.41× vs. tested parallel FFmpeg 9.1 for seven 4K LEFT preview times.**
 The alpha.10 package writes both 1080p and 540p raw frames plus exact PTS. On the preselected Ohio Falls Bridge clip, the paired ratio was **1.41×** (95% interval 1.37–1.51); median time was **2.83 s vs. 4.14 s** on the same four logical CPUs. Both pixel outputs and PTS matched. The known railway and leopard retests were **1.24×** and **1.34×**. This is a scoped read-to-write workflow, not a general FFmpeg claim. [Benchmarks and reproduction](BENCHMARK-POOL-ALPHA10.md).
 
-Use `--parallel 4 --chroma left` for the measured path. Use `--outputs 1080` when you only need 1080p (not the measured two-output path). Default behaviour is unchanged. [Supported Linux inputs and commands](SPARSE-PREVIEW.md).
+Use `--parallel 4 --chroma left` for the measured path. Use `--outputs 1080` when you only need 1080p. [Separate 1080p-only benchmark](BENCHMARK-POOL-ALPHA10-SINGLE.md). Default behaviour is unchanged. [Supported Linux inputs and commands](SPARSE-PREVIEW.md).
 
 **Separate raw workflow.**
 
