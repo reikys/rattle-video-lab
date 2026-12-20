@@ -7,6 +7,8 @@ NASA ISS 영상으로 같은 논리 CPU 4개에서 **3.84초 대 5.12초**를 �
 
 `--parallel 4 --chroma left`로 측정한 Linux 경로입니다. 전체 영상 트랜스코딩이나 인코딩 비교가 아닙니다. 이전 [7시점 듀얼](BENCHMARK-POOL-ALPHA10.md)과 [1080p 단일 출력](BENCHMARK-POOL-ALPHA10-SINGLE.md)은 alpha.10 별도 실험입니다. [지원 범위와 사용법](SPARSE-PREVIEW.md)
 
+**별도 CENTER 실영상 비교:** NASA 태양 관측 영상의 32시점 듀얼 출력에서 **FFmpeg 9.1 대비 1.37배**(4.61초 대 6.24초), 픽셀과 PTS 일치. [원자료·재현](BENCHMARK-POOL-ALPHA11-CENTER.md)
+
 **4K 원시 I420에서 1080p와 540p를 한 번에 출력합니다. 단일 논리 CPU에서 FFmpeg 9.1 대비 2.42–3.29배였습니다.**
 
 **별도 NV12 변환 비교:** alpha.5는 같은 작업에서 **FFmpeg 9.1 대비 3.42배**, **첫 공개판 대비 31.4배** 빨랐습니다. [원자료](BENCHMARK-RELEASE-NV12.md).
@@ -56,4 +58,5 @@ Linux x86-64-v3(AVX2), glibc 2.34+, 마운트된 `/proc`이 필요합니다.
 영상 디코딩·인코딩, 컨테이너·오디오 처리, 네이티브 macOS·Windows는
 지원하지 않습니다. 위 배속은 FFmpeg 전체 파이프라인 비교가 아닙니다.
 별도의 [H.264 미리보기](SPARSE-PREVIEW.md)는 Linux AVX2와 glibc 2.35 이상이 필요합니다.
+
 

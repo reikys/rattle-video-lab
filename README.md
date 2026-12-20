@@ -27,6 +27,12 @@ as JSON for automation.
 
 [Read the 32-timestamp study and reproducible commands](BENCHMARK-POOL-ALPHA11.md). The independent seven-timestamp and [1080p-only](BENCHMARK-POOL-ALPHA10-SINGLE.md) results below use alpha.10 and are not pooled with this test.
 
+### alpha.11: separate 32-timestamp CENTER run
+
+**1.37× vs. optimized FFmpeg 9.1** in an independent CENTER run using NASA SDO observations, with exact 1080p and 540p outputs and PTS: **4.61 s vs. 6.24 s**. [Full results and replay](BENCHMARK-POOL-ALPHA11-CENTER.md).
+
+![Alpha.11 CENTER 4.61 s vs optimized FFmpeg 9.1 6.24 s; paired 1.37×, 95% interval 1.27–1.48.](assets/pool-alpha11-center.svg)
+
 ### alpha.10: native parallel indexed previews
 
 ![Paired speed against tested parallel FFmpeg on four logical CPUs](assets/pool-alpha10-parallel.svg)
@@ -139,4 +145,5 @@ without application proof checking. It does not accept compressed media or
 containers, process audio or timestamps, or ship native macOS/Windows
 binaries. The separate [H.264 sparse-preview package](SPARSE-PREVIEW.md)
 requires Linux AVX2 and glibc 2.35 or later. [Release notes](RELEASE-NOTES.md).
+
 

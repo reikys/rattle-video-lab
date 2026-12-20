@@ -1,0 +1,89 @@
+{
+  "result": {
+    "label": "Independent NASA SDO CENTER scope, alpha.11 verified dense read/write vs pinned FFmpeg",
+    "lanes": {
+      "rattle": {
+        "median_s": 4.6133183055,
+        "p95_s": 5.2543229195,
+        "output_fps": 6.936438780270069,
+        "cpu_s": 15.824135,
+        "max_child_rss_kib": 107674.0
+      },
+      "group22": {
+        "median_s": 6.70163552,
+        "p95_s": 8.667828212599998,
+        "output_fps": 4.774953801128236,
+        "cpu_s": 20.074415,
+        "max_child_rss_kib": 150880.0
+      },
+      "group41": {
+        "median_s": 6.243488856,
+        "p95_s": 7.830885090549998,
+        "output_fps": 5.125339491756755,
+        "cpu_s": 19.7901605,
+        "max_child_rss_kib": 121548.0
+      }
+    },
+    "strongest": "group41",
+    "comparisons": {
+      "group22": {
+        "paired_median_ratio": 1.536965843065627,
+        "ci95": [
+          1.3863669347738945,
+          1.7303812966624594
+        ],
+        "pair_ratios": [
+          1.5901888501125478,
+          1.9791128064679802,
+          1.047004442665367,
+          1.7718617362543037,
+          1.5748761512610772,
+          1.468472397428263,
+          1.406856205294273,
+          1.499055534870177,
+          1.6889008570706154,
+          1.278764098620043,
+          1.8636500216924332,
+          1.3658776642535162
+        ]
+      },
+      "group41": {
+        "paired_median_ratio": 1.369421017118604,
+        "ci95": [
+          1.2744162096023701,
+          1.4767664158977825
+        ],
+        "pair_ratios": [
+          1.539134455500345,
+          1.352628712067631,
+          1.1725975510850952,
+          1.916834545179969,
+          1.4260687191504067,
+          1.3225484237372136,
+          1.3046498843850574,
+          1.3862133221695772,
+          1.4443760151035052,
+          1.244182534819683,
+          1.5091568166920595,
+          1.2068692885144687
+        ]
+      }
+    },
+    "output_verified": true,
+    "gate": true
+  },
+  "source": "https://svs.gsfc.nasa.gov/14202/",
+  "source_sha256": "42979e41f608805bc44da3c4cb5e5a80e0562d1bce86aba21a36ddb6e29c15ea",
+  "scope": "NASA SDO actual solar imaging 8\u201328s transformed to progressive H.264 4K24 BT.709 limited CENTER; pixels and PTS equal, same alpha.11 public binaries",
+  "sha256": {
+    "native": "762a50f6b94d06a007fde1a0889356913410d64e0e450f3efa8fb4c3a176b5fc",
+    "core": "9975cb787a4992b7c32dd31e44b89bf421739fcfbe34092e9267f032ac0cc6b4",
+    "index": "49fa375b2c0a4c250420df8eb20a04e1ed0d99398ea455a85d3f0061c18dbe99",
+    "ffmpeg": "1871c915690d3518bb29774c5d11030b94ae9801ceeb36e6c09c72f76f6460f7",
+    "fixture": "7a7167664a32b71282edcb1a9bf577606e50f93b8b37c358017b0efe4da356bb",
+    "comparator": "8d6a892e04b647f0a946c0964082cec59212bfa3a3c702d5250a891112956763",
+    "manifest": "cab66a61d71821c462605656ed7843e5ddaa48652821c0033d9b7020cbfd6714",
+    "oracle_pixels": "a66292597abbcc2039b464c8f8ec802a3a257cd527aa7e072763a7be2143a939",
+    "oracle_low": "d7f0bce4f61021725bb2e5327a0127217383cc4e7becdab5d91444e70db2ed0f"
+  }
+}

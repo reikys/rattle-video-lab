@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="408" viewBox="0 0 600 408" role="img" aria-labelledby="title desc">
+<title id="title">Rattle alpha.11: 1.37× on the SDO 32-timestamp CENTER preview</title>
+<desc id="desc">Median 4.61 seconds for Rattle alpha.11 and 6.24 seconds for optimized FFmpeg 9.1; paired 95% interval 1.27 to 1.48; raw pixel bytes and presentation timestamps match exactly.</desc>
+<rect width="600" height="408" fill="#FFF"/>
+<g font-family="Arial,Helvetica,Liberation Sans,sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="30" y="36" font-size="18" font-weight="600" fill="#5E6462" text-anchor="start">32 timestamps  /  dual raw preview</text>
+<text x="30" y="77" font-size="29" font-weight="700" fill="#171717" text-anchor="start">1.37× against optimized FFmpeg 9.1</text>
+<text x="30" y="103" font-size="18" font-weight="400" fill="#5E6462" text-anchor="start">4K H.264 to 1080p + 540p · NASA SDO solar-observation fixture</text>
+<path d="M30 121H570" stroke="#D8D8D4"/>
+<text x="30" y="150" font-size="18" font-weight="600" fill="#171717" text-anchor="start">Median wall time</text>
+<text x="570" y="150" font-size="17" font-weight="400" fill="#5E6462" text-anchor="end">Less is better</text>
+<text x="30" y="177" font-size="18" font-weight="600" fill="#171717" text-anchor="start">Rattle Video Lab alpha.11</text>
+<path d="M30 193H336.46" stroke="#1F6F5F" stroke-width="12"/>
+<text x="570" y="200" font-size="20" font-weight="700" fill="#1F6F5F" text-anchor="end">4.61 s</text>
+<text x="30" y="226" font-size="18" font-weight="600" fill="#171717" text-anchor="start">FFmpeg 9.1 · group41</text>
+<path d="M30 242H444.75" stroke="#929A96" stroke-width="12"/>
+<text x="570" y="249" font-size="20" font-weight="600" fill="#171717" text-anchor="end">6.24 s</text>
+<path d="M30 274H570" stroke="#D8D8D4"/>
+<text x="30" y="298" font-size="17" font-weight="600" fill="#171717" text-anchor="start">Paired speedup · 95% bootstrap interval</text>
+<text x="570" y="298" font-size="17" font-weight="600" fill="#1F6F5F" text-anchor="end">1.27–1.48×</text>
+<path d="M30 329H570 M30 317V339" stroke="#D8D8D4" stroke-width="2"/>
+<path d="M241.69 329H397.79" stroke="#1F6F5F" stroke-width="4"/>
+<circle cx="314.98" cy="329" r="6" fill="#1F6F5F"/>
+<text x="30" y="355" font-size="17" font-weight="400" fill="#5E6462" text-anchor="start">1× parity</text>
+<text x="570" y="355" font-size="17" font-weight="400" fill="#5E6462" text-anchor="end">1.7×</text>
+<text x="30" y="389" font-size="17" font-weight="400" fill="#5E6462" text-anchor="start">12 paired blocks · 4 logical CPUs · identical pixels and PTS</text>
+</g></svg>
