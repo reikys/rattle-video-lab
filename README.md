@@ -1,21 +1,33 @@
 # Rattle Video Lab
 
-**Raw I420 → NV12 at 3.42× the speed of FFmpeg 9.1, with byte-identical output.**
+**4K raw I420 to 1080p and 540p in one read: 2.42–3.29× the speed of FFmpeg 9.1 on one logical CPU.**
 
-**Release progress:** On that exact NV12 job, the current release ran at **31.4×** the speed of our first public release (295.8 ms → 9.3 ms median). [Version-by-version results](BENCHMARK-RELEASE-NV12.md).
+**Raw I420 → NV12:** alpha.5 measured **3.42×** against FFmpeg 9.1 and **31.4×** against our first public release on the same NV12 input. [Separate NV12 study](BENCHMARK-RELEASE-NV12.md).
 
 Rattle Video Lab is a Linux CLI for preparing raw video frames. Use it to
 convert planar I420 to NV12, apply a luma lookup table, or resize packed
 4K I420 to 1080p. The operations run in native Rattle and do not launch
 FFmpeg. The CLI reports frame counts and errors as JSON for automation.
 
-[Download Linux alpha.5](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.5) · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [한국어](README.ko.md)
+[Download Linux alpha.6](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.6) · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [한국어](README.ko.md)
 
 ## Benchmarks
 
+### New in alpha.6: 4K CENTER I420 to 1080p and 540p
+
+![Measured alpha.6 vs FFmpeg 9.1 for two output resolutions with one and four logical CPUs](assets/raw-center-pyramid.svg)
+
+Same raw input, byte-identical outputs: **2.42–3.29×** on one logical CPU
+and **1.36–1.46×** with a four-logical-CPU budget, across two independent
+fixtures. One 4-CPU p95 was higher despite an improved median. The
+540p output uses two separately rounded 2×2 boxes, not a direct 4×4
+average. [Methods, per-clip numbers and raw runs](BENCHMARK-RAW-PYRAMID.md).
+
+### Earlier NV12 and LEFT tests
+
 ![Published alpha.5 vs FFmpeg 9.1 on raw NV12: 9.3 ms and 38.8 ms median wall time. The median of matched pairs was 3.42×, with a 95% interval of 2.36–6.21.](assets/ffmpeg-nv12-comparison.svg)
 
-| Raw task | Alpha.5 vs FFmpeg 9.1 | Paired 95% interval |
+| Raw task | Earlier published alpha.5 vs FFmpeg 9.1 | Paired 95% interval |
 |:--|--:|--:|
 | 960×540 I420 → NV12, one logical CPU | **3.42×** | 2.36–6.21 |
 | 4K LEFT I420 → 1080p I420, one logical CPU | **2.17×** | 1.62–2.69 |
@@ -32,7 +44,7 @@ claim here covers compressed decoding, encoding, or an entire FFmpeg pipeline.
 
 ## Quick start
 
-From the unpacked alpha.5 Linux archive, keep the CLI and engine executables
+From the unpacked alpha.6 Linux archive, keep the CLI and engine executables
 together in `bin/`. The samples run without Git, a Rattle compiler, or FFmpeg
 installed. Use a trusted writable working directory, glibc 2.34 or later (tested on
 2.41), and a mounted `/proc`. Use new output paths. Atomic file output
@@ -50,13 +62,15 @@ counts, verify the checksums, and compare the two CENTER 1080p I420 outputs.”
 ./bin/rattle-fanout --input sample/sample-4k-i420.yuv --output-dir fanout --chroma-center --json
 sha256sum -c sample/expected-output.sha256
 cmp half.i420 fanout/half-1920x1080.i420
+./bin/rattle-pyramid --input sample/sample-4k-i420.yuv --output-dir pyramid --chroma-center --json
+(cd pyramid && sha256sum -c ../sample/pyramid-expected.sha256)
 ./bin/rattle-video-lab --input sample/sample-left-4k.i420 --output left-output.i420 --width 3840 --height 2160 --box2-left --json
 sha256sum -c sample/left-output.sha256
 ```
 
 The NV12 and LUT commands report 3 frames; CENTER and fan-out report 2.
 The LEFT sample reports 1 frame and `chroma_location: "left"`.
-The standalone resize and fan-out half-size output match byte for byte. The checksums passed on the public alpha.5 package. The Luma LUT changes only full-range luma code values; it is not
+The standalone resize and fan-out half-size output match byte for byte. The checksums passed on the alpha.6 package. The Luma LUT changes only full-range luma code values; it is not
 a color-managed transfer. Check the process exit code before trusting JSON.
 If report delivery fails (exit 7), verify the destination before retrying.
 
@@ -79,6 +93,7 @@ one sample run, not a benchmark.
   `--box2-left` for limited-range BT.709 LEFT input. Raw files carry no
   chroma metadata; the caller declares siting. See the [LEFT contract](BENCHMARK-RAW-LEFT.md)
   and [CENTER contract](BENCHMARK-RAW-CENTER.md).
+- **One-read resolution pyramid:** produce 1080p and 540p CENTER I420 together with `rattle-pyramid`.
 - **One-read fan-out:** produce full-size NV12 and half-size CENTER I420
   together with `rattle-fanout`.
 

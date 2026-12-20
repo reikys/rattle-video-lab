@@ -1,3 +1,17 @@
+## v0.1.0-alpha.6 · One-read 1080p and 540p from packed 4K CENTER I420
+
+`rattle-pyramid` produces both raw CENTER I420 outputs in one pass. The
+second output cascades two separately rounded 2×2 box operations. Both
+use exact pinned FFmpeg 9.1 reference bytes. Across two independent
+inputs, the package ran at **2.42–3.29×** on one logical CPU and
+**1.36–1.46×** with a four-logical-CPU budget. The four-CPU Big Buck Bunny
+case had a higher p95 despite a better median. [Full benchmark](BENCHMARK-RAW-PYRAMID.md).
+
+Linux x86-64-v3, AVX2, glibc 2.34+, trusted paths and a new output
+directory with `renameat2(RENAME_NOREPLACE)`. No compressed codecs,
+native macOS/Windows, or application proof checking. Existing
+NV12, LUT, CENTER, LEFT and dual-output modes remain.
+
 ## v0.1.0-alpha.5 · Exact raw 4K LEFT resize
 
 The new `--box2-left` mode produces one 1080p LEFT I420 file from packed

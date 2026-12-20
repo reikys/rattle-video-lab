@@ -1,17 +1,25 @@
 # Rattle Video Lab
 
-**같은 원시 I420→NV12 변환에서 FFmpeg 9.1 대비 3.42배. 출력은 바이트 단위로 같습니다.**
+**4K 원시 I420에서 1080p와 540p를 한 번에 출력합니다. 단일 논리 CPU에서 FFmpeg 9.1 대비 2.42–3.29배였습니다.**
 
-**버전 개선:** 같은 NV12 작업에서 현재 버전은 첫 공개판보다 **31.4배** 빨라졌습니다(중앙 시간 295.8 ms → 9.3 ms). [버전별 실측](BENCHMARK-RELEASE-NV12.md).
+**별도 NV12 변환 비교:** alpha.5는 같은 작업에서 **FFmpeg 9.1 대비 3.42배**, **첫 공개판 대비 31.4배** 빨랐습니다. [원자료](BENCHMARK-RELEASE-NV12.md).
 
 Rattle Video Lab은 자동화 작업용 Linux CLI입니다. 원시 I420 프레임을
 NV12로 바꾸고, 밝기 LUT를 적용하고, 4K I420을 1080p로 줄입니다. 외부
 FFmpeg를 호출하지 않고 Rattle 엔진으로 직접 처리하며, 처리 프레임 수와
 오류를 JSON으로 읽을 수 있습니다.
 
-[Linux alpha.5 다운로드](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.5) · [실행 예제](README.md#quick-start) · [English](README.md)
+[Linux alpha.6 다운로드](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.6) · [실행 예제](README.md#quick-start) · [English](README.md)
 
-## FFmpeg 9.1과 비교한 실측
+## alpha.6: 1080p·540p 동시 출력
+
+![4K CENTER I420에서 1080p와 540p를 함께 만드는 FFmpeg 비교](assets/raw-center-pyramid.svg)
+
+원시 CENTER I420 입력 두 건에서 결과가 FFmpeg와 바이트 단위로 같았습니다.
+논리 CPU 4개 예산에서는 **1.36–1.46배**였고, 한 시험의 p95는 FFmpeg가 더 짧았습니다.
+[새 기능의 실행 예제·측정법·원자료](BENCHMARK-RAW-PYRAMID.md)
+
+## 이전 alpha.5의 NV12 및 LEFT 실측
 
 ![같은 raw NV12 변환에서 FFmpeg 9.1은 38.8ms, Rattle alpha.5는 9.3ms. 짝비교 3.42배, 95% 구간 2.36–6.21배.](assets/ffmpeg-nv12-comparison.svg)
 
@@ -33,6 +41,7 @@ NV12는 같은 입력 24프레임을 파일 읽기부터 출력 닫기까지 12�
 - **I420→NV12:** packed 8비트 원시 프레임 변환. 선택적으로 밝기 LUT 적용.
 - **4K→1080p:** [CENTER](BENCHMARK-RAW-CENTER.md) 또는 [BT.709 제한 범위 LEFT](BENCHMARK-RAW-LEFT.md).
   raw 파일의 색차 위치는 호출자가 지정합니다.
+- **1080p·540p 동시에:** `rattle-pyramid --chroma-center`로 한 번 읽어 두 해상도 출력.
 - **한 번 읽어 두 결과 만들기:** 원본 크기 NV12와 절반 크기 CENTER I420.
 
 Linux x86-64-v3(AVX2), glibc 2.34+, 마운트된 `/proc`이 필요합니다.
