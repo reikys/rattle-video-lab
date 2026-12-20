@@ -1,6 +1,6 @@
 # Two raw output sizes, one read
 
-The published Linux alpha.6 binary reads tightly packed 3840×2160 8-bit
+The tested Linux alpha.6 binary reads tightly packed 3840×2160 8-bit
 CENTER I420 and writes both 1920×1080 and 960×540 CENTER I420 in one pass.
 The 540p output is a cascade: it averages the already rounded 1080p
 samples in a second 2×2 box step. A direct 4×4 average is a different

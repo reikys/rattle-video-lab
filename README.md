@@ -9,7 +9,7 @@ convert planar I420 to NV12, apply a luma lookup table, or resize packed
 4K I420 to 1080p. The operations run in native Rattle and do not launch
 FFmpeg. The CLI reports frame counts and errors as JSON for automation.
 
-[Download Linux alpha.6](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.6) · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [한국어](README.ko.md)
+[Published Linux downloads](https://github.com/reikys/rattle-video-lab/releases) · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [한국어](README.ko.md)
 
 ## Benchmarks
 
