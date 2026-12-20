@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 680" role="img" aria-labelledby="title description"><title id="title">Release speed on the same workload</title><desc id="description">The same raw NV12 job was tested on all five published releases. Alpha.5 was 31.4 times as fast as alpha.1.</desc><rect width="1080" height="680" fill="white"/>
+<text x="54" y="52" fill="#1f6f5f" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="700" text-anchor="start">RATTLE VIDEO LAB   /   RELEASE COMPARISON</text>
+<text x="54" y="111" fill="#171717" font-family="system-ui,DejaVu Sans,sans-serif" font-size="42" font-weight="700" text-anchor="start">Release speed on the same workload</text>
+<text x="54" y="162" fill="#1f6f5f" font-family="system-ui,DejaVu Sans,sans-serif" font-size="32" font-weight="700" text-anchor="start">Alpha.5: 31.4× alpha.1 on the same raw NV12 job</text>
+<text x="54" y="209" fill="#596260" font-family="system-ui,DejaVu Sans,sans-serif" font-size="25" font-weight="400" text-anchor="start">960×540 I420 to NV12 · 24 frames · one logical Linux CPU</text>
+<text x="54" y="241" fill="#596260" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="400" text-anchor="start">Published binaries · 12 interleaved runs each · byte-identical output</text>
+<path d="M54,264 L1026,264" fill="none" stroke="#d4ded9" stroke-width="2"/>
+<text x="54" y="302" fill="#596260" font-family="system-ui,DejaVu Sans,sans-serif" font-size="23" font-weight="700" text-anchor="start">Release</text>
+<text x="310" y="302" fill="#596260" font-family="system-ui,DejaVu Sans,sans-serif" font-size="23" font-weight="700" text-anchor="end">Median ms</text>
+<text x="357" y="302" fill="#596260" font-family="system-ui,DejaVu Sans,sans-serif" font-size="23" font-weight="700" text-anchor="start">Speed vs alpha.1</text>
+<text x="1026" y="302" fill="#596260" font-family="system-ui,DejaVu Sans,sans-serif" font-size="23" font-weight="700" text-anchor="end">Ratio (95% CI)</text>
+<path d="M385.23,327 L385.23,576" fill="none" stroke="#c6d8ce" stroke-width="2"/>
+<text x="385.23" y="603" fill="#596260" font-family="system-ui,DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle">1×</text>
+<path d="M445.73,327 L445.73,576" fill="none" stroke="#e4e7e5" stroke-width="1"/>
+<text x="445.73" y="603" fill="#596260" font-family="system-ui,DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle">2×</text>
+<path d="M506.23,327 L506.23,576" fill="none" stroke="#e4e7e5" stroke-width="1"/>
+<text x="506.23" y="603" fill="#596260" font-family="system-ui,DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle">4×</text>
+<path d="M566.73,327 L566.73,576" fill="none" stroke="#e4e7e5" stroke-width="1"/>
+<text x="566.73" y="603" fill="#596260" font-family="system-ui,DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle">8×</text>
+<path d="M627.23,327 L627.23,576" fill="none" stroke="#e4e7e5" stroke-width="1"/>
+<text x="627.23" y="603" fill="#596260" font-family="system-ui,DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle">16×</text>
+<path d="M687.73,327 L687.73,576" fill="none" stroke="#e4e7e5" stroke-width="1"/>
+<text x="687.73" y="603" fill="#596260" font-family="system-ui,DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle">32×</text>
+<path d="M748.23,327 L748.23,576" fill="none" stroke="#e4e7e5" stroke-width="1"/>
+<text x="748.23" y="603" fill="#596260" font-family="system-ui,DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle">64×</text>
+<text x="54" y="351" fill="#273431" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="400" text-anchor="start">alpha.1</text>
+<text x="310" y="351" fill="#273431" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="400" text-anchor="end">295.8 ms</text>
+<circle cx="385.23" cy="343" r="5.5" fill="#273431"/>
+<text x="1026" y="351" fill="#273431" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="400" text-anchor="end">1.00×  baseline</text>
+<text x="54" y="394" fill="#273431" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="400" text-anchor="start">alpha.2</text>
+<text x="310" y="394" fill="#273431" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="400" text-anchor="end">300.4 ms</text>
+<path d="M375.81,386 L391.24,386" fill="none" stroke="#273431" stroke-width="3"/>
+<path d="M375.81,380 L375.81,392" fill="none" stroke="#273431" stroke-width="2"/>
+<path d="M391.24,380 L391.24,392" fill="none" stroke="#273431" stroke-width="2"/>
+<circle cx="384.28" cy="386" r="5.5" fill="#273431"/>
+<text x="1026" y="394" fill="#273431" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="400" text-anchor="end">0.99×  (0.90–1.07)</text>
+<text x="54" y="437" fill="#273431" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="400" text-anchor="start">alpha.3</text>
+<text x="310" y="437" fill="#273431" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="400" text-anchor="end">9.7 ms</text>
+<path d="M670.35,429 L694.91,429" fill="none" stroke="#273431" stroke-width="3"/>
+<path d="M670.35,423 L670.35,435" fill="none" stroke="#273431" stroke-width="2"/>
+<path d="M694.91,423 L694.91,435" fill="none" stroke="#273431" stroke-width="2"/>
+<circle cx="687.01" cy="429" r="5.5" fill="#273431"/>
+<text x="1026" y="437" fill="#273431" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="400" text-anchor="end">31.74×  (26.22–34.75)</text>
+<text x="54" y="480" fill="#273431" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="400" text-anchor="start">alpha.4</text>
+<text x="310" y="480" fill="#273431" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="400" text-anchor="end">9.0 ms</text>
+<path d="M662.93,472 L704.28,472" fill="none" stroke="#273431" stroke-width="3"/>
+<path d="M662.93,466 L662.93,478" fill="none" stroke="#273431" stroke-width="2"/>
+<path d="M704.28,466 L704.28,478" fill="none" stroke="#273431" stroke-width="2"/>
+<circle cx="688.93" cy="472" r="5.5" fill="#273431"/>
+<text x="1026" y="480" fill="#273431" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="400" text-anchor="end">32.45×  (24.09–38.68)</text>
+<text x="54" y="523" fill="#1f6f5f" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="700" text-anchor="start">alpha.5</text>
+<text x="310" y="523" fill="#1f6f5f" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="700" text-anchor="end">9.3 ms</text>
+<path d="M657.78,515 L704.18,515" fill="none" stroke="#1f6f5f" stroke-width="3"/>
+<path d="M657.78,509 L657.78,521" fill="none" stroke="#1f6f5f" stroke-width="2"/>
+<path d="M704.18,509 L704.18,521" fill="none" stroke="#1f6f5f" stroke-width="2"/>
+<circle cx="686.03" cy="515" r="7" fill="#1f6f5f"/>
+<text x="1026" y="523" fill="#1f6f5f" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="700" text-anchor="end">31.39×  (22.71–38.64)</text>
+<path d="M54,535 L1026,535" fill="none" stroke="#e4e7e5" stroke-width="1"/>
+<text x="54" y="566" fill="#273431" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="400" text-anchor="start">FFmpeg 9.1</text>
+<text x="310" y="566" fill="#273431" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="400" text-anchor="end">38.8 ms</text>
+<path d="M524.64,558 L606.12,558" fill="none" stroke="#273431" stroke-width="3"/>
+<path d="M524.64,552 L524.64,564" fill="none" stroke="#273431" stroke-width="2"/>
+<path d="M606.12,552 L606.12,564" fill="none" stroke="#273431" stroke-width="2"/>
+<circle cx="586.37" cy="558" r="5.5" fill="#273431"/>
+<text x="1026" y="566" fill="#273431" font-family="system-ui,DejaVu Sans,sans-serif" font-size="24" font-weight="400" text-anchor="end">10.02×  (4.94–12.56)</text>
+<path d="M54,622 L1026,622" fill="none" stroke="#d4ded9" stroke-width="1"/>
+<text x="54" y="652" fill="#596260" font-family="system-ui,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="start">Paired speed ratios on a log2 scale. Raw NV12 only; no H.264, 4K resize, or encoder claim.</text>
+</svg>
