@@ -1,0 +1,72 @@
+# Indexed H.264 preview: release benchmark
+
+The packaged Linux CLI extracts **seven requested times** from 20-second 4K
+H.264 MP4 inputs and writes 1080p and 540p raw I420 frames and exact rational
+PTS. This tests a sparse preview job, not full decoding, encoding, audio,
+general-purpose transcoding, or isolated Rattle-kernel speed.
+
+![Paired wall-time speedup for the two native 4K test sources, with the strongest matched FFmpeg CLI baseline and 95% intervals](assets/indexed-sparse-preview.svg)
+
+## Matched results
+
+| Native 4K source | Command | Median wall (s) | p95 wall (s) | Median CPU (s) | Median peak child RSS (MiB) |
+|:--|:--|--:|--:|--:|--:|
+| ISS Earth observations | Rattle sparse preview | 3.151 | 4.188 | 5.814 | 149.3 |
+| ISS Earth observations | FFmpeg 9.1 CLI · each4 | 4.452 | 5.368 | 8.274 | 194.4 |
+| ISS Earth observations | FFmpeg 9.1 CLI · each3 | 5.023 | 5.541 | 7.901 | 164.6 |
+| Kīlauea lava lake | Rattle sparse preview | 2.749 | 3.304 | 5.937 | 147.4 |
+| Kīlauea lava lake | FFmpeg 9.1 CLI · each4 | 4.355 | 4.853 | 8.606 | 192.8 |
+| Kīlauea lava lake | FFmpeg 9.1 CLI · each3 | 4.586 | 5.209 | 8.136 | 162.8 |
+
+| Source | Reference | Median paired speedup | 95% paired bootstrap |
+|:--|:--|--:|--:|
+| ISS Earth observations | each4 | **1.40×** | 1.33–1.48 |
+| ISS Earth observations | each3 | **1.56×** | 1.34–1.66 |
+| Kīlauea lava lake | each4 | **1.59×** | 1.43–1.70 |
+| Kīlauea lava lake | each3 | **1.67×** | 1.54–1.76 |
+
+## Method
+
+- Exact pinned FFmpeg 9.1 CLI, revision 74e4393595cf2b5857f0da925c4e0dd74ea306e5,
+  with assembly, AVX2 and pthreads enabled. Both references use a separate
+  accurate seek for each requested time, fixed graph thread count 1;
+  each4 uses 4 decoder / 2 swscale threads, each3 uses 3 / 1.
+  These choices were frozen from different development clips before processing
+  the validation footage. Other exact reference strategies were considered
+  during development, including sequential, grouped seek and multi-input.
+- AMD EPYC 7763 Linux x86-64 AVX2 cloud, four logical CPUs for every lane.
+  Twelve balanced three-way blocks per source with warmups and recorded raw
+  observations. Wall time includes index work as applicable, decode, both
+  output sizes, PTS output, staging, synchronization and final publication.
+  Peak child RSS is a per-observed process-family maximum, not whole-system
+  memory or a sum across processes. Uncertainty is bootstrap resampling of
+  paired block ratios, not a quotient of the separate wall medians.
+- Each included invocation returned all seven selected PTS exactly and
+  both complete pixel streams matched the independent rational timestamp/scalar
+  box oracles byte for byte. Source clips were natively 3840×2160 and then
+  normalized once to 20 seconds of 24 fps, 8-bit CENTER I420 encoded in a
+  controlled closed-GOP H.264 MP4. There was no upscaling. No audio and no
+  quality trade-off between the three compared paths.
+- Libav decodes the compressed input; Rattle is used for the pixel outputs.
+  Same-bridge Libav/libswscale was close in the development-only control.
+  This result is a measured workflow comparison against pinned FFmpeg CLI
+  commands; it does not imply that the filter itself is faster by these
+  ratios or that a custom Libav integration cannot match it.
+
+## Reproduction
+
+Source 1: [ISS crew Earth observations, 4K](https://svs.gsfc.nasa.gov/30771),
+source excerpt 12–32 s, credit NASA Johnson. Source 2:
+[Halemaʻumaʻu lava lake, 4K](https://www.usgs.gov/media/videos/kilauea-volcano-halemaumau-crater-summit-vent-lava-lake-4k),
+excerpt 104–124 s, credit U.S. Geological Survey. We do not redistribute either
+fixture here or suggest any endorsement.
+
+Fixed requests: 21/100, 11/5, 541/100, 46/5, 59/5, 801/50 and 92/5 seconds.
+The exact command selects the first presentation frame at or after a
+requested time. The program rejects unsupported or ambiguous cases.
+
+The [benchmark tools](tools/sparse-preview/) contain the threshold-crossing
+FFmpeg reference, the same I/O worker, the matching oracle, and the paired
+runner. Supply the exact package binary, pinned FFmpeg/ffprobe and
+[evidence](evidence/sparse-preview/) to reproduce the calculations. The
+shipped sample is a tiny synthetic self-check and was not timed here.

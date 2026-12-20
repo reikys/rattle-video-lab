@@ -1,0 +1,24 @@
+{
+  "sha256": {
+    "ffmpeg": "88dc3d5226cdf2e3ae19b5084bfe2871780d9d6fce1491cb44c1d8d262ab108a",
+    "ffprobe": "6128218a9756dc16f9612043b7e17483df14bfd78a6cbb65f27aace88ae6c7e8",
+    "package": "81e4558f0ec4dbc2f9ddc424767fcbf35bf9264df49d957832484a6a768c153b"
+  },
+  "cli_references": [
+    {
+      "name": "each4",
+      "lane": "each",
+      "decoders": 4,
+      "sws": 2,
+      "graph": 1
+    },
+    {
+      "name": "each3",
+      "lane": "each",
+      "decoders": 3,
+      "sws": 1,
+      "graph": 1
+    }
+  ],
+  "scope": "Pinned FFmpeg reference lanes frozen before the packaged comparison. Four logical CPUs. Raw PTS and paired observations are separate evidence."
+}

@@ -1,0 +1,118 @@
+// Private one-decode 1080p/540p CENTER pyramid. Rattle owns pixels.
+unsafe extern "C" {
+    fn rvl_open() -> i32;
+    fn rvl_next() -> i32;
+    fn rvl_close() -> i32;
+    fn rvl_width() -> usize;
+    fn rvl_height() -> usize;
+    fn rvl_stride(plane: u32) -> usize;
+    fn rvl_extent(plane: u32) -> usize;
+    fn rvl_plane(plane: u32) -> *const u8;
+    fn rvl_write_fd(fd: u32, data: *const u8, length: usize) -> i32;
+}
+
+const W: usize = 3840;
+const H: usize = 2160;
+const CW: usize = W/2;
+const CH: usize = H/2;
+const MAX_STRIDE: usize = 32768;
+const BATCH_BYTES: usize = 65536;
+const SCRATCH_BYTES: usize = 2*BATCH_BYTES;
+
+#[derive(Clone, Copy)]
+struct Plane { ptr: *const u8, stride: usize, len: usize }
+
+// The C shim must validate the same active-row extent against AVBufferRef;
+// not derived from raw pointers alone. All callers use fixed plane sizes.
+fn plane(id: u32, cols: usize, rows: usize) -> Option<Plane> {
+    let stride = unsafe { rvl_stride(id) };
+    let len = unsafe { rvl_extent(id) };
+    let ptr = unsafe { rvl_plane(id) };
+    if cols == 0 || rows == 0 || rows > H || stride < cols ||
+        stride > MAX_STRIDE || ptr.is_null() {
+        return None;
+    }
+    if len != (rows-1)*stride + cols { return None; }
+    Some(Plane {ptr, stride, len})
+}
+
+fn box4(src: &[u8], a: usize, b: usize, i: usize) -> u8 {
+    (((src[a+i] as u32)+(src[a+i+1] as u32)+
+      (src[b+i] as u32)+(src[b+i+1] as u32)+2)>>2) as u8
+}
+
+fn cascade_plane(src: &[u8], stride: usize, w: usize, h: usize, half: &mut [u8], quarter: &mut [u8]) -> bool {
+    let hw = w/2;
+    let qw = w/4;
+    let mut hi = 0usize;
+    let mut qi = 0usize;
+    let mut y = 0usize;
+    while y < h/4 {
+        if hi + 2*hw > half.len() || qi + qw > quarter.len() {
+            if unsafe { rvl_write_fd(4, quarter.as_ptr(), qi) } != 0 { return false; }
+            if unsafe { rvl_write_fd(1, half.as_ptr(), hi) } != 0 { return false; }
+            hi = 0;
+            qi = 0;
+        }
+        let a = 4*y*stride;
+        let b = a+stride;
+        let c = b+stride;
+        let d = c+stride;
+        let mut x = 0usize;
+        while x < qw {
+            let i = 4*x;
+            let p0 = box4(src, a, b, i);
+            let p1 = box4(src, a, b, i+2);
+            let p2 = box4(src, c, d, i);
+            let p3 = box4(src, c, d, i+2);
+            half[hi+2*x] = p0;
+            half[hi+2*x+1] = p1;
+            half[hi+hw+2*x] = p2;
+            half[hi+hw+2*x+1] = p3;
+            let sum = (p0 as u32)+(p1 as u32)+(p2 as u32)+(p3 as u32);
+            quarter[qi+x] = ((sum+2)>>2) as u8;
+            x += 1;
+        }
+        hi += 2*hw;
+        qi += qw;
+        y += 1;
+    }
+    if qi != 0 && unsafe { rvl_write_fd(4, quarter.as_ptr(), qi) } != 0 { return false; }
+    if hi != 0 && unsafe { rvl_write_fd(1, half.as_ptr(), hi) } != 0 { return false; }
+    true
+}
+
+fn fan_out(scratch: &mut [u8]) -> bool {
+    let Some(y) = plane(0, W, H) else { return false; };
+    let Some(u) = plane(1, CW, CH) else { return false; };
+    let Some(v) = plane(2, CW, CH) else { return false; };
+    let yd = unsafe { core::slice::from_raw_parts(y.ptr, y.len) };
+    let ud = unsafe { core::slice::from_raw_parts(u.ptr, u.len) };
+    let vd = unsafe { core::slice::from_raw_parts(v.ptr, v.len) };
+    let (half, quarter) = scratch.split_at_mut(BATCH_BYTES);
+    cascade_plane(yd,y.stride,W,H,half,quarter)
+      && cascade_plane(ud,u.stride,CW,CH,half,quarter)
+      && cascade_plane(vd,v.stride,CW,CH,half,quarter)
+}
+
+fn process(scratch: &mut [u8]) -> u8 {
+    // The C helper only accepts actual CENTER when RVL_ALLOW_DUAL_4K=1.
+    loop {
+        let state = unsafe { rvl_next() };
+        if state == 0 { return 0; }
+        if state != 1 { return 4; }
+        if unsafe { rvl_width() != W || rvl_height() != H } {
+            return 3;
+        }
+        // Slices local to fan_out are dead before any next or close call.
+        if !fan_out(scratch) { return 5; }
+    }
+}
+
+fn main() -> u8 {
+    if unsafe { rvl_open() } != 0 { return 2; }
+    let mut scratch = [0u8; SCRATCH_BYTES];
+    let result = process(scratch.as_mut_slice());
+    let closed = unsafe { rvl_close() };
+    if result == 0 && closed != 0 { 6 } else { result }
+}

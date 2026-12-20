@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 495" role="img" aria-labelledby="title desc">
+<title id="title">Sparse 4K preview speed against FFmpeg</title>
+<desc id="desc">Two paired workflows, with 95 percent bootstrap intervals and reference parity at one.</desc>
+<rect width="920" height="495" fill="#fff"/>
+<g font-family="Arial, Helvetica, Liberation Sans, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="54" y="53" font-size="34" font-weight="600" fill="#171717" text-anchor="start">Sparse 4K preview: Rattle vs FFmpeg 9.1 CLI</text>
+<text x="54" y="88" font-size="20" font-weight="400" fill="#5E6462" text-anchor="start">Seven requested frame times · exact 1080p/540p output · four logical CPUs</text>
+<text x="54" y="121" font-size="21" font-weight="600" fill="#171717" text-anchor="start">Paired wall-time speedup (higher is better)</text>
+<line x1="54.0" y1="201" x2="54.0" y2="235" stroke="#E4E7E5" stroke-width="1" />
+<line x1="54.0" y1="322" x2="54.0" y2="356" stroke="#E4E7E5" stroke-width="1" />
+<text x="54.0" y="420" font-size="18" font-weight="400" fill="#5E6462" text-anchor="middle">0.8×</text>
+<line x1="193.4" y1="201" x2="193.4" y2="235" stroke="#E4E7E5" stroke-width="1" />
+<line x1="193.4" y1="322" x2="193.4" y2="356" stroke="#E4E7E5" stroke-width="1" />
+<text x="193.4" y="420" font-size="18" font-weight="400" fill="#5E6462" text-anchor="middle">1.0×</text>
+<line x1="332.8" y1="201" x2="332.8" y2="235" stroke="#E4E7E5" stroke-width="1" />
+<line x1="332.8" y1="322" x2="332.8" y2="356" stroke="#E4E7E5" stroke-width="1" />
+<text x="332.8" y="420" font-size="18" font-weight="400" fill="#5E6462" text-anchor="middle">1.2×</text>
+<line x1="472.2" y1="201" x2="472.2" y2="235" stroke="#E4E7E5" stroke-width="1" />
+<line x1="472.2" y1="322" x2="472.2" y2="356" stroke="#E4E7E5" stroke-width="1" />
+<text x="472.2" y="420" font-size="18" font-weight="400" fill="#5E6462" text-anchor="middle">1.4×</text>
+<line x1="611.6" y1="201" x2="611.6" y2="235" stroke="#E4E7E5" stroke-width="1" />
+<line x1="611.6" y1="322" x2="611.6" y2="356" stroke="#E4E7E5" stroke-width="1" />
+<text x="611.6" y="420" font-size="18" font-weight="400" fill="#5E6462" text-anchor="middle">1.6×</text>
+<line x1="751.0" y1="201" x2="751.0" y2="235" stroke="#E4E7E5" stroke-width="1" />
+<line x1="751.0" y1="322" x2="751.0" y2="356" stroke="#E4E7E5" stroke-width="1" />
+<text x="751.0" y="420" font-size="18" font-weight="400" fill="#5E6462" text-anchor="middle">1.8×</text>
+<line x1="193.4" y1="199" x2="193.4" y2="237" stroke="#5E6462" stroke-width="1.6" stroke-dasharray="4 5"/>
+<line x1="193.4" y1="320" x2="193.4" y2="358" stroke="#5E6462" stroke-width="1.6" stroke-dasharray="4 5"/>
+<text x="54" y="187" font-size="24" font-weight="600" fill="#171717" text-anchor="start">ISS Earth observations</text>
+<line x1="424.824" y1="218" x2="526.526" y2="218" stroke="#1F6F5F" stroke-width="4" />
+<line x1="424.824" y1="209" x2="424.824" y2="227" stroke="#1F6F5F" stroke-width="2" />
+<line x1="526.526" y1="209" x2="526.526" y2="227" stroke="#1F6F5F" stroke-width="2" />
+<circle cx="470.693" cy="218" r="8" fill="#1F6F5F"/>
+<text x="790" y="224" font-size="24" font-weight="600" fill="#1F6F5F" text-anchor="start">1.40×</text>
+<text x="54" y="261" font-size="18" font-weight="400" fill="#5E6462" text-anchor="start">Median: 3.15 s Rattle · 4.45 s FFmpeg</text>
+<text x="54" y="308" font-size="24" font-weight="600" fill="#171717" text-anchor="start">Kīlauea lava lake</text>
+<line x1="496.194" y1="339" x2="678.462" y2="339" stroke="#1F6F5F" stroke-width="4" />
+<line x1="496.194" y1="330" x2="496.194" y2="348" stroke="#1F6F5F" stroke-width="2" />
+<line x1="678.462" y1="330" x2="678.462" y2="348" stroke="#1F6F5F" stroke-width="2" />
+<circle cx="607.101" cy="339" r="8" fill="#1F6F5F"/>
+<text x="790" y="345" font-size="24" font-weight="600" fill="#1F6F5F" text-anchor="start">1.59×</text>
+<text x="54" y="382" font-size="18" font-weight="400" fill="#5E6462" text-anchor="start">Median: 2.75 s Rattle · 4.36 s FFmpeg</text>
+<text x="54" y="460" font-size="18" font-weight="400" fill="#5E6462" text-anchor="start">95% paired bootstrap intervals · 12 blocks per clip · equal output bytes and timestamps</text>
+</g></svg>
