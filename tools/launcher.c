@@ -1,6 +1,4 @@
-/* Private Linux CLI candidate. All video operations run in the adjacent
-   native Rattle executable; launcher handles flags, reports and safe files.
-   This is not publishable until the genuine engine is bundled and tested. */
+/* Linux CLI launcher. Pixel operations run in the adjacent Rattle executable. */
 #define _GNU_SOURCE
 #include <errno.h>
 #include <fcntl.h>
@@ -12,6 +10,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/prctl.h>
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/wait.h>
@@ -69,7 +68,11 @@ static int reply(const struct args *a,int code,const char *msg,const char *fix,u
             fputs(",\"message\":",f);quoted(f,msg);
             fputs(",\"remediation\":",f);quoted(f,fix);fputc('}',f);
         } else fputs(",\"error\":null",f);
-        fputs("}\n",f);fflush(f);
+        fputs("}\n",f);
+        if(fflush(f)==EOF || ferror(f)) {
+            if(f!=stderr)fprintf(stderr,"report_delivery_failed: JSON could not be delivered. Verify the output separately.\n");
+            return 7;
+        }
     }else if(code)fprintf(stderr,"%s: %s %s\n",names[code],msg,fix);
     return code;
 }
@@ -94,14 +97,40 @@ static bool engine_path(char dst[PATH_MAX]){
     memcpy(p+1,name,sizeof(name));
     return true;
 }
+/* Hold the intended output directory and keep unpublished bytes nameless.
+   The final link comes from the validated open descriptor, never a temporary name. */
+static int output_slot(const char *path,int *dirfd,int *fd,const char **leaf) {
+    const char *slash=strrchr(path,'/');
+    *leaf=slash?slash+1:path;
+    if(!**leaf || !strcmp(*leaf,".") || !strcmp(*leaf,"..") || strlen(*leaf)>NAME_MAX)return 2;
+    char *parent=slash?strndup(path,slash==path?1:(size_t)(slash-path)):strdup(".");
+    if(!parent)return 5;
+    *dirfd=open(parent,O_RDONLY|O_DIRECTORY|O_CLOEXEC);
+    free(parent);
+    if(*dirfd<0)return 5;
+    struct stat existing;
+    if(fstatat(*dirfd,*leaf,&existing,AT_SYMLINK_NOFOLLOW)==0)return 4;
+    if(errno!=ENOENT)return 5;
+    *fd=openat(*dirfd,".",O_TMPFILE|O_WRONLY|O_CLOEXEC,0600);
+    return *fd<0?5:0;
+}
+static int publish_from_fd(int dirfd,int fd,const char *leaf) {
+    char source[64];
+    int len=snprintf(source,sizeof(source),"/proc/self/fd/%d",fd);
+    if(len<0 || (size_t)len>=sizeof(source))return 5;
+    if(linkat(AT_FDCWD,source,dirfd,leaf,AT_SYMLINK_FOLLOW)<0)return errno==EEXIST?4:5;
+    return 0;
+}
 int main(int argc,char *const argv[]){
+    signal(SIGPIPE,SIG_IGN);
     if(argc==2&&!strcmp(argv[1],"--version")){puts("Rattle Video Lab " RVL_VERSION);return 0;}
     if(argc==2&&!strcmp(argv[1],"--help")){
         puts("Rattle Video Lab " RVL_VERSION "\n"
              "Usage: rattle-video-lab --input FILE --output FILE|- --width N --height N [--json]\n"
              "Operation: packed 8-bit I420 to NV12; even size up to 1920x1080.\n"
              "Use - for binary stdout. With - and --json, the result is on stderr.\n"
-             "Existing files are not overwritten.");
+             "Existing files are not overwritten. Output directory must support Linux anonymous files.\n"
+             "Exit 7 means the JSON report channel failed; verify output separately.");
         return 0;
     }
     struct args a={0};
@@ -123,11 +152,6 @@ int main(int argc,char *const argv[]){
     if(a.w<2||a.h<2||a.w>1920||a.h>1080||(a.w&1)||(a.h&1))
         return reply(&a,3,"Unsupported frame dimensions.","Use even dimensions up to 1920x1080.",0,start);
     bool raw=!strcmp(a.output,"-");
-    if(!raw){
-        struct stat dst;
-        if(lstat(a.output,&dst)==0)return reply(&a,4,"Output already exists.","Choose a new destination.",0,start);
-        if(errno!=ENOENT)return reply(&a,5,"Output cannot be inspected.","Check directory permissions.",0,start);
-    }
     int in=open(a.input,O_RDONLY|O_CLOEXEC|O_NONBLOCK);
     if(in<0)return reply(&a,5,"Input could not be opened.","Check the readable input path.",0,start);
     struct stat st;
@@ -140,34 +164,47 @@ int main(int argc,char *const argv[]){
     if(!engine_path(engine)||access(engine,X_OK)!=0){
         close(in);return reply(&a,6,"The native Rattle core is not installed.","Use the intact verified release bundle.",0,start);
     }
-    int out=STDOUT_FILENO, code=0, fp[2];
-    char *temp=NULL;
+    int out=STDOUT_FILENO, code=0, fp[2], dirfd=-1;
+    const char *leaf=NULL;
     pid_t child=-1;
+    const pid_t parent=getpid();
     uint64_t sent=0;
     if(!raw){
-        size_t name_len=strlen(a.output);
-        if(name_len>PATH_MAX-32){close(in);return reply(&a,2,"Output name too long.","Use a shorter output path.",0,start);}
-        temp=malloc(name_len+16);
-        if(!temp){close(in);return reply(&a,5,"Temporary path could not be allocated.","Retry with available memory.",0,start);}
-        snprintf(temp,name_len+16,"%s.tmp.XXXXXX",a.output);
-        out=mkstemp(temp);
-        if(out<0){free(temp);close(in);return reply(&a,5,"Temporary output could not be opened.","Check disk space and folder permissions.",0,start);}
+        code=output_slot(a.output,&dirfd,&out,&leaf);
+        if(code)goto done;
     }
-    signal(SIGPIPE,SIG_IGN);
     if(pipe2(fp,O_CLOEXEC)<0){code=5;goto done;}
     child=fork();
     if(child<0){close(fp[0]);close(fp[1]);code=5;goto done;}
     if(child==0){
+        if(prctl(PR_SET_PDEATHSIG,SIGTERM)<0 || getppid()!=parent)_exit(126);
         signal(SIGPIPE,SIG_DFL);
+#ifdef RVL_DIRECT_ENGINE
+        int frame_input = fcntl(in,F_DUPFD_CLOEXEC,10);
+        if(frame_input<0)_exit(126);
+#endif
         close(fp[1]);
         if(dup2(fp[0],STDIN_FILENO)<0||dup2(out,STDOUT_FILENO)<0)_exit(126);
         close(fp[0]);
         if(!raw)close(out);
+#ifdef RVL_DIRECT_ENGINE
+        if(dup2(frame_input,3)!=3)_exit(126);
+        close(frame_input);
+#endif
         char *const av[]={engine,NULL};execv(engine,av);_exit(126);
     }
     close(fp[0]);
+#ifdef RVL_DIRECT_ENGINE
+    const uint8_t hdr[8]={'N','V','1','F',a.w&255,a.w>>8,a.h&255,a.h>>8};
+#else
     const uint8_t hdr[8]={'N','V','1','2',a.w&255,a.w>>8,a.h&255,a.h>>8};
+#endif
     if(!all_write(fp[1],hdr,sizeof hdr))code=5;
+#ifdef RVL_DIRECT_ENGINE
+    // The checked regular input file is read directly by the Rattle engine.
+    // Engine status and final output length are still checked below.
+    sent=(uint64_t)st.st_size;
+#else
     uint8_t buf[65536];
     while(!code) {
         ssize_t n=read(in,buf,sizeof buf);
@@ -177,6 +214,7 @@ int main(int argc,char *const argv[]){
         if(UINT64_MAX-sent<(uint64_t)n||!all_write(fp[1],buf,(size_t)n)){code=5;break;}
         sent+=(uint64_t)n;
     }
+#endif
     close(fp[1]);
     int status;
     pid_t waited;
@@ -191,14 +229,14 @@ done:
     close(in);
     if(!raw){
         struct stat actual;
-        if(!code&&(fstat(out,&actual)<0||actual.st_size<0||(uint64_t)actual.st_size!=sent))code=6;
-        if(close(out)<0&&!code)code=5;
-        if(!code&&link(temp,a.output)<0)code=errno==EEXIST?4:5;
-        if(unlink(temp)<0&&!code)fprintf(stderr,"warning: could not remove the private temporary hard link\n");
-        free(temp);
+        if(!code && (out<0 || fstat(out,&actual)<0 || actual.st_size<0 || (uint64_t)actual.st_size!=sent))code=6;
+        if(!code)code=publish_from_fd(dirfd,out,leaf);
+        if(out>=0 && out!=STDOUT_FILENO)close(out);
+        if(dirfd>=0)close(dirfd);
     }
+    if(code==2)return reply(&a,2,"Invalid output filename.","Choose a regular filename.",0,start);
     if(code==4)return reply(&a,4,"Output already exists.","Choose a new destination.",0,start);
-    if(code==5)return reply(&a,5,"An input or output operation failed.","Check paths and discard any bytes from a failed pipe.",0,start);
+    if(code==5)return reply(&a,5,"An input or output operation failed.","Check paths, guest filesystem support and permissions. Discard bytes from a failed pipe.",0,start);
     if(code==6)return reply(&a,6,"Native frame processing failed.","Check the bundle and discard any bytes from a failed pipe.",0,start);
     return reply(&a,0,NULL,NULL,sent/frame_bytes,start);
 }

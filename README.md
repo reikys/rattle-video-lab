@@ -7,16 +7,16 @@ pixel values. Put it between an existing decoder and an NV12 consumer. The
 frame conversion runs in Rattle; the launcher handles files and reports.
 It does not run FFmpeg internally.
 
-[Linux x86-64 release](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.1)
+[Linux x86-64 release](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.2)
 · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [한국어](README.ko.md)
 
 ![Performance highlights: Mac optimized C resize kernel 8.15×, real FFmpeg H.264 decoder tuning 1.88×, and exact Rattle output through 1080p](assets/performance-highlights.svg)
 
-**8.15×** · Reported Mac C resize-kernel acceleration.  
-**1.88×** · Independently measured FFmpeg H.264 decoder-thread speedup on one real clip.  
-**4/4** · Tested sizes where the Linux Rattle alpha matched FFmpeg output byte for byte.
+- **8.15×** · Reported Mac C resize-kernel acceleration.
+- **1.88×** · Independently measured FFmpeg H.264 decoder-thread speedup on one real clip.
+- **4/4** · Tested sizes where the Linux Rattle alpha matched FFmpeg output byte for byte.
 
-**[Download the Linux alpha](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.1)** · **[Watch the actual output](assets/alpha-real-output.gif)** · **[Benchmarks](#benchmarks)** · **[한국어](README.ko.md)**
+**[Download the Linux alpha](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.2)** · **[Watch the actual output](assets/alpha-real-output.gif)** · **[Benchmarks](#benchmarks)** · **[한국어](README.ko.md)**
 
 ## Why Rattle?
 
@@ -46,7 +46,7 @@ sha256sum -c expected-output.sha256
 
 **What it returns**
 
-Actual report from the packaged sample workflow. Runtime varies by machine;
+Actual report from the baseline packaged sample workflow. Runtime varies by machine;
 this number is not a benchmark.
 
 ```json
@@ -72,9 +72,16 @@ The verified output is 144 bytes. SHA-256:
   Tested on an AVX2-capable cloud host; musl/Alpine, Mac and Windows are not tested.
 - Headerless, tightly packed I420; even width and height, at most 1920×1080.
 - No container decoding, codec encoding, timing metadata, or stride padding.
-- Use a trusted private working directory and a verified installation.
-- Existing files are never overwritten. With `--output - --json`, only video bytes
-  go to stdout; the structured report goes to stderr. Get exact options with
+- Named output requires a writable filesystem supporting Linux anonymous files
+  (`O_TMPFILE`) and linking them to the final directory. Use a trusted working
+  directory and a verified installation.
+- Alpha.2 publishes file output only after a successful conversion and length
+  check, without replacing an existing path. Only one concurrent writer can
+  claim a new destination. The filesystem commit is atomic, not an fsync
+  crash-durability guarantee. With `--output - --json`, only video bytes
+  go to stdout; the structured report goes to stderr. Streams are not atomic.
+  Exit 4 means the path exists. An exit 7 means the report could not be
+  delivered; check the output before you retry. Get exact options with
   `./bin/rattle-video-lab --help`.
 
 ![Actual CLI quick start: 3 frames, verified 144-byte result, exit 4 on a destination collision, and the original output preserved](assets/agent-quickstart-proof.svg)
@@ -86,7 +93,7 @@ The verified output is 144 bytes. SHA-256:
 ### Mac resize kernel: 8.15× in the reported kernel test
 
 The optimized **C** 2:1 resize kernel on an Apple M4 Max was reported at
-**8.15×** versus FFmpeg in the kernel-only test. This is not a Rattle result,
+- **8.15×** versus FFmpeg in the kernel-only test. This is not a Rattle result,
 a full-video speedup, or a macOS Rattle release. Raw Mac timing data is not included.
 
 ### Rattle correctness: exact output through 1080p
