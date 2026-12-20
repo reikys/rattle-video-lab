@@ -6,8 +6,8 @@ write full-size NV12 and half-size CENTER I420. The native Rattle engine
 handles the frames; it does not call FFmpeg.
 
 **Linux x86-64-v3 only (includes AVX2).** This is an official-toolchain O3
-candidate, built from the pinned upstream source without an application
-proof. [Linux releases](https://github.com/reikys/rattle-video-lab/releases) · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [한국어](README.ko.md)
+prerelease, built from the pinned upstream source without an application
+proof. [Download Linux alpha.3](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.3) · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [한국어](README.ko.md)
 
 ![Raw luma gamma plus NV12, official-toolchain O3 candidate: Sintel 2.28× (paired 95% bootstrap interval 2.09–2.65); Flower 2.10× (1.73–2.22). 24 pairs per clip, one CPU, byte-identical outputs, no codec.](assets/raw-gamma-nv12.svg)
 
@@ -83,6 +83,26 @@ The candidate was built using the official from-source Rattle bootstrap at
 `3237c1496bb7566637d2bacf51c67d8c984d4e56`, optimized O3, **unproved app**.
 The bundle records compiler and source digests in `BUILD-PROVENANCE.txt`.
 [Benchmark protocol, fixture hashes, and fresh measurement commands](BENCHMARKS.md#measure-again-on-linux)
+
+### Plain I420 → NV12, without a lookup table
+
+![Published Linux alpha.3, plain I420 to NV12: MDN Flower 2.49× (paired 95% bootstrap interval 2.24–2.76); Sintel 2.34× (2.15–2.48). Each used 24 pairs on one CPU and produced byte-identical outputs.](assets/plain-i420-nv12.svg)
+
+The **published v0.1.0-alpha.3** Linux binary converted 120 packed I420
+frames to a byte-identical NV12 file **2.49× as fast on MDN Flower** and
+**2.34× on the Sintel trailer** as the tested optimized FFmpeg 9.1 route.
+Each figure is the median of 24 paired file-to-file wall-time ratios on
+the same one logical CPU. There was no luma LUT, range conversion, resize,
+decoding, or encoding in the timed work. This is a separate audit of the
+existing release, not a new build or the gamma 0.8 benchmark above.
+
+| Fixture | FFmpeg wall median / p95 | Rattle wall median / p95 | Paired median (95% interval) |
+|:--|--:|--:|--:|
+| MDN Flower, 960×540 | 79.4 / 166.5 ms | 32.3 / 72.4 ms | **2.49×** (2.24–2.76) |
+| Sintel trailer, 854×480 | 68.4 / 105.4 ms | 29.8 / 68.8 ms | **2.34×** (2.15–2.48) |
+
+[Raw runs](evidence/plain-nv12-runs.csv) · [Summary](evidence/plain-nv12-summary.json)
+· [Reproduction protocol](BENCHMARK-PLAIN-NV12.md)
 
 ## Limits
 

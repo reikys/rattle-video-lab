@@ -1,0 +1,99 @@
+{
+  "release": "v0.1.0-alpha.3",
+  "scope": "plain packed I420 to NV12 only; no gamma, range conversion, resize, decode or encode",
+  "ffmpeg_revision": "74e4393595cf2b5857f0da925c4e0dd74ea306e5",
+  "archive_sha256": "ff8f1f3ff39ed42ff6cc22c52d51b5adda8220e9849ae0a35a4bb15722d9330c",
+  "ffmpeg_sha256": "bdde9eddd1ab9306841f5234677356d9847389987c0c6c4b37518e5acbf81854",
+  "archive_program_sha256": {
+    "rattle-video-lab": "2db3b7aea907e0508eebcb70c8a39c80bbab2ec84814806f92c71cb88c66730b",
+    "rvl-native-core": "db05187c0e7ad53bd3b70876fd9b71633013d24da557586bdec3cd151c34bc31"
+  },
+  "cpu": 4,
+  "frames": 120,
+  "paired_rounds_per_clip": 24,
+  "pilot_rounds_per_route": 5,
+  "clips": {
+    "flower": {
+      "geometry": [
+        960,
+        540
+      ],
+      "input_sha256": "331598c6a903a6e69f983bfa2010d1f7b49271c41b5b9aa8312acc0ca37882d7",
+      "bytes": 93312000,
+      "oracle_sha256": "17c031c562f56b2cab1d682e2351a5fe5704f46a457cd49ca85b1d5f7c7c7769",
+      "ffmpeg_route": "ff-pixfmt",
+      "pilot_wall_median": {
+        "ff-format": 0.070568509,
+        "ff-pixfmt": 0.068172441
+      },
+      "pair_median_speedup": 2.489262532290572,
+      "pair_bootstrap_95": [
+        2.2392803327421906,
+        2.762007457915327
+      ],
+      "lanes": {
+        "ffmpeg": {
+          "median_s": 0.0793888535,
+          "p95_s_nearest_rank": 0.166535545,
+          "median_cpu_s": 0.07885000000000006,
+          "median_peak_rss_kib": 19768.0,
+          "median_minor_faults": 13654.5,
+          "median_major_faults": 0.0,
+          "wall_variance_s2": 0.0008765280342426225,
+          "fps_by_median": 1511.54720983595
+        },
+        "rattle": {
+          "median_s": 0.03229596,
+          "p95_s_nearest_rank": 0.072380493,
+          "median_cpu_s": 0.0320305,
+          "median_peak_rss_kib": 17428.0,
+          "median_minor_faults": 475.0,
+          "median_major_faults": 0.0,
+          "wall_variance_s2": 0.0002040765333882609,
+          "fps_by_median": 3715.635020603196
+        }
+      }
+    },
+    "sintel": {
+      "geometry": [
+        854,
+        480
+      ],
+      "input_sha256": "e4d32ade83fdc020c2a4628a386cd5d00344de06a59e61a4770f217d822c53b5",
+      "bytes": 73785600,
+      "oracle_sha256": "0db2a11834eed33bb54cf4645cf8e04a689d173dadb2895b009af83d74b95c31",
+      "ffmpeg_route": "ff-pixfmt",
+      "pilot_wall_median": {
+        "ff-format": 0.064740792,
+        "ff-pixfmt": 0.06181231
+      },
+      "pair_median_speedup": 2.343178708245339,
+      "pair_bootstrap_95": [
+        2.146322116653413,
+        2.4791763048464683
+      ],
+      "lanes": {
+        "ffmpeg": {
+          "median_s": 0.06838229700000001,
+          "p95_s_nearest_rank": 0.105385494,
+          "median_cpu_s": 0.06789799999999993,
+          "median_peak_rss_kib": 17428.0,
+          "median_minor_faults": 5779.0,
+          "median_major_faults": 0.0,
+          "wall_variance_s2": 0.0013123820945950594,
+          "fps_by_median": 1754.8401452498733
+        },
+        "rattle": {
+          "median_s": 0.0298022995,
+          "p95_s_nearest_rank": 0.068784646,
+          "median_cpu_s": 0.029427,
+          "median_peak_rss_kib": 17428.0,
+          "median_minor_faults": 436.0,
+          "median_major_faults": 0.0,
+          "wall_variance_s2": 0.0003603838271807871,
+          "fps_by_median": 4026.534932312857
+        }
+      }
+    }
+  }
+}

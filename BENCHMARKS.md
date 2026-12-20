@@ -1,5 +1,7 @@
 # Raw gamma + NV12 benchmark protocol
 
+For the separate no-LUT task, see the [plain I420-to-NV12 audit](BENCHMARK-PLAIN-NV12.md).
+
 - [Sintel summary](evidence/sintel/summary.json) and [individual runs](evidence/sintel/runs.csv).
 - [Flower summary](evidence/flower/summary.json) and [individual runs](evidence/flower/runs.csv).
 - Source footage: [Sintel trailer (W3C-hosted media sample)](https://media.w3.org/2010/05/sintel/trailer.mp4) and [MDN Flower](https://github.com/mdn/shared-assets/blob/main/videos/flower.mp4). Footage and prepared media are not distributed here. The summary JSON files pin the prepared input and output SHA-256 hashes.
