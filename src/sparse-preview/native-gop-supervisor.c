@@ -59,15 +59,19 @@ int rvl_run_bounded_jobs_until(size_t count,unsigned width,rvl_single_job runner
             }
             if(!id)continue;
             pids[i]=0;
-            if(!WIFEXITED(status)){result=-EIO;break;}
+            if(!WIFEXITED(status)){result=-EIO;continue;}
             const int code=WEXITSTATUS(status);
             if(code){
-                result=code==78?-EFBIG:code==79?-ETIMEDOUT:-EIO;
-                break;
+                const int error=code==78?-EFBIG:code==79?-ETIMEDOUT:code==RVL_JOB_CFR_DECLINE?-ENODATA:-EIO;
+                /* An observed generic fatal result wins over an observed
+                 * semantic decline in the same polling sweep. */
+                if(!result||result==-ENODATA)result=error;
+                continue;
             }
             done++;
             advanced=1;
         }
+        if(cancelled&&*cancelled)result=-ECANCELED;
         if(result || done==count)break;
         for(unsigned i=0;i<width && next<count;i++)if(pids[i]==0){
             if(cancelled&&*cancelled){result=-ECANCELED;break;}
@@ -76,7 +80,7 @@ int rvl_run_bounded_jobs_until(size_t count,unsigned width,rvl_single_job runner
             if(id==0){
                 if(prctl(PR_SET_PDEATHSIG,SIGKILL,0,0,0)||getppid()!=parent)_exit(127);
                 const int code=runner(job,context);
-                _exit(code==-EFBIG?78:code==-ETIMEDOUT?79:code?1:0);
+                _exit(code==-EFBIG?78:code==-ETIMEDOUT?79:code==RVL_JOB_CFR_DECLINE?RVL_JOB_CFR_DECLINE:code?1:0);
             }
             if(id<0){result=-errno;break;}
             pids[i]=id;

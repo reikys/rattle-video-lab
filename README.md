@@ -1,11 +1,22 @@
 # Rattle Video Lab
 
-**1.33× against optimized FFmpeg 9.1 for 32 timestamps with dual raw output.**
-On the NASA ISS opening fixture, alpha.11 read normalized 4K H.264 and wrote paired 1080p and 540p I420 files plus exact PTS. It took **3.84 s vs. 5.12 s** on four AMD EPYC 7763 logical CPUs, with identical pixels and timestamps. Paired 95% interval **1.23–1.55×** (12 blocks). [Matched benchmark and replay](BENCHMARK-POOL-ALPHA11.md).
+**1.76–1.85× the speed of optimized FFmpeg 9.1 for selected 4K H.264 previews.** Alpha.12 reads a local MP4 and writes the same 1080p and 540p I420 frames and timestamps. On two 60-second NASA clips, each with 32 requests and four AMD EPYC 7763 logical CPUs, the median wall times were **9.36 vs 15.93 s** and **14.24 vs 24.50 s**. The speedup is the paired median, not the quotient of those separate medians.
 
-![32-timestamp dual output: alpha.11 3.84 s vs. optimized FFmpeg 9.1 5.12 s, paired 1.33×, 95% interval 1.23–1.55×. Identical pixels and PTS.](assets/pool-alpha11-dense.svg)
+![Two real 4K H.264 preview tests: Rattle 9.36 s vs FFmpeg 15.93 s on ISS, and 14.24 s vs 24.50 s on SDO. Paired 1.85× and 1.76×.](assets/cfr24-vs-ffmpeg.svg)
 
-Use `--parallel 4 --chroma left` for this supported Linux path. Alpha.11 balances verified IDR groups across up to four reusable workers; other supported inputs retain the previous worker layout. The result is specific to sparse timestamp extraction with two raw outputs, not a general FFmpeg or encoding claim. [Supported inputs and commands](SPARSE-PREVIEW.md).
+[Download alpha.12 for Linux x86-64 AVX2](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.12) · [Measure it yourself](BENCHMARK-POOL-ALPHA12.md) · [한국어](README.ko.md)
+
+**Ask your agent:** “Extract four previews from this 4K clip, save both sizes, and verify the hashes.”
+
+From the extracted alpha.12 archive:
+
+```sh
+./bin/rvl-preview --input sample/clip.mp4 --times 0/1,1/8,1/4,1/2 \
+  --parallel 4 --decode-mode cfr24 --output-dir preview
+(cd preview && sha256sum -c ../sample/expected.sha256)
+```
+
+The included sample returns `"decode_route":"cfr24"`. This mode is opt-in; other supported inputs use the standard decoder and report the actual route. Native Rattle O3 resizes the frames; pinned FFmpeg libraries demux and decode H.264. This is not a transcoder or a general FFmpeg replacement. Linux AVX2 only; macOS and Windows are not verified.
 
 **Separate raw workflows.**
 
@@ -151,6 +162,7 @@ without application proof checking. It does not accept compressed media or
 containers, process audio or timestamps, or ship native macOS/Windows
 binaries. The separate [H.264 sparse-preview package](SPARSE-PREVIEW.md)
 requires Linux AVX2 and glibc 2.35 or later. [Release notes](RELEASE-NOTES.md).
+
 
 
 

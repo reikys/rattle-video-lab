@@ -2,6 +2,7 @@
 #define RVL_NATIVE_GOP_SUPERVISOR_H
 #include <signal.h>
 #include <stddef.h>
+#define RVL_JOB_CFR_DECLINE 80 /* internal typed result only */
 #include <stdint.h>
 /* Single-threaded parent only. Child callback sets and validates its own
  * FDs/process environment; completion is verified separately by the parent. */

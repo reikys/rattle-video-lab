@@ -22,6 +22,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 #include <string.h>
+#include <time.h>
 
 enum { TRACE_MAX=131072 };
 static int temporary(int dir)
@@ -58,7 +59,7 @@ static int limit(int kind,rlim_t v)
     if(r.rlim_cur>r.rlim_max)r.rlim_cur=r.rlim_max;
     return setrlimit(kind,&r);
 }
-struct scan { const char *program;int input,output; };
+struct scan { const char *program;int input,output,want_cfr24; };
 static int do_scan(size_t k,void *ctx)
 {
     if(k)return -EINVAL;
@@ -73,7 +74,8 @@ static int do_scan(size_t k,void *ctx)
     if(syscall(SYS_close_range,5U,~0U,0U)<0)return -errno;
     char *cmd[]={(char *)s->program,NULL};
     char *env[]={"LC_ALL=C","RVL_INPUT=/proc/self/fd/3","RVL_ALLOW_DUAL_4K=1",
-        "RVL_DECODE_THREADS=1","RVL_MAX_FRAMES=600",NULL};
+        "RVL_DECODE_THREADS=1","RVL_MAX_FRAMES=600",
+        s->want_cfr24 ? "RVL_INDEX_CFR24=1" : NULL, NULL};
     execve(s->program,cmd,env);
     return -errno;
 }
@@ -113,8 +115,11 @@ static int worker(size_t k,void *ctx)
     const struct pool *p=ctx;
     if(k>=p->jobs)return -EINVAL;
     const struct rvl_gop_launch *launch=&p->work[k];
-    int fd[2];
+    int fd[2], control[2]={-1,-1};
     if(pipe2(fd,O_CLOEXEC)<0)return -errno;
+    if(launch->cfr_skip && pipe2(control,O_CLOEXEC|O_NONBLOCK)<0){
+        const int e=errno;close(fd[0]);close(fd[1]);return -e;
+    }
     const pid_t parent=getpid(), child=fork();
     if(child==0){
         close(fd[0]);
@@ -123,12 +128,21 @@ static int worker(size_t k,void *ctx)
         own.trace=fcntl(fd[1],F_DUPFD_CLOEXEC,10);
         close(fd[1]);
         if(own.trace<0)_exit(127);
+        own.control=-1;
+        if(launch->cfr_skip){
+            close(control[0]);
+            own.control=fcntl(control[1],F_DUPFD_CLOEXEC,10);
+            close(control[1]);if(own.control<0)_exit(127);
+        }
         (void)rvl_gop_exec(&own);
         _exit(127);
     }
     const int fork_errno=errno;
     close(fd[1]);
-    if(child<0){close(fd[0]);return -fork_errno;}
+    if(control[1]>=0)close(control[1]);
+    if(child<0){
+        close(fd[0]);if(control[0]>=0)close(control[0]);return -fork_errno;
+    }
     size_t total=0;
     int rc=0,status=0;
     for(;;){
@@ -146,10 +160,61 @@ static int worker(size_t k,void *ctx)
     if(rc<0)(void)kill(child,SIGKILL);
     while(waitpid(child,&status,0)<0){
         if(errno==EINTR)continue;
-        return -errno;
+        if(rc>=0)rc=-errno;
+        break;
+    }
+    int semantic=0;
+    if(control[0]>=0){
+        unsigned char msg[2]={0,0};
+        ssize_t bytes;
+        do bytes=read(control[0],msg,sizeof(msg));while(bytes<0&&errno==EINTR);
+        semantic=bytes==1&&msg[0]==0x43;
+        close(control[0]);
     }
     if(rc<0)return rc;
-    return WIFEXITED(status)&&WEXITSTATUS(status)==0?0:-EIO;
+    if(WIFEXITED(status)&&WEXITSTATUS(status)==0)return 0;
+    return semantic&&WIFEXITED(status)&&WEXITSTATUS(status)==4?RVL_JOB_CFR_DECLINE:-EIO;
+}
+
+static int verify_length(int fd,off_t n)
+{
+    struct stat t;
+    if(fstat(fd,&t)<0)return -errno;
+    return S_ISREG(t.st_mode)&&t.st_size==n?0:-EIO;
+}
+
+static int move_private_bytes(int from,int to,off_t amount,int64_t deadline,
+                              volatile const sig_atomic_t *cancelled)
+{
+    char buf[65536];
+    int rc=verify_length(from,amount);
+    if(rc<0)return rc;
+    if(ftruncate(to,0)<0)return -errno;
+    for(off_t at=0;at<amount;){
+        struct timespec ts;
+        if(cancelled&&*cancelled)return -ECANCELED;
+        if(clock_gettime(CLOCK_MONOTONIC,&ts)<0)return -errno;
+        if((int64_t)ts.tv_sec*1000+ts.tv_nsec/1000000>=deadline)return -ETIMEDOUT;
+        const size_t ask=amount-at<(off_t)sizeof buf?(size_t)(amount-at):sizeof buf;
+        const ssize_t k=pread(from,buf,ask,at);
+        if(k<0&&errno==EINTR)continue;
+        if(k<=0)return k<0?-errno:-EIO;
+        for(ssize_t j=0;j<k;){
+            const ssize_t n=pwrite(to,buf+j,(size_t)(k-j),at+j);
+            if(n<0&&errno==EINTR)continue;
+            if(n<=0)return n<0?-errno:-EIO;
+            j+=n;
+        }
+        at+=k;
+    }
+    return verify_length(to,amount);
+}
+
+static void close_attempt_traces(struct pool *p)
+{
+    for(size_t i=0;i<RVL_PLAN_TARGETS;i++)if(p->work[i].trace>=0){
+        close(p->work[i].trace);p->work[i].trace=-1;
+    }
 }
 static int take(const char **at,const char *prefix,uint64_t limit0,uint64_t *out)
 {
@@ -217,23 +282,34 @@ static int check_fds(int input,int high,int low,int dst,int dual,struct stat *so
     *source=t[0];
     return 0;
 }
-int rvl_pool_write(const char *index_bin,const char *core_bin,const char *times,
-                   int stage,int input,int high,int low,int dst,int left,int dual,
-                   volatile const sig_atomic_t *cancelled)
+static int input_version_matches(int fd,const struct stat *before)
 {
-    int rc=-EINVAL,index_fd=-1;
+    struct stat now;
+    return fstat(fd,&now)==0 && now.st_dev==before->st_dev && now.st_ino==before->st_ino &&
+        now.st_size==before->st_size && now.st_mode==before->st_mode &&
+        now.st_mtim.tv_sec==before->st_mtim.tv_sec && now.st_mtim.tv_nsec==before->st_mtim.tv_nsec &&
+        now.st_ctim.tv_sec==before->st_ctim.tv_sec && now.st_ctim.tv_nsec==before->st_ctim.tv_nsec;
+}
+int rvl_pool_write(const char *index_bin,const char *core_bin,const char *times,
+                   int stage,int input,int high,int low,int dst,int left,int dual,int want_cfr24,
+                   volatile const sig_atomic_t *cancelled,enum rvl_decode_route *route)
+{
+    enum rvl_decode_route completed=RVL_ROUTE_STANDARD;
+    int rc=-EINVAL,index_fd=-1,h0=-1,l0=-1,t0=-1;
+    const int original_hi=high,original_lo=low,original_pts=dst;
     char *bytes=NULL;size_t size=0,n=0;
     struct pool p={0};
     for(size_t i=0;i<RVL_PLAN_TARGETS;i++)p.work[i].trace=-1;
     struct stat file;
     const int64_t deadline=rvl_gop_deadline();
-    if(deadline<0||!index_bin||index_bin[0]!='/'||!core_bin||core_bin[0]!='/'||
+    if(deadline<0||!route||!index_bin||index_bin[0]!='/'||!core_bin||core_bin[0]!='/'||
        check_fds(input,high,low,dst,dual,&file)<0||file.st_size<=0||!S_ISREG(file.st_mode))goto done;
     index_fd=temporary(stage);
     if(index_fd<0){rc=-errno;goto done;}
-    const struct scan scan={index_bin,input,index_fd};
+    const struct scan scan={index_bin,input,index_fd,want_cfr24};
     rc=rvl_run_bounded_jobs_until(1,1,do_scan,(void *)&scan,cancelled,deadline);
     if(rc<0)goto done;
+    if(!input_version_matches(input,&file)){rc=-ESTALE;goto done;}
     rc=file_bytes(index_fd,&bytes,RVL_INDEX_MAX_BYTES,&size);
     if(rc<0)goto done;
     struct rvl_verified_index idx;
@@ -256,7 +332,18 @@ int rvl_pool_write(const char *index_bin,const char *core_bin,const char *times,
         job=smaller;
     }
 #endif
+    /* Separate anonymous inodes for retryable CFR attempts. Even if a
+     * killed grandchild is in the kernel, it cannot touch fallback files. */
+    int certified=want_cfr24&&idx.cfr24_shape&&idx.numerator==1&&idx.denominator==12288;
+    if(want_cfr24)completed=certified?RVL_ROUTE_CFR24:RVL_ROUTE_INELIGIBLE;
+    if(certified){
+        h0=temporary(stage);t0=temporary(stage);
+        if(dual)l0=temporary(stage);
+        if(h0<0||t0<0||(dual&&l0<0)){rc=-errno;goto done;}
+        high=h0;low=l0;dst=t0;
+    }
     struct rvl_gop_results final;
+again:
     rc=rvl_gop_begin(&final,&job,lower,n);
     if(rc<0)goto done;
     if(ftruncate(high,(off_t)(n*3110400))<0 || (dual&&ftruncate(low,(off_t)(n*777600))<0)){
@@ -266,7 +353,8 @@ int rvl_pool_write(const char *index_bin,const char *core_bin,const char *times,
     for(size_t i=0;i<job.count;i++){
         unsigned threads=1;
         p.work[i]=(struct rvl_gop_launch){.core_path=core_bin,.values=&p.env[i],
-            .input=input,.high=high,.low=low,.trace=temporary(stage),.dual=dual,.left=left,.threads=threads};
+            .input=input,.high=high,.low=low,.trace=temporary(stage),.dual=dual,.left=left,.threads=threads,
+            .cfr_skip=certified};
         if(p.work[i].trace<0){rc=-errno;goto done;}
 #ifdef RVL_REUSE_GROUPS
         if(coalescing)
@@ -277,6 +365,14 @@ int rvl_pool_write(const char *index_bin,const char *core_bin,const char *times,
         if(rc<0)goto done;
     }
     rc=rvl_run_bounded_jobs_until(job.count,4,worker,&p,cancelled,deadline);
+    if(rc==-ENODATA&&certified&&!(cancelled&&*cancelled)){
+        if(!input_version_matches(input,&file)){rc=-ESTALE;goto done;}
+        close_attempt_traces(&p);
+        /* Private attempt files cannot alias the original staging files. */
+        completed=RVL_ROUTE_RETRIED;
+        certified=0;high=original_hi;low=original_lo;dst=original_pts;
+        goto again;
+    }
     if(rc<0)goto done;
     for(size_t i=0;i<job.count;i++){
         int64_t ts[RVL_PLAN_TARGETS];
@@ -289,9 +385,18 @@ int rvl_pool_write(const char *index_bin,const char *core_bin,const char *times,
     rc=rvl_gop_finish(&final,ts);
     if(rc<0)goto done;
     rc=save_pts(dst,ts,n,idx.numerator,idx.denominator);
+    if(rc==0&&certified){
+        rc=move_private_bytes(h0,original_hi,(off_t)(n*3110400),deadline,cancelled);
+        if(rc==0&&dual)rc=move_private_bytes(l0,original_lo,(off_t)(n*777600),deadline,cancelled);
+        if(rc==0)rc=save_pts(original_pts,ts,n,idx.numerator,idx.denominator);
+    }
 done:
     if(index_fd>=0)close(index_fd);
-    for(size_t i=0;i<RVL_PLAN_TARGETS;i++)if(p.work[i].trace>=0)close(p.work[i].trace);
+    if(h0>=0)close(h0);
+    if(l0>=0)close(l0);
+    if(t0>=0)close(t0);
+    close_attempt_traces(&p);
     free(bytes);
+    if(rc==0)*route=completed;
     return rc;
 }

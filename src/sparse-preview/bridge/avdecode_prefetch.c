@@ -16,6 +16,11 @@
 #define rvl_write_rows_fd src_write_rows_fd
 #define rvl_write src_write
 #define rvl_write_rows src_write_rows
+/* Internal CFR24 fast path, available only through the validated coordinator. */
+#include <stdint.h>
+#define RVL_CFR24_HOOK 1
+static int rvl_cfr_cfr_decode_all(int64_t);
+static int rvl_cfr_cfr_active(void);
 #include "avdecode.c"
 #undef rvl_open
 #undef rvl_actual_thread_mode
@@ -231,6 +236,30 @@ static int preview_init(void)
     return preview.count?parse_anchors(getenv("RVL_PREVIEW_ANCHORS")):AVERROR(EINVAL);
 }
 
+static int64_t rvl_cfr_exact_target(int64_t ticks)
+{
+    return ticks<0||ticks>INT64_MAX-511 ? -1 : (ticks+511)&~(int64_t)511;
+}
+
+static int rvl_cfr_cfr_active(void)
+{
+    const char *s=getenv("RVL_CFR24_ACTIVE");
+    return s && !strcmp(s,"1") && preview.indexed && !preview.selfscan &&
+        d.codec && d.codec->thread_count==1 && !d.codec->active_thread_type &&
+        d.codec->pkt_timebase.num==1 &&
+        d.codec->pkt_timebase.den==12288;
+}
+
+static int rvl_cfr_cfr_decode_all(int64_t pts)
+{
+    if(!rvl_cfr_cfr_active()||pts<0||(pts&511))return 1;
+    /* Decoder still decides whether data is a reference; caller proves
+     * cadence and validates actual chosen frames against the oracle. */
+    for(unsigned i=0;i<preview.count;i++)
+        if(rvl_cfr_exact_target(preview.target[i])==pts)return 1;
+    return 0;
+}
+
 static int next_selected(void)
 {
     if(preview.at==preview.count)return 0;
@@ -259,6 +288,16 @@ static int next_selected(void)
         preview.have_last=1;
         preview.last=pts;
         if(pts<preview.target[preview.at])continue;
+        if(rvl_cfr_cfr_active()){
+            const int reject=pts!=rvl_cfr_exact_target(preview.target[preview.at]);
+            if(reject){
+                const unsigned char event=0x43;
+                ssize_t sent;
+                do sent=write(5,&event,sizeof(event));while(sent<0&&errno==EINTR);
+                if(sent!=(ssize_t)sizeof(event))return AVERROR(EIO);
+                return AVERROR_INVALIDDATA;
+            }
+        }
         if(preview.have_output && pts<=preview.last_output)
             return AVERROR_INVALIDDATA;
         preview.last_output=pts;

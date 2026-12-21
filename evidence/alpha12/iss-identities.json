@@ -1,0 +1,61 @@
+{
+  "native": {
+    "sha256": "762a50f6b94d06a007fde1a0889356913410d64e0e450f3efa8fb4c3a176b5fc"
+  },
+  "core": {
+    "sha256": "9975cb787a4992b7c32dd31e44b89bf421739fcfbe34092e9267f032ac0cc6b4"
+  },
+  "index": {
+    "sha256": "49fa375b2c0a4c250420df8eb20a04e1ed0d99398ea455a85d3f0061c18dbe99"
+  },
+  "ffmpeg": {
+    "sha256": "1871c915690d3518bb29774c5d11030b94ae9801ceeb36e6c09c72f76f6460f7"
+  },
+  "fixture": {
+    "sha256": "1d8d876193ac74581da66e18577f05ce05c7f56ee53b13084ae2c226aacdd827"
+  },
+  "comparator": {
+    "sha256": "8d6a892e04b647f0a946c0964082cec59212bfa3a3c702d5250a891112956763"
+  },
+  "manifest": {
+    "sha256": "a4ec94863c6acdb258541f206ce38c3df2bc06fc3bb510d3f7e8edde69ea0bbc"
+  },
+  "oracle_pixels": {
+    "sha256": "6a036bd36191f291a95db29a84986685ddd24c7d19dd5f14942c34f5fc8d9c45"
+  },
+  "oracle_low": {
+    "sha256": "2d0942ca9dd6d1195845113876946b8b7fedd4e1ed7ef21a0eb3b7a5bffd68fc"
+  },
+  "helper_sha": {
+    "ffmpeg-dense-select.py": "b14ac4d239c32c3238b9643868c24b7d0dd45bd13c9a7cc9631f65f361008f68",
+    "ffmpeg-dense-grouped.py": "4f66390378ee48a2eb74aa7c3319f4341fca3c810b9214a0612eb975cc94adf0"
+  },
+  "label": "Exact private sealed alpha.12 build vs released alpha.11 and matched strongest FFmpeg control, fixed 60s 32-request verified dual output",
+  "cpus": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "ffmpeg_lanes": [
+    "group41"
+  ],
+  "screen": {
+    "group22": 16.855354954,
+    "stream42": 17.779282179,
+    "group41": 13.7105214025,
+    "stream31": 22.3756279395
+  },
+  "candidate": {
+    "sha256": "5e61a3b123422c5e866a8503f579718a395051e173bdeb675413bc336ef8722b"
+  },
+  "candidate_core": {
+    "sha256": "c7e61a3a1889321f8740cf06ffc8a467145309d84628dcc15e6ed452e954545c"
+  },
+  "candidate_index": {
+    "sha256": "f90058bac5f137c9620b54119cac4337cd138f52436d851367a16f678204c200"
+  },
+  "fixture_name": "long-iss-center",
+  "public_video_source": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a030700/a030771/ISS_Crew_Earth_Observations_2160p.mp4",
+  "evidence_scope": "Exact sealed alpha.12 4K progressive H.264 Main 24 fps, 32 timestamps, CENTER dual outputs"
+}

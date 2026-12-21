@@ -1,0 +1,61 @@
+{
+  "native": {
+    "sha256": "762a50f6b94d06a007fde1a0889356913410d64e0e450f3efa8fb4c3a176b5fc"
+  },
+  "core": {
+    "sha256": "9975cb787a4992b7c32dd31e44b89bf421739fcfbe34092e9267f032ac0cc6b4"
+  },
+  "index": {
+    "sha256": "49fa375b2c0a4c250420df8eb20a04e1ed0d99398ea455a85d3f0061c18dbe99"
+  },
+  "ffmpeg": {
+    "sha256": "1871c915690d3518bb29774c5d11030b94ae9801ceeb36e6c09c72f76f6460f7"
+  },
+  "fixture": {
+    "sha256": "001606c6dd937ffb0622d85bf7ba1598f9de22bcb728d4313735b3191625d43e"
+  },
+  "comparator": {
+    "sha256": "8d6a892e04b647f0a946c0964082cec59212bfa3a3c702d5250a891112956763"
+  },
+  "manifest": {
+    "sha256": "64a08b873c53bf6d517f58a38a58cd29cf891d0e732379f652579bd42ac2c367"
+  },
+  "oracle_pixels": {
+    "sha256": "9b978c11e7fb2ebd85cf5de5cdf4c590fb01028637472ee0b7eeaa822a28edc1"
+  },
+  "oracle_low": {
+    "sha256": "5c44401a850bb2419f9e0601a3ecd3dcb5ff3de29436818c4a99f00bf5bbc540"
+  },
+  "helper_sha": {
+    "ffmpeg-dense-select.py": "b14ac4d239c32c3238b9643868c24b7d0dd45bd13c9a7cc9631f65f361008f68",
+    "ffmpeg-dense-grouped.py": "4f66390378ee48a2eb74aa7c3319f4341fca3c810b9214a0612eb975cc94adf0"
+  },
+  "label": "Exact private sealed alpha.12 build vs released alpha.11 and matched strongest FFmpeg control, fixed 60s 32-request verified dual output",
+  "cpus": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "ffmpeg_lanes": [
+    "group41"
+  ],
+  "screen": {
+    "group22": 17.7616088495,
+    "stream42": 18.150538829,
+    "group41": 16.589365819999998,
+    "stream31": 26.8413083325
+  },
+  "candidate": {
+    "sha256": "5e61a3b123422c5e866a8503f579718a395051e173bdeb675413bc336ef8722b"
+  },
+  "candidate_core": {
+    "sha256": "c7e61a3a1889321f8740cf06ffc8a467145309d84628dcc15e6ed452e954545c"
+  },
+  "candidate_index": {
+    "sha256": "f90058bac5f137c9620b54119cac4337cd138f52436d851367a16f678204c200"
+  },
+  "fixture_name": "independent-2024-center",
+  "public_video_source": "https://svs.gsfc.nasa.gov/14593/",
+  "evidence_scope": "Exact sealed alpha.12 4K progressive H.264 Main 24 fps, 32 timestamps, CENTER dual outputs"
+}
