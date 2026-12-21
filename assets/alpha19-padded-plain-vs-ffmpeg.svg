@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="481" viewBox="0 0 600 481" role="img" aria-labelledby="title description">
+<title id="title">Padded 4K to dual NV12: file-to-file speed</title>
+<desc id="description">Five exact workload comparisons against the fastest tested reference; see adjacent table for values and controls.</desc>
+<rect width="600" height="481" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif" font-variant-numeric="tabular-nums" fill="#171717">
+<text x="26.00" y="39" font-size="29" font-weight="600" text-anchor="start" fill="#171717">Padded 4K to dual NV12</text>
+<text x="26.00" y="71" font-size="20" font-weight="400" text-anchor="start" fill="#5E6462">No gamma · file-to-file speed vs best reference</text>
+<line x1="140.00" y1="108" x2="140.00" y2="370" stroke="#5e6462" stroke-width="1.6" stroke-dasharray="4 5"/>
+<text x="140.00" y="99" font-size="20" font-weight="400" text-anchor="middle" fill="#5e6462">Parity</text>
+<text x="26.00" y="138" font-size="20" font-weight="400" text-anchor="start" fill="#171717">Cloud</text>
+<line x1="264.86" y1="131" x2="353.16" y2="131" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="264.86" y1="124" x2="264.86" y2="138" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="353.16" y1="124" x2="353.16" y2="138" stroke="#1F6F5F" stroke-width="2"/>
+<circle cx="275.75" cy="131" r="6" fill="#1F6F5F"/>
+<text x="568.00" y="138" font-size="21" font-weight="600" text-anchor="end" fill="#171717">1.49×</text>
+<text x="26.00" y="193" font-size="20" font-weight="400" text-anchor="start" fill="#171717">Rhine</text>
+<line x1="178.58" y1="186" x2="377.31" y2="186" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="178.58" y1="179" x2="178.58" y2="193" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="377.31" y1="179" x2="377.31" y2="193" stroke="#1F6F5F" stroke-width="2"/>
+<circle cx="279.91" cy="186" r="6" fill="#1F6F5F"/>
+<text x="568.00" y="193" font-size="21" font-weight="600" text-anchor="end" fill="#171717">1.51×</text>
+<text x="26.00" y="248" font-size="20" font-weight="400" text-anchor="start" fill="#171717">2160p Demo</text>
+<line x1="206.67" y1="241" x2="420.23" y2="241" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="206.67" y1="234" x2="206.67" y2="248" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="420.23" y1="234" x2="420.23" y2="248" stroke="#1F6F5F" stroke-width="2"/>
+<circle cx="247.36" cy="241" r="6" fill="#1F6F5F"/>
+<text x="568.00" y="248" font-size="21" font-weight="600" text-anchor="end" fill="#171717">1.39×</text>
+<text x="26.00" y="303" font-size="20" font-weight="400" text-anchor="start" fill="#171717">ISS Aurora</text>
+<line x1="214.63" y1="296" x2="366.37" y2="296" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="214.63" y1="289" x2="214.63" y2="303" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="366.37" y1="289" x2="366.37" y2="303" stroke="#1F6F5F" stroke-width="2"/>
+<circle cx="269.23" cy="296" r="6" fill="#1F6F5F"/>
+<text x="568.00" y="303" font-size="21" font-weight="600" text-anchor="end" fill="#171717">1.47×</text>
+<text x="26.00" y="358" font-size="20" font-weight="400" text-anchor="start" fill="#171717">ISS Earth later</text>
+<line x1="167.39" y1="351" x2="371.53" y2="351" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="167.39" y1="344" x2="167.39" y2="358" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="371.53" y1="344" x2="371.53" y2="358" stroke="#1F6F5F" stroke-width="2"/>
+<circle cx="281.25" cy="351" r="6" fill="#1F6F5F"/>
+<text x="568.00" y="358" font-size="21" font-weight="600" text-anchor="end" fill="#171717">1.51×</text>
+<line x1="140.00" y1="370" x2="485.00" y2="370" stroke="#5e6462" stroke-width="1.25"/>
+<line x1="140.00" y1="370" x2="140.00" y2="377" stroke="#5e6462" stroke-width="1"/>
+<text x="140.00" y="400" font-size="20" font-weight="400" text-anchor="middle" fill="#171717">1.00×</text>
+<line x1="209.00" y1="370" x2="209.00" y2="377" stroke="#5e6462" stroke-width="1"/>
+<text x="209.00" y="400" font-size="20" font-weight="400" text-anchor="middle" fill="#171717">1.25×</text>
+<line x1="278.00" y1="370" x2="278.00" y2="377" stroke="#5e6462" stroke-width="1"/>
+<text x="278.00" y="400" font-size="20" font-weight="400" text-anchor="middle" fill="#171717">1.50×</text>
+<line x1="347.00" y1="370" x2="347.00" y2="377" stroke="#5e6462" stroke-width="1"/>
+<text x="347.00" y="400" font-size="20" font-weight="400" text-anchor="middle" fill="#171717">1.75×</text>
+<line x1="416.00" y1="370" x2="416.00" y2="377" stroke="#5e6462" stroke-width="1"/>
+<text x="416.00" y="400" font-size="20" font-weight="400" text-anchor="middle" fill="#171717">2.00×</text>
+<line x1="485.00" y1="370" x2="485.00" y2="377" stroke="#5e6462" stroke-width="1"/>
+<text x="485.00" y="400" font-size="20" font-weight="400" text-anchor="middle" fill="#171717">2.25×</text>
+<text x="26.00" y="438" font-size="20" font-weight="400" text-anchor="start" fill="#5E6462">95% paired intervals · 10 pairs, 12 on holdout</text>
+<text x="26.00" y="465" font-size="20" font-weight="400" text-anchor="start" fill="#5E6462">4 logical CPUs · 120 frames per run · outputs synced</text>
+</g></svg>

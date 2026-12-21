@@ -1,5 +1,17 @@
 # Rattle Video Lab
 
+## 패딩 4K를 감마 없이 두 NV12로: 1.39~1.51배
+
+alpha.19는 패딩이 있는 4K CENTER I420을 별도 감마 조정 없이
+1080p·540p NV12로 변환합니다. 같은 4개 구간으로 나눈 FFmpeg 9.1
+libswscale 대비 위 속도를 확인했고, 출력 59,520프레임의 바이트가
+모두 일치했습니다. 감마 모드는 그대로 사용할 수 있습니다.
+Linux AVX2 원시 영상 전처리 결과이며 H.264 트랜스코딩 수치가 아닙니다.
+
+![감마 없는 패딩 원시 영상의 동등 비교 및 신뢰구간.](assets/alpha19-padded-plain-vs-ffmpeg.svg)
+
+[Linux 다운로드](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.19) · [한국어 사용법](RAW-PADDED-PLAIN.ko.md) · [벤치마크와 원자료](BENCHMARK-PADDED-ALPHA19.md)
+
 ## 패딩이 있는 4K I420 → 1080p·540p NV12: 1.34~1.42배
 
 동일하게 네 작업으로 나눈 FFmpeg 9.1 libswscale 기준 대비, 파일을
