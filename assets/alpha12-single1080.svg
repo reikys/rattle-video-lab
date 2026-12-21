@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 475" role="img" aria-labelledby="title desc">
+<title id="title">4K H.264 to one 1080p preview stream</title>
+<desc id="desc">Rattle and the strongest screened matching FFmpeg control, median and paired speed, 32 fixed timestamps.</desc>
+<rect width="1030" height="475" fill="white"/>
+<g font-family="system-ui, Arial, sans-serif">
+<text x="46" y="63" font-size="41" font-weight="650" fill="#171717" text-anchor="start">4K to 1080p, one preview output</text>
+<text x="46" y="106" font-size="25" font-weight="420" fill="#5E6462" text-anchor="start">32 indexed timestamps • SDO solar observation • 4 logical CPUs</text>
+<text x="46" y="175" font-size="42" font-weight="700" fill="#1F6F5F" text-anchor="start">1.94× vs. optimized FFmpeg 9.1</text>
+<text x="46" y="211" font-size="24" font-weight="450" fill="#5E6462" text-anchor="start">Paired 95% interval: 1.56–2.17×</text>
+<text x="46" y="292" font-size="25" font-weight="600" fill="#171717" text-anchor="start">Rattle alpha.12</text>
+<rect x="308" y="267" width="288.25" height="31" fill="#1F6F5F"/>
+<text x="609.2463511340923" y="292" font-size="25" font-weight="650" fill="#171717" text-anchor="start">15.87 s</text>
+<text x="46" y="357" font-size="25" font-weight="600" fill="#171717" text-anchor="start">FFmpeg grouped 4×1</text>
+<rect x="308" y="332" width="560.00" height="31" fill="#C6CECA"/>
+<text x="881.0" y="357" font-size="25" font-weight="650" fill="#171717" text-anchor="start">30.84 s</text>
+<rect x="46" y="397" width="940" height="1" fill="#E4E7E5"/>
+<text x="46" y="431" font-size="22" font-weight="400" fill="#5E6462" text-anchor="start">Median elapsed time; lower is better. Identical I420 and PTS in every run.</text>
+</g>
+</svg>
