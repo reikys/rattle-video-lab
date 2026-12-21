@@ -24,12 +24,13 @@
 #ifndef RVL_PYRAMID_VERSION
 #define RVL_PYRAMID_VERSION "development"
 #endif
+static bool half_only;
 static bool adjacent_engine(char path[PATH_MAX],bool gamma,bool padded,bool left){
     ssize_t n=readlink("/proc/self/exe",path,PATH_MAX-1);
     if(n<0 || n>=PATH_MAX-1)return false;
     path[n]=0;
     char *slash=strrchr(path,'/');
-    const char *component=left?"rvl-pyramid-nv12-padded-left-core":padded?(gamma?"rvl-pyramid-nv12-padded-gamma-core":"rvl-pyramid-nv12-padded-core"):gamma?"rvl-pyramid-nv12-gamma08-core":"rvl-pyramid-nv12-core";
+    const char *component=half_only?"rvl-pyramid-nv12-padded-left-half-core":left?"rvl-pyramid-nv12-padded-left-core":padded?(gamma?"rvl-pyramid-nv12-padded-gamma-core":"rvl-pyramid-nv12-padded-core"):gamma?"rvl-pyramid-nv12-gamma08-core":"rvl-pyramid-nv12-core";
     const size_t bytes=strlen(component)+1;
     if(!slash||(size_t)(slash-path)+bytes>=PATH_MAX)return false;
     memcpy(slash+1,component,bytes);
@@ -89,12 +90,14 @@ static int result(bool json,int code,uint64_t frames) {
         if(gamma_enabled && !code) fputs(",\"luma_curve\":\"gamma08\"",stdout);
         if(padded_enabled && !code) printf(",\"input_layout\":\"i420_stride_4096_2048_2048\",\"workers\":%u",workers_used);
         if(code) printf(",\"frames\":null,\"half\":null,\"quarter\":null,\"error\":{\"code\":\"%s\",\"remediation\":\"%s\"}}\n",error_name(code),remediation(code));
+        else if(half_only) printf(",\"frames\":%" PRIu64 ",\"half\":\"%s\",\"quarter\":null,\"error\":null}\n",frames,full_name);
         else printf(",\"frames\":%" PRIu64 ",\"half\":\"%s\",\"quarter\":\"%s\",\"error\":null}\n",frames,full_name,small_name);
         if(fflush(stdout)==EOF || ferror(stdout)){
             fprintf(stderr,"report_delivery_failed: verify the destination before retrying.\n");
             return report;
         }
     } else if(code) fprintf(stderr,"%s: %s\n",error_name(code),remediation(code));
+    else if(half_only) printf("%" PRIu64 " frame(s): %s\n",frames,full_name);
     else printf("%" PRIu64 " frame(s): %s, %s\n",frames,full_name,small_name);
     return code;
 }
@@ -206,12 +209,13 @@ int main(int argc,char **argv){
         puts("Rattle Video Lab NV12 Pyramid " RVL_PYRAMID_VERSION);return 0;
     }
     if(argc==2 && !strcmp(argv[1],"--help")){
-        puts("Usage: rattle-pyramid-nv12 --input FILE --output-dir NEW_PATH (--chroma-center | --chroma-left) [--luma-gamma-08] [--padded-i420] [--json]\n"
+        puts("Usage: rattle-pyramid-nv12 --input FILE --output-dir NEW_PATH (--chroma-center | --chroma-left) [--luma-gamma-08] [--padded-i420] [--half-only] [--json]\n"
              "--luma-gamma-08 applies a fixed gamma 0.8 luma code-value curve after each resize. No chroma or transfer conversion.\n"
              "--chroma-left requires --padded-i420 and cannot be combined with gamma. Raw input chroma must match the declared format.\n"
+             "--half-only: emit only 1920x1080 NV12; requires padded LEFT input.\n"
              "--padded-i420: 1 to 240 frames, 4096/2048/2048-byte Y/U/V row strides, at most four workers.\n"
              "Requires Linux openat2, trusted paths without symlinks, 8-bit 3840x2160 I420, and a new directory. No overwrite.\n"
-             "Returns files half-1920x1080.nv12 and quarter-960x540.nv12 after full validation and paired no-replace publication.\n"
+             "Default output: half-1920x1080.nv12 and quarter-960x540.nv12. With --half-only: only half-1920x1080.nv12. No overwrite.\n"
              "Keep the worker binaries beside the launcher. Exit 7 means JSON report delivery failed.");
         return 0;
     }
@@ -221,6 +225,7 @@ int main(int argc,char **argv){
         if(!strcmp(argv[i],"--json")){if(json) bad=true;json=true;}
         else if(!strcmp(argv[i],"--chroma-center")){if(center) bad=true;center=true;}
         else if(!strcmp(argv[i],"--chroma-left")){if(left) bad=true;left=true;}
+        else if(!strcmp(argv[i],"--half-only")){if(half_only)bad=true;half_only=true;}
         else if(!strcmp(argv[i],"--padded-i420")){if(padded)bad=true;padded=true;}
         else if(!strcmp(argv[i],"--luma-gamma-08")){if(gamma) bad=true;gamma=true;}
 #ifdef RVL_PYRAMID_TEST_ENGINE
@@ -230,7 +235,7 @@ int main(int argc,char **argv){
         else if(!strcmp(argv[i],"--output-dir") && !target && i+1<argc) target=argv[++i];
         else bad=true;
     }
-    if(bad || center==left || (left && (!padded || gamma)) || !source || !*source || !target || !*target || (exe && !*exe)) return result(json,usage,0);
+    if(bad || (half_only && !left) || center==left || (left && (!padded || gamma)) || !source || !*source || !target || !*target || (exe && !*exe)) return result(json,usage,0);
     gamma_enabled=gamma;padded_enabled=padded;left_enabled=left;
     if(!cpu_ready())return result(json,platform,0);
     char sibling[PATH_MAX];
@@ -279,12 +284,12 @@ int main(int argc,char **argv){
     stage=openat(dir,draft_leaf,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
     if(stage<0) goto done;
     out1=openat(stage,full_name,O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC,0600);
-    out2=openat(stage,small_name,O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC,0600);
-    if(out1<0 || out2<0) goto done;
+    if(!half_only)out2=openat(stage,small_name,O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC,0600);
+    if(out1<0 || (!half_only&&out2<0)) goto done;
 #ifdef RVL_TEST_PREALLOC
     // These lengths cannot exceed the validated signed input file length.
     if(!reserve_without_changing_length(out1,(off_t)(frames*full_len)) ||
-       !reserve_without_changing_length(out2,(off_t)(frames*small_len))) goto done;
+       (!half_only&&!reserve_without_changing_length(out2,(off_t)(frames*small_len)))) goto done;
 #endif
     if(pipe2(fp,O_CLOEXEC)<0) goto done;
     const uint8_t header[8]={'M','V','2','F',0,15,112,8};
@@ -294,8 +299,8 @@ int main(int argc,char **argv){
     for_header=fcntl(fp[0],F_DUPFD_CLOEXEC,10);
     for_input=fcntl(input,F_DUPFD_CLOEXEC,10);
     for_full=fcntl(out1,F_DUPFD_CLOEXEC,10);
-    for_small=fcntl(out2,F_DUPFD_CLOEXEC,10);
-    if(for_header<0 || for_input<0 || for_full<0 || for_small<0) goto done;
+    if(!half_only)for_small=fcntl(out2,F_DUPFD_CLOEXEC,10);
+    if(for_header<0 || for_input<0 || for_full<0 || (!half_only&&for_small<0)) goto done;
     if(pending_stop(&watched)){rc=cancelled;goto done;}
     const pid_t parent_pid=getpid();
     if(padded){
@@ -321,9 +326,9 @@ int main(int argc,char **argv){
                 if(prctl(PR_SET_PDEATHSIG,SIGKILL)<0||getppid()!=parent_pid)_exit(126);
                 signal(SIGPIPE,SIG_DFL);
                 if(dup2(for_header,STDIN_FILENO)<0||dup2(for_full,STDOUT_FILENO)<0||
-                   dup2(for_input,3)<0||dup2(for_small,4)<0||
+                   dup2(for_input,3)<0||(!half_only&&dup2(for_small,4)<0)||
                    sigprocmask(SIG_SETMASK,&worker_mask,NULL)<0||
-                   syscall(SYS_close_range,5U,~0U,0U)<0)_exit(126);
+                   syscall(SYS_close_range,half_only?4U:5U,~0U,0U)<0)_exit(126);
                 char *const cmd[]={(char *)exe,NULL};
                 char *const env[]={"LC_ALL=C",start_env,count_env,NULL};
                 execve(exe,cmd,env);_exit(126);
@@ -346,14 +351,14 @@ int main(int argc,char **argv){
         }
         rc=await_engine(pid,&watched);
     }
-    close(for_header); close(for_input); close(for_full); close(for_small);
+    close(for_header); close(for_input); close(for_full); if(for_small>=0)close(for_small);
     for_header=for_input=for_full=for_small=-1;
     close(fp[0]); fp[0]=-1;
     if(rc) goto done;
     if(fstat(input,&final)<0 || !same_input(&initial,&final) ||
-       !length_is(out1,frames*full_len) || !length_is(out2,frames*small_len)){rc=engine_fail;goto done;}
-    if(!synced(out1)||!synced(out2)||!synced(stage)){rc=io;goto done;}
-    int e1=close(out1),e2=close(out2);
+       !length_is(out1,frames*full_len) || (!half_only&&!length_is(out2,frames*small_len))){rc=engine_fail;goto done;}
+    if(!synced(out1)||(!half_only&&!synced(out2))||!synced(stage)){rc=io;goto done;}
+    int e1=close(out1),e2=half_only?0:close(out2);
     out1=out2=-1;
     if(e1<0 || e2<0){rc=io;goto done;}
     if(pending_stop(&watched)){rc=cancelled;goto done;}
@@ -368,7 +373,7 @@ done:
     if(staged){
         if(stage>=0){
             unlinkat(stage,full_name,0);
-            unlinkat(stage,small_name,0);
+            if(!half_only)unlinkat(stage,small_name,0);
         }
         if(unlinkat(dir,draft_leaf,AT_REMOVEDIR)<0) fprintf(stderr,"warning: private staging directory could not be removed\n");
     }
