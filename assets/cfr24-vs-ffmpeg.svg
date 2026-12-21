@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 733" role="img" aria-labelledby="title desc">
+<title id="title">Rattle Video Lab versus optimized FFmpeg 9.1</title>
+<desc id="desc">Two 60-second 4K input clips, 32 requested times and two preview resolutions. Lower measured wall time is better; comparison uses four CPUs and exact matching output.</desc>
+<rect width="1000" height="733" fill="white"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif">
+<text x="51" y="59" fill="#171717" font-size="43" font-weight="650" text-anchor="start">4K H.264 previews, end to end</text>
+<text x="51" y="105" fill="#5E6462" font-size="29" font-weight="500" text-anchor="start">Rattle Video Lab vs. optimized FFmpeg 9.1</text>
+<text x="51" y="143" fill="#5E6462" font-size="23" font-weight="400" text-anchor="start">32 timestamps → 1080p + 540p  ·  file input to completed outputs</text>
+<text x="51" y="218" fill="#171717" font-size="30" font-weight="650" text-anchor="start">ISS Earth observation</text>
+<text x="947" y="218" fill="#1F6F5F" font-size="37" font-weight="680" text-anchor="end">1.85× faster</text>
+<text x="947" y="253" fill="#5E6462" font-size="22" font-weight="450" text-anchor="end">Paired 95% CI 1.66–1.96×</text>
+<text x="51" y="309" fill="#171717" font-size="25" font-weight="600" text-anchor="start">Rattle</text>
+<rect x="245" y="287" width="213.1020606094825" height="29" fill="#1F6F5F"/>
+<text x="472.10206060948246" y="310" fill="#171717" font-size="27" font-weight="650" text-anchor="start">9.36 s</text>
+<text x="51" y="366" fill="#171717" font-size="25" font-weight="450" text-anchor="start">FFmpeg 9.1</text>
+<rect x="245" y="344" width="362.6249827099652" height="29" fill="#C6CECA"/>
+<text x="621.6249827099653" y="367" fill="#171717" font-size="27" font-weight="650" text-anchor="start">15.93 s</text>
+<rect x="51" y="392" width="896" height="1" fill="#E4E7E5"/>
+<text x="51" y="427" fill="#171717" font-size="30" font-weight="650" text-anchor="start">SDO solar observation</text>
+<text x="947" y="427" fill="#1F6F5F" font-size="37" font-weight="680" text-anchor="end">1.76× faster</text>
+<text x="947" y="462" fill="#5E6462" font-size="22" font-weight="450" text-anchor="end">Paired 95% CI 1.67–1.89×</text>
+<text x="51" y="518" fill="#171717" font-size="25" font-weight="600" text-anchor="start">Rattle</text>
+<rect x="245" y="496" width="324.09947298753895" height="29" fill="#1F6F5F"/>
+<text x="583.099472987539" y="519" fill="#171717" font-size="27" font-weight="650" text-anchor="start">14.24 s</text>
+<text x="51" y="575" fill="#171717" font-size="25" font-weight="450" text-anchor="start">FFmpeg 9.1</text>
+<rect x="245" y="553" width="557.5221238938054" height="29" fill="#C6CECA"/>
+<text x="816.5221238938054" y="576" fill="#171717" font-size="27" font-weight="650" text-anchor="start">24.50 s</text>
+<rect x="51" y="623" width="896" height="1" fill="#E4E7E5"/>
+<text x="51" y="663" fill="#5E6462" font-size="23" font-weight="500" text-anchor="start">Same 4 logical CPUs · 12 paired blocks per clip · median wall time</text>
+<text x="51" y="700" fill="#5E6462" font-size="22" font-weight="400" text-anchor="start">Pixel bytes and PTS matched in every measured run. Lower wall time is better.</text>
+</g>
+</svg>

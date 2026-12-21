@@ -1,7 +1,9 @@
-/* Private lab only: reuse the pinned strict bridge probe/demux and IDR check.
+/* Reuse the pinned strict bridge probe/demux and IDR check.
  * Emitted anchors must be verified again by the original worker on seek. */
 #define RVL_HOSTED_MOV_ONLY 1
 #include "index-bridge/avdecode.c"
+#include "cfr-audit.h"
+#include "sps-progressive.h"
 
 /* Conservative admission for reusing a decoder across seek intervals.
  * Any parameter-set NAL or FFmpeg packet extradata update retains the
@@ -45,8 +47,12 @@ int main(void)
     uint8_t initial[4096];
     const int config_len=st->codecpar->extradata_size;
     const unsigned initial_tag=st->codecpar->codec_tag;
+    struct rvl_cfr_audit audit={0};
     int status=0,stable=config_len>=7 && config_len<=(int)sizeof(initial) && st->codecpar->extradata;
     if(stable)memcpy(initial,st->codecpar->extradata,(size_t)config_len);
+    const char *requested=getenv("RVL_INDEX_CFR24");
+    unsigned pps_id=0;
+    const int sps_frame_only=requested&&!strcmp(requested,"1")&&stable&&rvl_avcc_progressive_single_sps(initial,(size_t)config_len,&pps_id);
     for(;;){
         av_packet_unref(d.packet);
         int rc=av_read_frame(d.format,d.packet);
@@ -59,6 +65,10 @@ int main(void)
           st->codecpar->extradata_size==config_len && st->codecpar->extradata &&
           !memcmp(st->codecpar->extradata,initial,(size_t)config_len) &&
           static_packet_config(p,st->codecpar);
+        if(stable&&sps_frame_only){
+            const unsigned width=1+(st->codecpar->extradata[4]&3u);
+            (void)rvl_cfr_note(&audit,p->data,(size_t)p->size,width,pps_id,p->pts,p->dts);
+        }
         if(!(p->flags&AV_PKT_FLAG_KEY))continue;
         if(p->pts<=pts || p->dts==AV_NOPTS_VALUE || p->dts>p->pts || p->dts<=dts ||
            p->pos<=prev_pos || (!keys&&p->pts!=0) || !packet_is_idr(p)){status=3;break;}
@@ -68,6 +78,11 @@ int main(void)
         }
     }
     if(!status && keys && stable && fputs("static-config=1\n",stdout)==EOF)status=4;
+    if(!status && keys && stable && sps_frame_only && st->time_base.num==1 && st->time_base.den==12288 &&
+       st->codecpar->field_order==AV_FIELD_PROGRESSIVE && st->nb_frames>0 &&
+       st->nb_frames<=RVL_CFR_MAX_PICTURES && rvl_cfr_completed(&audit,(unsigned)st->nb_frames)){
+        if(fputs("cfr24-shape=1\n",stdout)==EOF)status=4;
+    }
     if(!keys||fflush(stdout))status=4;
     if(rvl_close()!=0&&!status)status=3;
     return status;

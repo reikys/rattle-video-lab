@@ -1,15 +1,12 @@
 # Rattle Video Lab
 
-**4K 영상의 32개 시점을 1080p·540p로 동시에 출력할 때, 최적화 FFmpeg 9.1 대비 1.33배.**
-NASA ISS 영상으로 같은 논리 CPU 4개에서 **3.84초 대 5.12초**를 기록했습니다. 픽셀과 PTS는 일치했고 짝비교 95% 구간은 **1.23~1.55배**였습니다(12쌍). [비교 조건과 재현법](BENCHMARK-POOL-ALPHA11.md)
+**4K H.264 영상의 32개 시점을 1080p와 540p로 뽑는 전체 작업에서 최적화 FFmpeg 9.1 대비 1.76~1.85배.** alpha.12 배포용 바이너리로 동일한 논리 CPU 4개에서 두 NASA 영상의 픽셀과 PTS가 모두 일치했습니다. 두 영상의 중앙 실행시간은 각각 **9.36초 대 15.93초**, **14.24초 대 24.50초**였습니다. 배속은 실행별 짝비교 중앙값입니다.
 
-![32시점 듀얼 출력에서 alpha.11 3.84초 대 FFmpeg 9.1 5.12초](assets/pool-alpha11-dense.svg)
+![실사 두 건에서 4K 미리보기 전체 실행시간과 FFmpeg 대비 짝비교 배속](assets/cfr24-vs-ffmpeg.svg)
 
-`--parallel 4 --chroma left`로 측정한 Linux 경로입니다. 전체 영상 트랜스코딩이나 인코딩 비교가 아닙니다. 이전 [7시점 듀얼](BENCHMARK-POOL-ALPHA10.md)과 [1080p 단일 출력](BENCHMARK-POOL-ALPHA10-SINGLE.md)은 alpha.10 별도 실험입니다. [지원 범위와 사용법](SPARSE-PREVIEW.md)
+[Linux x86-64 AVX2 다운로드](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.12) · [벤치마크 원자료와 재현](BENCHMARK-POOL-ALPHA12.md) · [English](README.md)
 
-**별도 CENTER 실영상 비교:** NASA 태양 관측 영상의 32시점 듀얼 출력에서 **FFmpeg 9.1 대비 1.37배**(4.61초 대 6.24초), 픽셀과 PTS 일치. [원자료·재현](BENCHMARK-POOL-ALPHA11-CENTER.md)
-
-**60초 영상 비교:** 영상 전체의 32시점은 **1.40배**, 후반 7시점은 **1.24배**였습니다. 최적화 FFmpeg 9.1과 두 크기의 출력·PTS를 동일하게 맞췄습니다. [원자료·재현](BENCHMARK-POOL-ALPHA11-60S.md)
+`--parallel 4 --decode-mode cfr24`는 지원 조건에 맞는 24 fps 영상의 선택적 가속입니다. JSON의 `decode_route`로 실제 사용 경로를 확인할 수 있습니다. 영상 전체 변환·인코딩 비교는 아니며, macOS와 Windows는 검증되지 않았습니다.
 
 **4K 원시 I420에서 1080p와 540p를 한 번에 출력합니다. 단일 논리 CPU에서 FFmpeg 9.1 대비 2.42–3.29배였습니다.**
 
@@ -60,6 +57,7 @@ Linux x86-64-v3(AVX2), glibc 2.34+, 마운트된 `/proc`이 필요합니다.
 영상 디코딩·인코딩, 컨테이너·오디오 처리, 네이티브 macOS·Windows는
 지원하지 않습니다. 위 배속은 FFmpeg 전체 파이프라인 비교가 아닙니다.
 별도의 [H.264 미리보기](SPARSE-PREVIEW.md)는 Linux AVX2와 glibc 2.35 이상이 필요합니다.
+
 
 
 

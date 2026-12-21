@@ -75,10 +75,25 @@ With `FFBUILD`, `FFSOURCE` and `RUNTIME_LIBS` pointing to the pinned generated
 FFmpeg objects, FFmpeg source and shared library directory, respectively:
 
     cc -std=c11 -O2 -Wall -Wextra -Werror -DRVL_HOSTED_MOV_ONLY=1 \
-      -I"$FFBUILD" -I"$FFSOURCE" index.c -L"$RUNTIME_LIBS" \
+      -I"$FFBUILD" -I"$FFSOURCE" index.c cfr-audit.c sps-progressive.c -L"$RUNTIME_LIBS" \
       -Wl,--disable-new-dtags,-rpath,'$ORIGIN/../lib' -Wl,-rpath-link,"$RUNTIME_LIBS" \
       -l:libavformat.so.63 -l:libavcodec.so.63 -l:libavutil.so.61 -lm -pthread -o rvl-preview-index
 
 For byte-identical parent layout when using the same compiler, replace the
 `native-gop-*.c` glob above with the files in this order: env, exec, plan,
 results, supervisor, times, coalesce, index, command.
+
+## Opt-in CFR24 decode
+
+Use `--decode-mode cfr24 --parallel 4` with otherwise supported, immutable MP4 inputs.
+The positive eligibility check currently requires progressive Main-profile avc1,
+a static associated SPS/PPS, one slice per picture, and an audited, contiguous 24 fps
+packet timestamp track with a 1/12288 time base. Eligibility is not a universal
+H.264 equivalence proof. Other supported files keep standard decoding; unsupported
+files still fail rather than being converted or reinterpreted silently.
+
+Only opt-in success records add `decode_route`: `cfr24`, `standard_ineligible`,
+or `standard_retried`. Do not attribute a speedup to an ineligible or retried job.
+Retries use separate attempt files and the original deadline. Standard output(s),
+PTS checking, and no-clobber semantics are unchanged. No CFR behavior is enabled
+by the default or by explicit `--decode-mode standard`.

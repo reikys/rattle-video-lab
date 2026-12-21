@@ -25,6 +25,8 @@ struct rvl_decoder {
     int stream;
     int error;
     unsigned count;       /* Whole worker lifetime, for diagnostics. */
+    unsigned lab_packets;
+    uint64_t lab_bytes;
     unsigned anchor_count; /* Work charged to the current verified anchor. */
     unsigned cap;
     int trace;
@@ -375,6 +377,11 @@ static int begin_anchor(const struct PreviewAnchor *anchor,int initial)
         avcodec_flush_buffers(d.codec);
         d.draining=d.end=d.current=0;
     }
+#ifdef RVL_CFR24_HOOK
+    d.codec->skip_frame=AVDISCARD_DEFAULT;
+    d.lab_packets=0;
+    d.lab_bytes=0;
+#endif
     seek_anchor=*anchor;
     verify_first_packet=1;
     return 0;
@@ -432,8 +439,21 @@ static int next_impl(void)
             return fail(AVERROR_INVALIDDATA);
         if (ret == AVERROR_EOF) {
             d.draining = 1;
+#ifdef RVL_CFR24_HOOK
+            d.codec->skip_frame=AVDISCARD_DEFAULT;
+#endif
             ret = avcodec_send_packet(d.codec, NULL);
         } else if (ret == 0) {
+#ifdef RVL_CFR24_HOOK
+            d.codec->skip_frame=AVDISCARD_DEFAULT;
+            if(rvl_cfr_cfr_active()){
+                if(d.packet->size<=0||d.packet->size>16*1024*1024||
+                   d.lab_packets>=616u||d.lab_bytes>UINT64_C(134217728)-(uint64_t)d.packet->size)
+                    return fail(AVERROR_INVALIDDATA);
+                d.lab_packets++;d.lab_bytes+=(uint64_t)d.packet->size;
+                if(!rvl_cfr_cfr_decode_all(d.packet->pts))d.codec->skip_frame=AVDISCARD_NONREF;
+            }
+#endif
             ret = avcodec_send_packet(d.codec, d.packet);
             av_packet_unref(d.packet);
         }

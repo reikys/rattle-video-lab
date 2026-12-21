@@ -207,16 +207,17 @@ static int pts_manifest(int trace,int out,int count)
 int main(int argc,char **argv)
 {
     if(argc==2&&!strcmp(argv[1],"--help")){
-        puts("rvl-preview --input FILE --times NUM/DEN[,NUM/DEN] --output-dir NEW_DIRECTORY [--chroma center|left] [--outputs 1080|dual] [--parallel 4]");
+        puts("rvl-preview --input FILE --times NUM/DEN[,NUM/DEN] --output-dir NEW_DIRECTORY [--chroma center|left] [--outputs 1080|dual] [--parallel 4] [--decode-mode standard|cfr24]");
+        puts("cfr24 is opt-in and requires --parallel 4; otherwise supported, ineligible inputs use standard decode.");
         puts("Linux AVX2 preview for progressive 4K H.264 MP4; CENTER is default, LEFT requires --chroma left and explicit BT.709 limited range. No chroma conversion.");
         return 0;
     }
     if(argc==2&&!strcmp(argv[1],"--version")){
-        puts("rvl-preview 0.1.0-alpha.11 (Linux indexed preview CLI)");
+        puts("rvl-preview 0.1.0-alpha.12 (Linux indexed preview CLI)");
         return 0;
     }
-    const char *source=NULL,*times=NULL,*dest=NULL,*chroma=NULL,*outputs=NULL,*parallel=NULL;
-    if(argc!=7&&argc!=9&&argc!=11&&argc!=13)return err("arguments");
+    const char *source=NULL,*times=NULL,*dest=NULL,*chroma=NULL,*outputs=NULL,*parallel=NULL,*decode_mode=NULL;
+    if(argc!=7&&argc!=9&&argc!=11&&argc!=13&&argc!=15)return err("arguments");
     for(int i=1;i<argc;i+=2){
         if(!strcmp(argv[i],"--input")&&!source)source=argv[i+1];
         else if(!strcmp(argv[i],"--times")&&!times)times=argv[i+1];
@@ -224,11 +225,14 @@ int main(int argc,char **argv)
         else if(!strcmp(argv[i],"--chroma")&&!chroma)chroma=argv[i+1];
         else if(!strcmp(argv[i],"--outputs")&&!outputs)outputs=argv[i+1];
         else if(!strcmp(argv[i],"--parallel")&&!parallel)parallel=argv[i+1];
+        else if(!strcmp(argv[i],"--decode-mode")&&!decode_mode)decode_mode=argv[i+1];
         else return err("arguments");
     }
     if(chroma&&strcmp(chroma,"center")&&strcmp(chroma,"left"))return err("arguments");
     if(outputs&&strcmp(outputs,"dual")&&strcmp(outputs,"1080"))return err("arguments");
     if(parallel&&strcmp(parallel,"4"))return err("arguments");
+    const int use_cfr24=decode_mode&&!strcmp(decode_mode,"cfr24");
+    if((decode_mode&&!use_cfr24&&strcmp(decode_mode,"standard"))||(use_cfr24&&!parallel))return err("arguments");
     const int single=outputs&&!strcmp(outputs,"1080");
     const char *decode_threads=chroma&&!strcmp(chroma,"left")?"4":"3";
     int count=parse_times(times);
@@ -250,6 +254,7 @@ int main(int argc,char **argv)
     const char *parent=s?(*path?path:"/"):".";
     int dir=-1,stage_fd=-1,fd=-1,high=-1,low=-1,j=-1,trace=-1;
     int result=2,staged=0,saved_errno=0,pipe_in=-1,pipe_out=-1;
+    enum rvl_decode_route route=RVL_ROUTE_STANDARD;
     const char *why="unexpected";
     struct stat st={0}, input_before={0};
     dir=dup_high(open(parent,O_RDONLY|O_DIRECTORY|O_CLOEXEC|O_NOFOLLOW));
@@ -288,7 +293,7 @@ int main(int argc,char **argv)
     if(high<0||(!single&&low<0)||trace<0||j<0){why="output_access";goto done;}
     if(parallel){
         int pool=rvl_pool_write(index,bin,times,stage_fd,fd,high,low,j,
-                                chroma&&!strcmp(chroma,"left"),!single,&interrupted);
+                                chroma&&!strcmp(chroma,"left"),!single,use_cfr24,&interrupted,&route);
         if(pool<0){
             why=interrupted?"cancelled":pool==-ETIMEDOUT?"worker_timeout":pool==-EFBIG?"worker_log_limit":"pool_validation";
             goto done;
@@ -381,7 +386,11 @@ done:
     if(result)return err(why);
     signal(SIGPIPE,SIG_IGN);
     const char *files=single?"\"out.1080\",\"pts.json\"":"\"out.1080\",\"out.540\",\"pts.json\"";
-    if(printf("{\"ok\":true,\"frames\":%d,\"files\":[%s]}\n",count,files)<0||
+    const char *r=route==RVL_ROUTE_CFR24?"cfr24":route==RVL_ROUTE_INELIGIBLE?"standard_ineligible":
+                  route==RVL_ROUTE_RETRIED?"standard_retried":"standard";
+    int printed=use_cfr24?printf("{\"ok\":true,\"frames\":%d,\"files\":[%s],\"decode_route\":\"%s\"}\n",count,files,r):
+                         printf("{\"ok\":true,\"frames\":%d,\"files\":[%s]}\n",count,files);
+    if(printed<0||
        fflush(stdout)==EOF){
         fprintf(stderr,"{\"ok\":false,\"error\":\"report_delivery\",\"output_committed\":true}\n");
         return 3;
