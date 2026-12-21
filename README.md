@@ -1,5 +1,27 @@
 # Rattle Video Lab
 
+## 4K gamma + dual NV12 previews: 1.44–1.46× vs tuned FFmpeg 9.1
+
+Read one **4K packed CENTER I420** file and write **1080p and 540p NV12**
+with a fixed gamma-0.8 luma curve. Native Rattle O3 produced the same bytes
+in all 5,760 timed output frames across three real-derived inputs,
+including a separate Rhine aerial holdout. Both workers run on Linux x86-64
+AVX2. Results are specifically for optional gamma mode, not H.264 or the
+default no-gamma path.
+
+![Alpha.17 vs FFmpeg 9.1, 1.44–1.46 times the paired median speed with 95% intervals.](assets/alpha17-gamma-vs-ffmpeg.svg)
+
+[Download for Linux](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.17) · [Quick start](RAW-DUAL-NV12-GAMMA.md) · [Benchmarks and data](BENCHMARK-RAW-GAMMA-ALPHA17.md) · [한국어](README.ko.md)
+
+```sh
+./bin/rattle-pyramid-nv12 --input sample/one-4k-center.i420   --output-dir gamma-preview --chroma-center --luma-gamma-08 --json
+(cd gamma-preview && sha256sum -c ../sample/gamma08-expected.sha256)
+```
+
+![Two views of the same Cloud frame, default output on the left and gamma 0.8 output on the right.](assets/alpha17-cloud-sample.webp)
+
+*Actual 1080p output, downsized for display. Left: default; right: gamma 0.8. Adapted from [Cloud timelapse](https://commons.wikimedia.org/wiki/File:Cloud_timelapse.webm), John Fowler, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).*
+
 ## 4K raw to two NV12 previews: 1.28–1.32× on 2160p Demo
 
 Read one 4K CENTER-sited I420 file and write exact **1080p and 540p NV12**
