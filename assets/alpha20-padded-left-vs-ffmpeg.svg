@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="439" viewBox="0 0 600 439" role="img" aria-labelledby="title desc">
+<title id="title">LEFT raw 4K to dual NV12, compared with FFmpeg 9.1</title>
+<desc id="desc">Four file-to-file comparisons against the strongest tested FFmpeg 9.1 path. Dots are paired medians; bars are percentile bootstrap 95% intervals.</desc>
+<rect width="600" height="439" fill="#FFFFFF"/>
+<g fill="#171717" font-family="Arial, Helvetica, sans-serif" font-variant-numeric="tabular-nums">
+<text x="25.00" y="38" font-size="29" font-weight="600" text-anchor="start" fill="#171717">LEFT 4K to dual NV12</text>
+<text x="25.00" y="69" font-size="20" font-weight="400" text-anchor="start" fill="#5E6462">File-to-file speed vs strongest tested FFmpeg 9.1</text>
+<line x1="144.00" y1="112" x2="144.00" y2="331" stroke="#5E6462" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="144.00" y="101" font-size="20" font-weight="400" text-anchor="middle" fill="#5E6462">Parity</text>
+<text x="25.00" y="143" font-size="20" font-weight="400" text-anchor="start" fill="#171717">ISS Earth</text>
+<line x1="273.94" y1="137" x2="399.56" y2="137" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="273.94" y1="131" x2="273.94" y2="143" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="399.56" y1="131" x2="399.56" y2="143" stroke="#1F6F5F" stroke-width="2"/>
+<circle cx="380.83" cy="137" r="6" fill="#1F6F5F"/>
+<text x="572.00" y="144" font-size="21" font-weight="600" text-anchor="end" fill="#171717">2.06×</text>
+<text x="25.00" y="197" font-size="20" font-weight="400" text-anchor="start" fill="#171717">ISS Aurora</text>
+<line x1="233.55" y1="191" x2="353.39" y2="191" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="233.55" y1="185" x2="233.55" y2="197" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="353.39" y1="185" x2="353.39" y2="197" stroke="#1F6F5F" stroke-width="2"/>
+<circle cx="265.93" cy="191" r="6" fill="#1F6F5F"/>
+<text x="572.00" y="198" font-size="21" font-weight="600" text-anchor="end" fill="#171717">1.54×</text>
+<text x="25.00" y="251" font-size="20" font-weight="400" text-anchor="start" fill="#171717">Earth Day</text>
+<line x1="283.12" y1="245" x2="467.31" y2="245" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="283.12" y1="239" x2="283.12" y2="251" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="467.31" y1="239" x2="467.31" y2="251" stroke="#1F6F5F" stroke-width="2"/>
+<circle cx="363.15" cy="245" r="6" fill="#1F6F5F"/>
+<text x="572.00" y="252" font-size="21" font-weight="600" text-anchor="end" fill="#171717">1.98×</text>
+<text x="25.00" y="305" font-size="20" font-weight="400" text-anchor="start" fill="#171717">Lucy</text>
+<line x1="253.01" y1="299" x2="324.15" y2="299" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="253.01" y1="293" x2="253.01" y2="305" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="324.15" y1="293" x2="324.15" y2="305" stroke="#1F6F5F" stroke-width="2"/>
+<circle cx="268.26" cy="299" r="6" fill="#1F6F5F"/>
+<text x="572.00" y="306" font-size="21" font-weight="600" text-anchor="end" fill="#171717">1.55×</text>
+<line x1="144.00" y1="331" x2="480.00" y2="331" stroke="#5E6462" stroke-width="1.2"/>
+<line x1="144.00" y1="331" x2="144.00" y2="338" stroke="#5E6462" stroke-width="1"/>
+<text x="144.00" y="360" font-size="20" font-weight="400" text-anchor="middle" fill="#171717">1.00×</text>
+<line x1="200.00" y1="331" x2="200.00" y2="338" stroke="#5E6462" stroke-width="1"/>
+<text x="200.00" y="360" font-size="20" font-weight="400" text-anchor="middle" fill="#171717">1.25×</text>
+<line x1="256.00" y1="331" x2="256.00" y2="338" stroke="#5E6462" stroke-width="1"/>
+<text x="256.00" y="360" font-size="20" font-weight="400" text-anchor="middle" fill="#171717">1.50×</text>
+<line x1="312.00" y1="331" x2="312.00" y2="338" stroke="#5E6462" stroke-width="1"/>
+<text x="312.00" y="360" font-size="20" font-weight="400" text-anchor="middle" fill="#171717">1.75×</text>
+<line x1="368.00" y1="331" x2="368.00" y2="338" stroke="#5E6462" stroke-width="1"/>
+<text x="368.00" y="360" font-size="20" font-weight="400" text-anchor="middle" fill="#171717">2.00×</text>
+<line x1="424.00" y1="331" x2="424.00" y2="338" stroke="#5E6462" stroke-width="1"/>
+<text x="424.00" y="360" font-size="20" font-weight="400" text-anchor="middle" fill="#171717">2.25×</text>
+<line x1="480.00" y1="331" x2="480.00" y2="338" stroke="#5E6462" stroke-width="1"/>
+<text x="480.00" y="360" font-size="20" font-weight="400" text-anchor="middle" fill="#171717">2.50×</text>
+<text x="25.00" y="397" font-size="20" font-weight="400" text-anchor="start" fill="#5E6462">Paired median and 95% interval · 12 pairs per clip</text>
+<text x="25.00" y="424" font-size="20" font-weight="400" text-anchor="start" fill="#5E6462">4 logical CPUs · 72 or 96 frames per run · outputs synced</text>
+</g></svg>

@@ -1,5 +1,18 @@
 # Rattle Video Lab
 
+## LEFT 색차를 유지하는 4K 두 해상도 변환: FFmpeg 9.1 대비 1.54~2.06배
+
+alpha.20은 LEFT로 확인한 패딩 4K I420을 CENTER로 바꾸거나 감마를
+적용하지 않고 1080p·540p NV12로 변환합니다. 같은 논리 CPU 네 개로
+최적화한 FFmpeg 9.1을 비교했으며, 측정 구간의 출력 51,840프레임이
+모두 바이트 단위로 일치했습니다. 별도 검증용 Lucy 탐사선 준비 영상에서는
+1.55배였습니다(짝비교 95% 구간 1.49~1.80).
+Linux AVX2 원시 영상 전처리 결과이며 H.264 변환 속도는 아닙니다.
+
+![LEFT 원시 영상의 파일 입출력을 포함한 처리 속도와 95% 구간](assets/alpha20-padded-left-vs-ffmpeg.svg)
+
+[Linux 다운로드](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.20) · [한국어 사용법](RAW-PADDED-LEFT.ko.md) · [벤치마크와 원자료](BENCHMARK-PADDED-ALPHA20.md)
+
 ## 패딩 4K를 감마 없이 두 NV12로: 1.39~1.51배
 
 alpha.19는 패딩이 있는 4K CENTER I420을 별도 감마 조정 없이

@@ -1,0 +1,336 @@
+{"clip": "iss", "lane": "rattle", "block": "warm0", "wall_s": 0.59196321, "cpu_s": 1.8275899999999998, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_pread41", "block": "warm0", "wall_s": 0.327940754, "cpu_s": 0.986208, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap41", "block": "warm0", "wall_s": 0.228619637, "cpu_s": 0.676187, "rss_by_process_kib": [320640, 320640, 320576, 320576], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap22", "block": "warm0", "wall_s": 0.310122837, "cpu_s": 0.614854, "rss_by_process_kib": [632648, 632648], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap14", "block": "warm0", "wall_s": 0.316189074, "cpu_s": 0.648309, "rss_by_process_kib": [1255688], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "ff42", "block": "warm0", "wall_s": 1.055472177, "cpu_s": 2.312538, "rss_by_process_kib": [139800], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "ff42", "block": "warm1", "wall_s": 0.45656647, "cpu_s": 1.037688, "rss_by_process_kib": [102304], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap14", "block": "warm1", "wall_s": 0.675580238, "cpu_s": 1.18935, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap22", "block": "warm1", "wall_s": 0.259361857, "cpu_s": 0.6125919999999999, "rss_by_process_kib": [632648, 632648], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap41", "block": "warm1", "wall_s": 0.210397507, "cpu_s": 0.570167, "rss_by_process_kib": [320640, 320640, 320576, 320576], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_pread41", "block": "warm1", "wall_s": 0.307399017, "cpu_s": 0.8773979999999999, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "rattle", "block": "warm1", "wall_s": 0.190664762, "cpu_s": 0.45357099999999995, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_pread41", "block": 0, "wall_s": 0.27171281, "cpu_s": 0.87589, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap14", "block": 0, "wall_s": 0.349011921, "cpu_s": 0.6625599999999999, "rss_by_process_kib": [1255688], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap41", "block": 0, "wall_s": 0.495309839, "cpu_s": 1.556827, "rss_by_process_kib": [320640, 320640, 320576, 320576], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap22", "block": 0, "wall_s": 0.363668823, "cpu_s": 0.6971780000000001, "rss_by_process_kib": [632412, 632596], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "ff42", "block": 0, "wall_s": 0.601979078, "cpu_s": 1.386847, "rss_by_process_kib": [139652], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "rattle", "block": 0, "wall_s": 0.179680123, "cpu_s": 0.492375, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "rattle", "block": 1, "wall_s": 0.120644185, "cpu_s": 0.31241599999999997, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "ff42", "block": 1, "wall_s": 0.415078766, "cpu_s": 1.049971, "rss_by_process_kib": [120648], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap22", "block": 1, "wall_s": 0.265279016, "cpu_s": 0.632262, "rss_by_process_kib": [632548, 632628], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap41", "block": 1, "wall_s": 0.240612801, "cpu_s": 0.74929, "rss_by_process_kib": [320636, 320620, 320576, 320556], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap14", "block": 1, "wall_s": 0.360411325, "cpu_s": 0.668076, "rss_by_process_kib": [1255688], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_pread41", "block": 1, "wall_s": 0.273069829, "cpu_s": 0.740525, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap22", "block": 2, "wall_s": 0.358906558, "cpu_s": 0.753702, "rss_by_process_kib": [632648, 632476], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "rattle", "block": 2, "wall_s": 0.159454594, "cpu_s": 0.360037, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap14", "block": 2, "wall_s": 0.35867535, "cpu_s": 0.6579449999999999, "rss_by_process_kib": [1255688], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "ff42", "block": 2, "wall_s": 0.58092114, "cpu_s": 1.3781659999999998, "rss_by_process_kib": [139612], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_pread41", "block": 2, "wall_s": 0.328178481, "cpu_s": 0.903995, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap41", "block": 2, "wall_s": 0.206100396, "cpu_s": 0.596939, "rss_by_process_kib": [320544, 320596, 320576, 320576], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap41", "block": 3, "wall_s": 0.235553046, "cpu_s": 0.620351, "rss_by_process_kib": [320640, 320640, 320576, 320576], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_pread41", "block": 3, "wall_s": 0.488023683, "cpu_s": 1.570357, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "ff42", "block": 3, "wall_s": 0.55250829, "cpu_s": 1.36436, "rss_by_process_kib": [132940], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap14", "block": 3, "wall_s": 0.36299835, "cpu_s": 0.6740849999999999, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "rattle", "block": 3, "wall_s": 0.339089438, "cpu_s": 0.745076, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap22", "block": 3, "wall_s": 0.273482089, "cpu_s": 0.646957, "rss_by_process_kib": [632648, 632648], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap41", "block": 4, "wall_s": 0.304183965, "cpu_s": 0.710888, "rss_by_process_kib": [320640, 320640, 320576, 320576], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_pread41", "block": 4, "wall_s": 0.271732296, "cpu_s": 0.724329, "rss_by_process_kib": [22640, 22632, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "ff42", "block": 4, "wall_s": 0.598491775, "cpu_s": 1.389155, "rss_by_process_kib": [139732], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap14", "block": 4, "wall_s": 0.357462036, "cpu_s": 0.646274, "rss_by_process_kib": [1255816], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "rattle", "block": 4, "wall_s": 0.137802044, "cpu_s": 0.289822, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap22", "block": 4, "wall_s": 0.304015008, "cpu_s": 0.6328309999999999, "rss_by_process_kib": [632460, 632640], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap22", "block": 5, "wall_s": 0.278785437, "cpu_s": 0.6575739999999999, "rss_by_process_kib": [632648, 632584], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "rattle", "block": 5, "wall_s": 0.111641891, "cpu_s": 0.290479, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap14", "block": 5, "wall_s": 0.358767409, "cpu_s": 0.6819489999999999, "rss_by_process_kib": [1255816], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "ff42", "block": 5, "wall_s": 0.664230269, "cpu_s": 1.4652949999999998, "rss_by_process_kib": [139032], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_pread41", "block": 5, "wall_s": 0.265912564, "cpu_s": 0.803821, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap41", "block": 5, "wall_s": 0.231157932, "cpu_s": 0.614803, "rss_by_process_kib": [320640, 320640, 320576, 320576], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap14", "block": 6, "wall_s": 0.332391312, "cpu_s": 0.58134, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap22", "block": 6, "wall_s": 0.322332744, "cpu_s": 0.6654549999999999, "rss_by_process_kib": [632584, 632648], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_pread41", "block": 6, "wall_s": 0.275084275, "cpu_s": 0.8595019999999999, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "rattle", "block": 6, "wall_s": 0.110243918, "cpu_s": 0.30136599999999997, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap41", "block": 6, "wall_s": 0.235680708, "cpu_s": 0.6627869999999999, "rss_by_process_kib": [320640, 320640, 320576, 320576], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "ff42", "block": 6, "wall_s": 0.567504699, "cpu_s": 1.273254, "rss_by_process_kib": [136676], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "ff42", "block": 7, "wall_s": 0.367486634, "cpu_s": 0.897579, "rss_by_process_kib": [87172], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap41", "block": 7, "wall_s": 0.252556704, "cpu_s": 0.752293, "rss_by_process_kib": [320640, 320640, 320576, 320576], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "rattle", "block": 7, "wall_s": 0.117797077, "cpu_s": 0.26677999999999996, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_pread41", "block": 7, "wall_s": 0.226052697, "cpu_s": 0.703174, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap22", "block": 7, "wall_s": 0.264314782, "cpu_s": 0.5963080000000001, "rss_by_process_kib": [632648, 632584], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap14", "block": 7, "wall_s": 0.385123788, "cpu_s": 0.705295, "rss_by_process_kib": [1255688], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "rattle", "block": 8, "wall_s": 0.101899224, "cpu_s": 0.274445, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "ff42", "block": 8, "wall_s": 0.56165319, "cpu_s": 1.193752, "rss_by_process_kib": [139508], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap22", "block": 8, "wall_s": 0.300481327, "cpu_s": 0.678262, "rss_by_process_kib": [632648, 632648], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap41", "block": 8, "wall_s": 0.217055711, "cpu_s": 0.5983689999999999, "rss_by_process_kib": [320640, 320640, 320576, 320576], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap14", "block": 8, "wall_s": 0.360632224, "cpu_s": 0.732023, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_pread41", "block": 8, "wall_s": 0.222915429, "cpu_s": 0.727745, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_pread41", "block": 9, "wall_s": 0.271314398, "cpu_s": 0.820113, "rss_by_process_kib": [22640, 22636, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap14", "block": 9, "wall_s": 0.352956267, "cpu_s": 0.656605, "rss_by_process_kib": [1255880], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap41", "block": 9, "wall_s": 0.238054567, "cpu_s": 0.6066210000000001, "rss_by_process_kib": [320640, 320640, 320576, 320576], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap22", "block": 9, "wall_s": 0.557616994, "cpu_s": 1.301358, "rss_by_process_kib": [632648, 632648], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "ff42", "block": 9, "wall_s": 0.580439506, "cpu_s": 1.434472, "rss_by_process_kib": [137360], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "rattle", "block": 9, "wall_s": 0.162248169, "cpu_s": 0.323335, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "ff42", "block": 10, "wall_s": 0.780379388, "cpu_s": 1.974362, "rss_by_process_kib": [126544], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap41", "block": 10, "wall_s": 0.225249854, "cpu_s": 0.6458969999999999, "rss_by_process_kib": [320640, 320640, 320576, 320576], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "rattle", "block": 10, "wall_s": 0.110198239, "cpu_s": 0.27549199999999996, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_pread41", "block": 10, "wall_s": 0.291332791, "cpu_s": 0.709697, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap22", "block": 10, "wall_s": 0.397664064, "cpu_s": 0.8507039999999999, "rss_by_process_kib": [632540, 632612], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap14", "block": 10, "wall_s": 0.360630851, "cpu_s": 0.717536, "rss_by_process_kib": [1255560], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap14", "block": 11, "wall_s": 0.359560964, "cpu_s": 0.681239, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap22", "block": 11, "wall_s": 0.300703917, "cpu_s": 0.7223169999999999, "rss_by_process_kib": [632584, 632648], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_pread41", "block": 11, "wall_s": 0.270662117, "cpu_s": 0.840258, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "rattle", "block": 11, "wall_s": 0.126253212, "cpu_s": 0.34339299999999995, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "direct_mmap41", "block": 11, "wall_s": 0.213736286, "cpu_s": 0.589539, "rss_by_process_kib": [320640, 320640, 320576, 320576], "major_faults": 0, "exact": 192}
+{"clip": "iss", "lane": "ff42", "block": 11, "wall_s": 0.756294766, "cpu_s": 1.704434, "rss_by_process_kib": [140516], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "rattle", "block": "warm0", "wall_s": 0.158856916, "cpu_s": 0.285209, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_pread41", "block": "warm0", "wall_s": 0.512145309, "cpu_s": 1.653424, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap41", "block": "warm0", "wall_s": 0.255276766, "cpu_s": 0.724364, "rss_by_process_kib": [320640, 320640, 320640, 320640], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap22", "block": "warm0", "wall_s": 0.321001097, "cpu_s": 0.68151, "rss_by_process_kib": [632648, 632476], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap14", "block": "warm0", "wall_s": 0.751079231, "cpu_s": 1.150302, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "ff42", "block": "warm0", "wall_s": 0.562130808, "cpu_s": 1.277861, "rss_by_process_kib": [137972], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "ff42", "block": "warm1", "wall_s": 0.409423384, "cpu_s": 1.063856, "rss_by_process_kib": [125240], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap14", "block": "warm1", "wall_s": 0.455615909, "cpu_s": 0.8463689999999999, "rss_by_process_kib": [1255688], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap22", "block": "warm1", "wall_s": 0.259907747, "cpu_s": 0.605772, "rss_by_process_kib": [632712, 632648], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap41", "block": "warm1", "wall_s": 0.218316397, "cpu_s": 0.6029169999999999, "rss_by_process_kib": [320640, 320640, 320592, 320596], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_pread41", "block": "warm1", "wall_s": 0.526415383, "cpu_s": 1.7717619999999998, "rss_by_process_kib": [22576, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "rattle", "block": "warm1", "wall_s": 0.130910936, "cpu_s": 0.279199, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_pread41", "block": 0, "wall_s": 0.225427544, "cpu_s": 0.736904, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap14", "block": 0, "wall_s": 0.446484309, "cpu_s": 0.717876, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap41", "block": 0, "wall_s": 0.21610214, "cpu_s": 0.620425, "rss_by_process_kib": [320640, 320640, 320640, 320640], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap22", "block": 0, "wall_s": 0.26539054, "cpu_s": 0.578985, "rss_by_process_kib": [632712, 632648], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "ff42", "block": 0, "wall_s": 0.483886422, "cpu_s": 1.271461, "rss_by_process_kib": [139592], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "rattle", "block": 0, "wall_s": 0.148389098, "cpu_s": 0.423376, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "rattle", "block": 1, "wall_s": 0.159518612, "cpu_s": 0.46081099999999997, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "ff42", "block": 1, "wall_s": 0.457766671, "cpu_s": 1.043788, "rss_by_process_kib": [123632], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap22", "block": 1, "wall_s": 0.298510146, "cpu_s": 0.6683839999999999, "rss_by_process_kib": [632632, 632584], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap41", "block": 1, "wall_s": 0.226355416, "cpu_s": 0.695622, "rss_by_process_kib": [320620, 320628, 320640, 320576], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap14", "block": 1, "wall_s": 0.361242776, "cpu_s": 0.6495279999999999, "rss_by_process_kib": [1255624], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_pread41", "block": 1, "wall_s": 0.28015068, "cpu_s": 0.7935889999999999, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap22", "block": 2, "wall_s": 0.647305849, "cpu_s": 1.4251869999999998, "rss_by_process_kib": [632712, 632520], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "rattle", "block": 2, "wall_s": 0.143337775, "cpu_s": 0.318195, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap14", "block": 2, "wall_s": 0.335800008, "cpu_s": 0.62631, "rss_by_process_kib": [1255624], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "ff42", "block": 2, "wall_s": 0.752557795, "cpu_s": 1.817491, "rss_by_process_kib": [136364], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_pread41", "block": 2, "wall_s": 0.258460819, "cpu_s": 0.742119, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap41", "block": 2, "wall_s": 0.250835535, "cpu_s": 0.643775, "rss_by_process_kib": [320640, 320640, 320640, 320576], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap41", "block": 3, "wall_s": 0.244630671, "cpu_s": 0.592757, "rss_by_process_kib": [320640, 320640, 320640, 320576], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_pread41", "block": 3, "wall_s": 0.241711912, "cpu_s": 0.755719, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "ff42", "block": 3, "wall_s": 0.556822143, "cpu_s": 1.3356119999999998, "rss_by_process_kib": [136796], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap14", "block": 3, "wall_s": 0.356332382, "cpu_s": 0.652891, "rss_by_process_kib": [1255688], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "rattle", "block": 3, "wall_s": 0.192165572, "cpu_s": 0.384857, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap22", "block": 3, "wall_s": 0.272913833, "cpu_s": 0.6140699999999999, "rss_by_process_kib": [632584, 632648], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap41", "block": 4, "wall_s": 0.226177766, "cpu_s": 0.634331, "rss_by_process_kib": [320640, 320596, 320584, 320576], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_pread41", "block": 4, "wall_s": 0.301697679, "cpu_s": 0.6968019999999999, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "ff42", "block": 4, "wall_s": 0.684966795, "cpu_s": 1.6063329999999998, "rss_by_process_kib": [140536], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap14", "block": 4, "wall_s": 0.355058836, "cpu_s": 0.651856, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "rattle", "block": 4, "wall_s": 0.130085902, "cpu_s": 0.279633, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap22", "block": 4, "wall_s": 0.312033714, "cpu_s": 0.727325, "rss_by_process_kib": [632712, 632712], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap22", "block": 5, "wall_s": 0.269389319, "cpu_s": 0.6086769999999999, "rss_by_process_kib": [632712, 632604], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "rattle", "block": 5, "wall_s": 0.103127668, "cpu_s": 0.28025100000000003, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap14", "block": 5, "wall_s": 0.613878484, "cpu_s": 1.011431, "rss_by_process_kib": [1255624], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "ff42", "block": 5, "wall_s": 0.661238377, "cpu_s": 1.514989, "rss_by_process_kib": [139756], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_pread41", "block": 5, "wall_s": 0.262272189, "cpu_s": 0.752232, "rss_by_process_kib": [22640, 22640, 22500, 22640], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap41", "block": 5, "wall_s": 0.578299543, "cpu_s": 1.884014, "rss_by_process_kib": [320640, 320640, 320640, 320576], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap14", "block": 6, "wall_s": 0.41335211, "cpu_s": 0.731472, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap22", "block": 6, "wall_s": 0.327430604, "cpu_s": 0.677963, "rss_by_process_kib": [632648, 632648], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_pread41", "block": 6, "wall_s": 0.500982974, "cpu_s": 1.6723929999999998, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "rattle", "block": 6, "wall_s": 0.162106443, "cpu_s": 0.320496, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap41", "block": 6, "wall_s": 0.22379993, "cpu_s": 0.593724, "rss_by_process_kib": [320640, 320640, 320640, 320576], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "ff42", "block": 6, "wall_s": 0.571832097, "cpu_s": 1.3316, "rss_by_process_kib": [135912], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "ff42", "block": 7, "wall_s": 0.439561892, "cpu_s": 1.031993, "rss_by_process_kib": [123612], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap41", "block": 7, "wall_s": 0.242447133, "cpu_s": 0.617182, "rss_by_process_kib": [320640, 320640, 320640, 320576], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "rattle", "block": 7, "wall_s": 0.16471201, "cpu_s": 0.32140899999999994, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_pread41", "block": 7, "wall_s": 0.268111566, "cpu_s": 0.7861929999999999, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap22", "block": 7, "wall_s": 0.295952629, "cpu_s": 0.67032, "rss_by_process_kib": [632712, 632584], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap14", "block": 7, "wall_s": 0.347578356, "cpu_s": 0.6129749999999999, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "rattle", "block": 8, "wall_s": 0.125241616, "cpu_s": 0.270496, "rss_by_process_kib": [315428], "major_faults": 1, "exact": 192}
+{"clip": "aurora", "lane": "ff42", "block": 8, "wall_s": 0.593020463, "cpu_s": 1.379776, "rss_by_process_kib": [136712], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap22", "block": 8, "wall_s": 0.327107069, "cpu_s": 0.665923, "rss_by_process_kib": [632584, 632584], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap41", "block": 8, "wall_s": 0.265459161, "cpu_s": 0.6207199999999999, "rss_by_process_kib": [320640, 320624, 320620, 320576], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap14", "block": 8, "wall_s": 0.409091029, "cpu_s": 0.7702399999999999, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_pread41", "block": 8, "wall_s": 0.269237533, "cpu_s": 0.732239, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_pread41", "block": 9, "wall_s": 0.255358809, "cpu_s": 0.69924, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap14", "block": 9, "wall_s": 0.816796895, "cpu_s": 1.244561, "rss_by_process_kib": [1255560], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap41", "block": 9, "wall_s": 0.282370887, "cpu_s": 0.704019, "rss_by_process_kib": [320640, 320640, 320640, 320576], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap22", "block": 9, "wall_s": 0.273596551, "cpu_s": 0.6409579999999999, "rss_by_process_kib": [632712, 632648], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "ff42", "block": 9, "wall_s": 1.022311475, "cpu_s": 2.156006, "rss_by_process_kib": [138896], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "rattle", "block": 9, "wall_s": 0.127929574, "cpu_s": 0.273439, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "ff42", "block": 10, "wall_s": 0.437014467, "cpu_s": 1.030768, "rss_by_process_kib": [120728], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap41", "block": 10, "wall_s": 0.245194874, "cpu_s": 0.7655639999999999, "rss_by_process_kib": [320640, 320640, 320640, 320576], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "rattle", "block": 10, "wall_s": 0.178769695, "cpu_s": 0.398181, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_pread41", "block": 10, "wall_s": 0.313355723, "cpu_s": 1.0159539999999998, "rss_by_process_kib": [22640, 22548, 22544, 22640], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap22", "block": 10, "wall_s": 0.269899666, "cpu_s": 0.6061460000000001, "rss_by_process_kib": [632712, 632648], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap14", "block": 10, "wall_s": 0.350764582, "cpu_s": 0.652866, "rss_by_process_kib": [1255560], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap14", "block": 11, "wall_s": 0.357461629, "cpu_s": 0.624443, "rss_by_process_kib": [1255560], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap22", "block": 11, "wall_s": 0.367896977, "cpu_s": 0.7201359999999999, "rss_by_process_kib": [632648, 632712], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_pread41", "block": 11, "wall_s": 0.377802377, "cpu_s": 0.9675549999999999, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "rattle", "block": 11, "wall_s": 0.126936921, "cpu_s": 0.283719, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "direct_mmap41", "block": 11, "wall_s": 0.205222699, "cpu_s": 0.602237, "rss_by_process_kib": [320640, 320640, 320640, 320576], "major_faults": 0, "exact": 192}
+{"clip": "aurora", "lane": "ff42", "block": 11, "wall_s": 0.865385228, "cpu_s": 2.067111, "rss_by_process_kib": [139636], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "rattle", "block": "warm0", "wall_s": 0.129129282, "cpu_s": 0.27258499999999997, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_pread41", "block": "warm0", "wall_s": 0.294833821, "cpu_s": 0.8333969999999999, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap41", "block": "warm0", "wall_s": 0.616630537, "cpu_s": 2.096375, "rss_by_process_kib": [320576, 320640, 320640, 320576], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap22", "block": "warm0", "wall_s": 0.319285097, "cpu_s": 0.724406, "rss_by_process_kib": [632708, 632692], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap14", "block": "warm0", "wall_s": 0.357665548, "cpu_s": 0.646332, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "ff42", "block": "warm0", "wall_s": 0.672140907, "cpu_s": 1.549633, "rss_by_process_kib": [121452], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "ff42", "block": "warm1", "wall_s": 0.412400447, "cpu_s": 1.062212, "rss_by_process_kib": [120644], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap14", "block": "warm1", "wall_s": 0.480767041, "cpu_s": 0.76544, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap22", "block": "warm1", "wall_s": 0.320365527, "cpu_s": 0.703351, "rss_by_process_kib": [632776, 632712], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap41", "block": "warm1", "wall_s": 0.226344179, "cpu_s": 0.619968, "rss_by_process_kib": [320576, 320640, 320640, 320576], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_pread41", "block": "warm1", "wall_s": 0.222439403, "cpu_s": 0.687402, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "rattle", "block": "warm1", "wall_s": 0.425120794, "cpu_s": 1.2182359999999999, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_pread41", "block": 0, "wall_s": 0.255247591, "cpu_s": 0.736051, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap14", "block": 0, "wall_s": 0.327356766, "cpu_s": 0.59135, "rss_by_process_kib": [1255624], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap41", "block": 0, "wall_s": 0.205420299, "cpu_s": 0.600077, "rss_by_process_kib": [320576, 320640, 320640, 320576], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap22", "block": 0, "wall_s": 0.29474193, "cpu_s": 0.633302, "rss_by_process_kib": [632584, 632712], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "ff42", "block": 0, "wall_s": 0.61741105, "cpu_s": 1.4215399999999998, "rss_by_process_kib": [136440], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "rattle", "block": 0, "wall_s": 0.11727604, "cpu_s": 0.270437, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "rattle", "block": 1, "wall_s": 0.166035536, "cpu_s": 0.352404, "rss_by_process_kib": [315428], "major_faults": 1, "exact": 192}
+{"clip": "earthday", "lane": "ff42", "block": 1, "wall_s": 0.509554386, "cpu_s": 1.156596, "rss_by_process_kib": [137528], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap22", "block": 1, "wall_s": 0.275154944, "cpu_s": 0.556395, "rss_by_process_kib": [632776, 632456], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap41", "block": 1, "wall_s": 0.510300611, "cpu_s": 1.059985, "rss_by_process_kib": [320576, 320552, 320580, 320576], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap14", "block": 1, "wall_s": 0.380054989, "cpu_s": 0.679172, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_pread41", "block": 1, "wall_s": 0.276059932, "cpu_s": 0.765416, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap22", "block": 2, "wall_s": 0.262482037, "cpu_s": 0.553641, "rss_by_process_kib": [632776, 632712], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "rattle", "block": 2, "wall_s": 0.134605368, "cpu_s": 0.259196, "rss_by_process_kib": [315428], "major_faults": 1, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap14", "block": 2, "wall_s": 0.357245036, "cpu_s": 0.625447, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "ff42", "block": 2, "wall_s": 0.638627295, "cpu_s": 1.5586509999999998, "rss_by_process_kib": [136600], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_pread41", "block": 2, "wall_s": 0.267874411, "cpu_s": 0.86874, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap41", "block": 2, "wall_s": 0.207651109, "cpu_s": 0.544971, "rss_by_process_kib": [320576, 320640, 320640, 320576], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap41", "block": 3, "wall_s": 0.219759254, "cpu_s": 0.55943, "rss_by_process_kib": [320576, 320640, 320640, 320576], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_pread41", "block": 3, "wall_s": 0.22329829, "cpu_s": 0.6587970000000001, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "ff42", "block": 3, "wall_s": 0.602480256, "cpu_s": 1.36632, "rss_by_process_kib": [136660], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap14", "block": 3, "wall_s": 0.313893077, "cpu_s": 0.62897, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "rattle", "block": 3, "wall_s": 0.108633416, "cpu_s": 0.256407, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap22", "block": 3, "wall_s": 0.614577848, "cpu_s": 1.336982, "rss_by_process_kib": [632776, 632776], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap41", "block": 4, "wall_s": 0.274447412, "cpu_s": 0.698055, "rss_by_process_kib": [320576, 320640, 320640, 320576], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_pread41", "block": 4, "wall_s": 0.269617203, "cpu_s": 0.7766249999999999, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "ff42", "block": 4, "wall_s": 0.66221216, "cpu_s": 1.5255999999999998, "rss_by_process_kib": [139580], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap14", "block": 4, "wall_s": 0.318313478, "cpu_s": 0.5929979999999999, "rss_by_process_kib": [1255624], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "rattle", "block": 4, "wall_s": 0.123692652, "cpu_s": 0.289314, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap22", "block": 4, "wall_s": 0.257688894, "cpu_s": 0.5518259999999999, "rss_by_process_kib": [632704, 632576], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap22", "block": 5, "wall_s": 0.250840543, "cpu_s": 0.648304, "rss_by_process_kib": [632776, 632668], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "rattle", "block": 5, "wall_s": 0.107698353, "cpu_s": 0.269115, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap14", "block": 5, "wall_s": 0.326855464, "cpu_s": 0.58526, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "ff42", "block": 5, "wall_s": 0.747026905, "cpu_s": 1.734052, "rss_by_process_kib": [140364], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_pread41", "block": 5, "wall_s": 0.31049001, "cpu_s": 0.786739, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap41", "block": 5, "wall_s": 0.228991782, "cpu_s": 0.533145, "rss_by_process_kib": [320576, 320640, 320640, 320576], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap14", "block": 6, "wall_s": 0.752149536, "cpu_s": 1.16624, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap22", "block": 6, "wall_s": 0.362592957, "cpu_s": 0.828908, "rss_by_process_kib": [632776, 632776], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_pread41", "block": 6, "wall_s": 0.261756533, "cpu_s": 0.73912, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "rattle", "block": 6, "wall_s": 0.138634476, "cpu_s": 0.24843900000000002, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap41", "block": 6, "wall_s": 0.235609868, "cpu_s": 0.69544, "rss_by_process_kib": [320576, 320640, 320640, 320572], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "ff42", "block": 6, "wall_s": 0.568308535, "cpu_s": 1.34822, "rss_by_process_kib": [135772], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "ff42", "block": 7, "wall_s": 0.567642483, "cpu_s": 1.226896, "rss_by_process_kib": [111476], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap41", "block": 7, "wall_s": 0.239101921, "cpu_s": 0.664542, "rss_by_process_kib": [320576, 320640, 320640, 320640], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "rattle", "block": 7, "wall_s": 0.123644667, "cpu_s": 0.240247, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_pread41", "block": 7, "wall_s": 0.221110337, "cpu_s": 0.6747839999999999, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap22", "block": 7, "wall_s": 0.573378498, "cpu_s": 1.223811, "rss_by_process_kib": [632776, 632712], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap14", "block": 7, "wall_s": 0.394984066, "cpu_s": 0.710108, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "rattle", "block": 8, "wall_s": 0.139629961, "cpu_s": 0.27085899999999996, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "ff42", "block": 8, "wall_s": 0.703351089, "cpu_s": 1.531216, "rss_by_process_kib": [139796], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap22", "block": 8, "wall_s": 0.259802644, "cpu_s": 0.593583, "rss_by_process_kib": [632712, 632712], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap41", "block": 8, "wall_s": 0.210824417, "cpu_s": 0.631975, "rss_by_process_kib": [320576, 320640, 320640, 320640], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap14", "block": 8, "wall_s": 0.318407315, "cpu_s": 0.614887, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_pread41", "block": 8, "wall_s": 0.323592689, "cpu_s": 0.874614, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_pread41", "block": 9, "wall_s": 0.257641513, "cpu_s": 0.725026, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap14", "block": 9, "wall_s": 0.381674266, "cpu_s": 0.553183, "rss_by_process_kib": [1255624], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap41", "block": 9, "wall_s": 0.475340949, "cpu_s": 1.45814, "rss_by_process_kib": [320576, 320604, 320584, 320576], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap22", "block": 9, "wall_s": 0.293191564, "cpu_s": 0.686547, "rss_by_process_kib": [632724, 632640], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "ff42", "block": 9, "wall_s": 0.473985754, "cpu_s": 1.1212049999999998, "rss_by_process_kib": [133604], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "rattle", "block": 9, "wall_s": 0.148953852, "cpu_s": 0.304419, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "ff42", "block": 10, "wall_s": 0.545307001, "cpu_s": 1.298308, "rss_by_process_kib": [135744], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap41", "block": 10, "wall_s": 0.20743311, "cpu_s": 0.56607, "rss_by_process_kib": [320576, 320640, 320640, 320576], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "rattle", "block": 10, "wall_s": 0.137474609, "cpu_s": 0.306731, "rss_by_process_kib": [315428], "major_faults": 1, "exact": 192}
+{"clip": "earthday", "lane": "direct_pread41", "block": 10, "wall_s": 0.305937454, "cpu_s": 0.937607, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap22", "block": 10, "wall_s": 0.267346095, "cpu_s": 0.604349, "rss_by_process_kib": [632776, 632712], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap14", "block": 10, "wall_s": 0.309789028, "cpu_s": 0.631191, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap14", "block": 11, "wall_s": 0.443468107, "cpu_s": 0.6754, "rss_by_process_kib": [1255752], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap22", "block": 11, "wall_s": 0.343522901, "cpu_s": 0.8948079999999999, "rss_by_process_kib": [632776, 632712], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_pread41", "block": 11, "wall_s": 0.262562657, "cpu_s": 0.739397, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "rattle", "block": 11, "wall_s": 0.170310409, "cpu_s": 0.301359, "rss_by_process_kib": [315428], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "direct_mmap41", "block": 11, "wall_s": 0.45437467, "cpu_s": 1.4754079999999998, "rss_by_process_kib": [320576, 320640, 320640, 320576], "major_faults": 0, "exact": 192}
+{"clip": "earthday", "lane": "ff42", "block": 11, "wall_s": 0.560205927, "cpu_s": 1.365465, "rss_by_process_kib": [137440], "major_faults": 0, "exact": 192}
+{"clip": "lucy", "lane": "rattle", "block": "warm0", "wall_s": 0.09698522, "cpu_s": 0.185809, "rss_by_process_kib": [237668], "major_faults": 5, "exact": 144}
+{"clip": "lucy", "lane": "direct_pread41", "block": "warm0", "wall_s": 0.457079785, "cpu_s": 1.273264, "rss_by_process_kib": [22640, 22636, 22640, 22640], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap41", "block": "warm0", "wall_s": 0.175615217, "cpu_s": 0.430334, "rss_by_process_kib": [242880, 242880, 242816, 242880], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap22", "block": "warm0", "wall_s": 0.192977645, "cpu_s": 0.42422099999999996, "rss_by_process_kib": [477256, 477192], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap14", "block": "warm0", "wall_s": 0.241347, "cpu_s": 0.44207399999999997, "rss_by_process_kib": [944840], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "ff42", "block": "warm0", "wall_s": 0.741575439, "cpu_s": 1.675999, "rss_by_process_kib": [136004], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "ff42", "block": "warm1", "wall_s": 0.330382149, "cpu_s": 0.7492719999999999, "rss_by_process_kib": [124504], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap14", "block": "warm1", "wall_s": 0.225222648, "cpu_s": 0.40834799999999993, "rss_by_process_kib": [944712], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap22", "block": "warm1", "wall_s": 0.195662728, "cpu_s": 0.407883, "rss_by_process_kib": [477256, 477256], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap41", "block": "warm1", "wall_s": 0.180154192, "cpu_s": 0.458095, "rss_by_process_kib": [242876, 242880, 242808, 242880], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_pread41", "block": "warm1", "wall_s": 0.20282703, "cpu_s": 0.5566439999999999, "rss_by_process_kib": [22680, 22576, 22640, 22640], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "rattle", "block": "warm1", "wall_s": 0.121934294, "cpu_s": 0.203731, "rss_by_process_kib": [237668], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_pread41", "block": 0, "wall_s": 0.202823281, "cpu_s": 0.527812, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap14", "block": 0, "wall_s": 0.270264493, "cpu_s": 0.5427989999999999, "rss_by_process_kib": [944712], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap41", "block": 0, "wall_s": 0.147487067, "cpu_s": 0.472317, "rss_by_process_kib": [242880, 242868, 242816, 242880], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap22", "block": 0, "wall_s": 0.270129651, "cpu_s": 0.543242, "rss_by_process_kib": [477256, 477256], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "ff42", "block": 0, "wall_s": 0.524743747, "cpu_s": 1.314372, "rss_by_process_kib": [135960], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "rattle", "block": 0, "wall_s": 0.085191364, "cpu_s": 0.215063, "rss_by_process_kib": [237668], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "rattle", "block": 1, "wall_s": 0.116704729, "cpu_s": 0.26763099999999995, "rss_by_process_kib": [237668], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "ff42", "block": 1, "wall_s": 0.436101585, "cpu_s": 1.005209, "rss_by_process_kib": [133432], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap22", "block": 1, "wall_s": 0.197444457, "cpu_s": 0.425017, "rss_by_process_kib": [477256, 477256], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap41", "block": 1, "wall_s": 0.174561327, "cpu_s": 0.42696599999999996, "rss_by_process_kib": [242880, 242880, 242816, 242880], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap14", "block": 1, "wall_s": 0.233856778, "cpu_s": 0.477381, "rss_by_process_kib": [944840], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_pread41", "block": 1, "wall_s": 0.239592487, "cpu_s": 0.65301, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap22", "block": 2, "wall_s": 0.249185258, "cpu_s": 0.4820129999999999, "rss_by_process_kib": [477256, 477256], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "rattle", "block": 2, "wall_s": 0.129357725, "cpu_s": 0.179562, "rss_by_process_kib": [237668], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap14", "block": 2, "wall_s": 0.271217784, "cpu_s": 0.429399, "rss_by_process_kib": [944840], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "ff42", "block": 2, "wall_s": 0.744883847, "cpu_s": 1.722967, "rss_by_process_kib": [139604], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_pread41", "block": 2, "wall_s": 0.285023795, "cpu_s": 0.7939729999999999, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap41", "block": 2, "wall_s": 0.196668311, "cpu_s": 0.502006, "rss_by_process_kib": [242880, 242880, 242816, 242880], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap41", "block": 3, "wall_s": 0.183670213, "cpu_s": 0.466526, "rss_by_process_kib": [242880, 242848, 242788, 242880], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_pread41", "block": 3, "wall_s": 0.231962551, "cpu_s": 0.698549, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "ff42", "block": 3, "wall_s": 0.423341977, "cpu_s": 0.9268179999999999, "rss_by_process_kib": [133420], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap14", "block": 3, "wall_s": 0.247086713, "cpu_s": 0.427691, "rss_by_process_kib": [944840], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "rattle", "block": 3, "wall_s": 0.082903992, "cpu_s": 0.17967, "rss_by_process_kib": [237668], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap22", "block": 3, "wall_s": 0.391875411, "cpu_s": 0.763354, "rss_by_process_kib": [477256, 477256], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap41", "block": 4, "wall_s": 0.214057313, "cpu_s": 0.535656, "rss_by_process_kib": [242880, 242880, 242816, 242880], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_pread41", "block": 4, "wall_s": 0.229543141, "cpu_s": 0.661948, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "ff42", "block": 4, "wall_s": 0.499321474, "cpu_s": 1.046176, "rss_by_process_kib": [135696], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap14", "block": 4, "wall_s": 0.57571435, "cpu_s": 0.830773, "rss_by_process_kib": [944840], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "rattle", "block": 4, "wall_s": 0.139504393, "cpu_s": 0.23673299999999997, "rss_by_process_kib": [237668], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap22", "block": 4, "wall_s": 0.181160706, "cpu_s": 0.42023499999999997, "rss_by_process_kib": [477256, 477256], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap22", "block": 5, "wall_s": 0.23830321, "cpu_s": 0.425899, "rss_by_process_kib": [477128, 477256], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "rattle", "block": 5, "wall_s": 0.085334401, "cpu_s": 0.197576, "rss_by_process_kib": [237668], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap14", "block": 5, "wall_s": 0.262483867, "cpu_s": 0.500506, "rss_by_process_kib": [944840], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "ff42", "block": 5, "wall_s": 0.530291806, "cpu_s": 1.134569, "rss_by_process_kib": [133520], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_pread41", "block": 5, "wall_s": 0.19562729, "cpu_s": 0.496123, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap41", "block": 5, "wall_s": 0.134403286, "cpu_s": 0.393769, "rss_by_process_kib": [242880, 242880, 242816, 242880], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap14", "block": 6, "wall_s": 0.341186971, "cpu_s": 0.558196, "rss_by_process_kib": [944840], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap22", "block": 6, "wall_s": 0.179818186, "cpu_s": 0.436839, "rss_by_process_kib": [477256, 477256], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_pread41", "block": 6, "wall_s": 0.188725915, "cpu_s": 0.599778, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "rattle", "block": 6, "wall_s": 0.093111626, "cpu_s": 0.21574700000000002, "rss_by_process_kib": [237668], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap41", "block": 6, "wall_s": 0.137574174, "cpu_s": 0.410474, "rss_by_process_kib": [242880, 242880, 242816, 242880], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "ff42", "block": 6, "wall_s": 0.843800412, "cpu_s": 1.902046, "rss_by_process_kib": [151024], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "ff42", "block": 7, "wall_s": 0.374666464, "cpu_s": 0.8604780000000001, "rss_by_process_kib": [129740], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap41", "block": 7, "wall_s": 0.181843027, "cpu_s": 0.569396, "rss_by_process_kib": [242828, 242860, 242816, 242880], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "rattle", "block": 7, "wall_s": 0.155361671, "cpu_s": 0.26436499999999996, "rss_by_process_kib": [237668], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_pread41", "block": 7, "wall_s": 0.207801625, "cpu_s": 0.6441479999999999, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap22", "block": 7, "wall_s": 0.203665858, "cpu_s": 0.508952, "rss_by_process_kib": [477256, 477084], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap14", "block": 7, "wall_s": 0.279674933, "cpu_s": 0.522828, "rss_by_process_kib": [944840], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "rattle", "block": 8, "wall_s": 0.086685052, "cpu_s": 0.179165, "rss_by_process_kib": [237668], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "ff42", "block": 8, "wall_s": 0.689238218, "cpu_s": 1.399532, "rss_by_process_kib": [138884], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap22", "block": 8, "wall_s": 0.28562641, "cpu_s": 0.46253, "rss_by_process_kib": [477256, 477128], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap41", "block": 8, "wall_s": 0.140315659, "cpu_s": 0.407752, "rss_by_process_kib": [242880, 242880, 242816, 242880], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap14", "block": 8, "wall_s": 0.272481825, "cpu_s": 0.45014, "rss_by_process_kib": [944840], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_pread41", "block": 8, "wall_s": 0.236010615, "cpu_s": 0.640757, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_pread41", "block": 9, "wall_s": 0.176784288, "cpu_s": 0.554044, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap14", "block": 9, "wall_s": 0.248104768, "cpu_s": 0.468801, "rss_by_process_kib": [944840], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap41", "block": 9, "wall_s": 0.192472408, "cpu_s": 0.5112699999999999, "rss_by_process_kib": [242880, 242880, 242816, 242880], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap22", "block": 9, "wall_s": 0.23129597, "cpu_s": 0.425327, "rss_by_process_kib": [477256, 477256], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "ff42", "block": 9, "wall_s": 0.506176577, "cpu_s": 1.167049, "rss_by_process_kib": [136416], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "rattle", "block": 9, "wall_s": 0.085431553, "cpu_s": 0.18613999999999997, "rss_by_process_kib": [237668], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "ff42", "block": 10, "wall_s": 0.295661232, "cpu_s": 0.746745, "rss_by_process_kib": [120412], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap41", "block": 10, "wall_s": 0.13716099, "cpu_s": 0.39913299999999996, "rss_by_process_kib": [242880, 242880, 242816, 242880], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "rattle", "block": 10, "wall_s": 0.336857513, "cpu_s": 0.9956559999999999, "rss_by_process_kib": [237668], "major_faults": 1, "exact": 144}
+{"clip": "lucy", "lane": "direct_pread41", "block": 10, "wall_s": 0.245806659, "cpu_s": 0.688601, "rss_by_process_kib": [22640, 22640, 22640, 22576], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap22", "block": 10, "wall_s": 0.225747499, "cpu_s": 0.425562, "rss_by_process_kib": [477208, 477192], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap14", "block": 10, "wall_s": 0.248174846, "cpu_s": 0.49777499999999997, "rss_by_process_kib": [944712], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap14", "block": 11, "wall_s": 0.236044296, "cpu_s": 0.442015, "rss_by_process_kib": [944712], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap22", "block": 11, "wall_s": 0.228187873, "cpu_s": 0.501281, "rss_by_process_kib": [477256, 477256], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_pread41", "block": 11, "wall_s": 0.197924481, "cpu_s": 0.585256, "rss_by_process_kib": [22640, 22640, 22640, 22640], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "rattle", "block": 11, "wall_s": 0.086860739, "cpu_s": 0.193251, "rss_by_process_kib": [237668], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "direct_mmap41", "block": 11, "wall_s": 0.163054773, "cpu_s": 0.42896599999999996, "rss_by_process_kib": [242880, 242880, 242816, 242880], "major_faults": 0, "exact": 144}
+{"clip": "lucy", "lane": "ff42", "block": 11, "wall_s": 0.590303446, "cpu_s": 1.3185569999999998, "rss_by_process_kib": [138168], "major_faults": 0, "exact": 144}

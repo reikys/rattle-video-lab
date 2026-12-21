@@ -1,0 +1,204 @@
+// 4K LEFT I420 with genuine input strides; dual exact NV12 without luma remapping.
+// Held file and byte-layout validation belong to the Linux launcher/worker bridge.
+// Native Rattle O3 specialization; compiled without a formal correctness theorem.
+use core::simd::{u8x32, u8x16, u16x16, u32x8, ToBytes};
+
+#[inline(always)]
+fn paired_bytes(row: u8x32) -> u16x16 {
+    let pair = u16x16::from_le_bytes(row);
+    (pair & u16x16::splat(255)) + (pair >> u16x16::splat(8))
+}
+
+#[inline(always)]
+fn sixteen_boxes(src: &[u8], first: usize, second: usize) -> u16x16 {
+    let a = u8x32::from_slice(src.split_at(first).1);
+    let b = u8x32::from_slice(src.split_at(second).1);
+    (paired_bytes(a) + paired_bytes(b) + u16x16::splat(2)) >> u16x16::splat(2)
+}
+
+unsafe extern "C" {
+    fn rvl_h264_open() -> i32;
+    fn rvl_h264_next() -> i32;
+    fn rvl_h264_close();
+    fn rvl_h264_plane(i: u32) -> *const u8;
+    fn rvl_h264_stride(i: u32) -> usize;
+    fn rvl_h264_write(fd: u32, data: *const u8, length: usize) -> i32;
+}
+
+// Fixed full-domain luma code-value gamma 0.8, applied after each scale.
+
+
+const W: usize = 3840;
+const H: usize = 2160;
+const HI_Y: usize = 1920*1080;
+const LO_Y: usize = 960*540;
+const HI_FRAME: usize = HI_Y*3/2;
+const LO_FRAME: usize = LO_Y*3/2;
+const MAP_BYTES: usize = ((HI_FRAME + LO_FRAME + 4095)/4096)*4096;
+// 4 KiB Linux page granularity. Stage0 can materialize several copies of a
+// large local array, exceeding its fixed 8 MiB stack before main reads input.
+
+
+#[inline(always)]
+fn gamma_vector(samples: u16x16) -> u8x16 {
+    samples.cast::<u8>()
+}
+
+fn box4(src: &[u8], a: usize, b: usize, i: usize) -> u8 {
+    (((src[a+i] as u32)+(src[a+i+1] as u32)+
+      (src[b+i] as u32)+(src[b+i+1] as u32)+2)>>2) as u8
+}
+
+fn cascade_plane(src: &[u8], w: usize, h: usize, stride: usize, half: &mut [u8], quarter: &mut [u8]) -> bool {
+    let hw = w/2;
+    let qw = w/4;
+    let mut hi = 0usize;
+    let mut qi = 0usize;
+    let mut y = 0usize;
+    while y < h/4 {
+        if hi + 2*hw > half.len() || qi + qw > quarter.len() { return false; }
+        let a = 4*y*stride;
+        let b = a+stride;
+        let c = b+stride;
+        let d = c+stride;
+        let mut x = 0usize;
+        while x < qw {
+            let i = 4*x;
+            let top = sixteen_boxes(src, a+i, b+i);
+            let bottom = sixteen_boxes(src, c+i, d+i);
+            let bands = u32x8::from_le_bytes((top+bottom).to_le_bytes());
+            let small = (((bands & u32x8::splat(65535)) + (bands >> u32x8::splat(16)) +
+                          u32x8::splat(2)) >> u32x8::splat(2)).cast::<u16>().resize::<16>(0);
+            gamma_vector(top).copy_to_slice(half.split_at_mut(hi+2*x).1);
+            gamma_vector(bottom).copy_to_slice(half.split_at_mut(hi+hw+2*x).1);
+            gamma_vector(small).extract::<0,8>().copy_to_slice(quarter.split_at_mut(qi+x).1);
+            x += 8;
+        }
+        hi += 2*hw;
+        qi += qw;
+        y += 1;
+    }
+    hi == half.len() && qi == quarter.len()
+}
+
+// Explicit LEFT profile for both cascade stages; never runs on CENTER jobs.
+#[inline(always)]
+fn left_horizontal(src: &[u8], row: usize, x: usize, step: usize) -> u32 {
+    if x == 0 {
+        return (9362u32*(src[row] as u32)+7022u32*(src[row+step] as u32))>>7;
+    }
+    let i = row + 2*x*step;
+    16*((src[i-step] as u32)+4*(src[i] as u32)+3*(src[i+step] as u32))
+}
+
+#[inline(always)]
+fn left_sample(src: &[u8], a: usize, b: usize, x: usize, step: usize, tail: bool) -> u8 {
+    let fa = left_horizontal(src,a,x,step);
+    let fb = left_horizontal(src,b,x,step);
+    (if tail { (fa+fb+128)>>8 } else { ((fa>>5)+(fb>>5)+4)>>3 }) as u8
+}
+
+#[inline(always)]
+fn left16_weights(src: &[u8], row: usize, x: usize) -> u16x16 {
+    // x > 0 and x+16 < half-width guarantees both 32-byte loads
+    // stay on the active row, including their final unused odd byte.
+    let at = row + 2*x - 1;
+    let lc = u16x16::from_le_bytes(u8x32::from_slice(src.split_at(at).1));
+    let rr = u16x16::from_le_bytes(u8x32::from_slice(src.split_at(at+2).1));
+    let mask = u16x16::splat(255);
+    (lc & mask) + u16x16::splat(4)*(lc >> u16x16::splat(8)) +
+        u16x16::splat(3)*(rr & mask)
+}
+
+#[inline(always)]
+fn left16_blend(a: u16x16, b: u16x16, tail: bool) -> u16x16 {
+    if tail {
+        (a+b+u16x16::splat(8)) >> u16x16::splat(4)
+    } else {
+        ((a>>u16x16::splat(1))+(b>>u16x16::splat(1))+u16x16::splat(4)) >> u16x16::splat(3)
+    }
+}
+
+fn first_left_uv(u: &[u8], v: &[u8], ua: usize, ub: usize, va: usize, vb: usize, out: &mut [u8], tail: bool) {
+    let hw=out.len()/2;
+    out[0]=left_sample(u,ua,ub,0,1,tail);
+    out[1]=left_sample(v,va,vb,0,1,tail);
+    let mut x=1usize;
+    while x+16 < hw {
+        let a=left16_blend(left16_weights(u,ua,x),left16_weights(u,ub,x),tail);
+        let b=left16_blend(left16_weights(v,va,x),left16_weights(v,vb,x),tail);
+        (a|(b<<u16x16::splat(8))).to_le_bytes().copy_to_slice(out.split_at_mut(2*x).1);
+        x+=16;
+    }
+    while x < hw {
+        out[2*x]=left_sample(u,ua,ub,x,1,tail);
+        out[2*x+1]=left_sample(v,va,vb,x,1,tail);
+        x+=1;
+    }
+}
+
+fn cascade_uv(u: &[u8], v: &[u8], w: usize, h: usize, us: usize, vs: usize, half: &mut [u8], quarter: &mut [u8]) -> bool {
+    let hw=w/2;
+    let qw=w/4;
+    let mut hi=0usize;
+    let mut qi=0usize;
+    let mut y=0usize;
+    while y < h/4 {
+        if hi+2*w>half.len() || qi+hw>quarter.len() { return false; }
+        let ta=4*y*us;
+        let tb=4*y*vs;
+        let tail = y+1==h/4;
+        first_left_uv(u,v,ta,ta+us,tb,tb+vs,half.split_at_mut(hi).1.split_at_mut(w).0,false);
+        first_left_uv(u,v,ta+2*us,ta+3*us,tb+2*vs,tb+3*vs,half.split_at_mut(hi+w).1.split_at_mut(w).0,tail);
+        let mut x=0usize;
+        while x<qw {
+            quarter[qi+2*x]=left_sample(half,hi,hi+w,x,2,tail);
+            quarter[qi+2*x+1]=left_sample(half,hi+1,hi+w+1,x,2,tail);
+            x+=1;
+        }
+        hi+=2*w;
+        qi+=hw;
+        y+=1;
+    }
+    hi==half.len() && qi==quarter.len()
+}
+
+fn write_exact(fd: u32, data: &[u8]) -> bool {
+    (unsafe { rvl_h264_write(fd, data.as_ptr(), data.len()) }) == 0
+}
+fn main() -> u8 {
+    if (unsafe { rvl_h264_open() }) != 0 { unsafe { rvl_h264_close(); } return 2; }
+    let p = unsafe { core::operations::map_pages(MAP_BYTES) };
+    if p.is_null() { unsafe { rvl_h264_close(); } return 5; }
+    let memory = unsafe { core::slice::from_raw_parts_mut(p, MAP_BYTES) };
+    let result = filter(memory);
+    unsafe { core::operations::unmap_pages(p, MAP_BYTES); }
+    unsafe { rvl_h264_close(); }
+    result
+}
+fn filter(memory: &mut [u8]) -> u8 {
+    let (half, tail) = memory.split_at_mut(HI_FRAME);
+    let (quarter, _) = tail.split_at_mut(LO_FRAME);
+    loop {
+        let n = unsafe { rvl_h264_next() };
+        if n == 0 { return 0; }
+        if n != 1 { return 5; }
+        let ys = unsafe { rvl_h264_stride(0) };
+        let us = unsafe { rvl_h264_stride(1) };
+        let vs = unsafe { rvl_h264_stride(2) };
+        let yp = unsafe { rvl_h264_plane(0) };
+        let up = unsafe { rvl_h264_plane(1) };
+        let vp = unsafe { rvl_h264_plane(2) };
+        if yp.is_null() || up.is_null() || vp.is_null() { return 5; }
+        let y = unsafe { core::slice::from_raw_parts(yp, (H-1)*ys + W) };
+        let u = unsafe { core::slice::from_raw_parts(up, (H/2-1)*us + W/2) };
+        let v = unsafe { core::slice::from_raw_parts(vp, (H/2-1)*vs + W/2) };
+        {
+            let (hi_y, hi_uv) = half.split_at_mut(HI_Y);
+            let (lo_y, lo_uv) = quarter.split_at_mut(LO_Y);
+            if !cascade_plane(y, W, H, ys, hi_y, lo_y) { return 5; }
+            if !cascade_uv(u, v, W/2, H/2, us, vs, hi_uv, lo_uv) { return 5; }
+        }
+        if !write_exact(1, half) || !write_exact(4, quarter) { return 5; }
+    }
+}

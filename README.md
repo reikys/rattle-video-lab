@@ -1,5 +1,18 @@
 # Rattle Video Lab
 
+## Padded LEFT 4K to dual NV12: 1.54–2.06× vs FFmpeg 9.1
+
+Alpha.20 converts explicitly LEFT-sited padded I420 to 1080p and 540p
+NV12 without moving chroma to CENTER or applying gamma. The paired result
+uses the strongest tested FFmpeg 9.1 implementation on the same four
+logical CPUs; **51,840 timed output frames matched byte for byte**.
+On the unused Lucy launch-preparation footage, the paired speed was **1.55× [1.49, 1.80]**.
+This is Linux AVX2 raw preprocessing, not compressed decode or encoding.
+
+![LEFT raw file-to-file speed with paired 95% intervals](assets/alpha20-padded-left-vs-ffmpeg.svg)
+
+[Download for Linux](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.20) · [Quick start](RAW-PADDED-LEFT.md) · [Benchmarks and raw data](BENCHMARK-PADDED-ALPHA20.md) · [한국어](RAW-PADDED-LEFT.ko.md)
+
 ## Padded 4K to dual NV12 without luma remapping: 1.39–1.51× vs equally parallel libswscale
 
 Linux alpha.19 supports padding without requiring gamma. Read 4K CENTER
