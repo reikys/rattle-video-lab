@@ -34,3 +34,31 @@ int rvl_gop_times(const char *p,uint32_t num,uint32_t den,int64_t out[RVL_PLAN_T
     }
     memcpy(out,q,n*sizeof(*q));*count=n;return 0;
 }
+int rvl_gop_align_cfr24(int64_t *p,size_t n)
+{
+    if(!p||!n||n>RVL_PLAN_TARGETS)return -EINVAL;
+    int64_t rounded[RVL_PLAN_TARGETS];
+    for(size_t i=0;i<n;i++){
+        if(p[i]<0||p[i]>INT64_MAX-INT64_C(511))return -ERANGE;
+        rounded[i]=(p[i]+INT64_C(511))&~INT64_C(511);
+        if(i&&rounded[i]<=rounded[i-1])return -ERANGE;
+    }
+    memcpy(p,rounded,n*sizeof(*rounded));
+    return 0;
+}
+int rvl_gop_advance_cfr24_idr(int64_t *p,size_t n,const struct rvl_plan_anchor *a,size_t m)
+{
+    if(!p||!n||n>RVL_PLAN_TARGETS||!a||!m||m>RVL_PLAN_ANCHORS||a[0].pts!=0)return -EINVAL;
+    for(size_t k=1;k<m;k++)
+        if(a[k].pts<=a[k-1].pts || (a[k].pts&INT64_C(511)))return -EINVAL;
+    int64_t exact[RVL_PLAN_TARGETS];
+    memcpy(exact,p,n*sizeof(*exact));
+    int rc=rvl_gop_align_cfr24(exact,n);
+    if(rc<0)return rc;
+    size_t anchor=0;
+    for(size_t i=0;i<n;i++){
+        while(anchor+1<m&&a[anchor+1].pts<=exact[i])++anchor;
+        if(a[anchor].pts==exact[i])p[i]=exact[i];
+    }
+    return 0;
+}

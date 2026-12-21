@@ -1,6 +1,22 @@
 # Rattle Video Lab
 
-## Concurrent preview sessions
+## Concurrent 4K previews on alpha.15
+
+**1.38× the speed of optimized FFmpeg 9.1** with the same frame reuse (paired 95% interval **1.30–1.47×**). Two concurrent preview clients sharing four logical CPUs: **11.69 s vs 16.55 s**, with 51% less paired CPU time; exact 1080p pixels and source PTS. This is not a general transcoder.
+
+![Concurrent alpha.15 against equal-cache FFmpeg](assets/alpha15-session-vs-ffmpeg.svg)
+
+[Linux alpha.15](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.15) · [Archive quick start](SESSION-PREVIEW.md) · [Current benchmark and limitations](BENCHMARK-SESSION-ALPHA15.md) · [한국어](README.ko.md)
+
+## Alpha.15: faster keyframe-adjacent seeks
+
+With the same exact frame requests just before a confirmed keyframe, strict batch/session mode now starts at that keyframe instead of replaying the preceding GOP. The tested session requests were **11.92× and 4.52× faster than alpha.14** on two real 4K clips with byte-identical output. Non-IDR planning bounds and legacy routing are unchanged. This is a version comparison for a specific seek pattern, not an FFmpeg speedup claim.
+
+[Linux alpha.15](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.15) · [Keyframe evidence and limits](BENCHMARK-IDR-ALPHA15.md) · [한국어](README.ko.md)
+
+![Alpha.15 keyframe-adjacent seeks versus alpha.14](assets/idr-boundary-alpha15.svg)
+
+## Separate alpha.14 concurrent preview results
 
 **1.37× the speed of optimized FFmpeg 9.1** for two concurrent 4K H.264 preview sessions with the same frame reuse (95% paired interval **1.23–1.45×**). Median time was **11.13 s vs 15.18 s**, with 49% less paired CPU time. Both clients share four logical CPUs. All output pixels and source timestamps matched, including a new real-video holdout.
 

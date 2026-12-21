@@ -318,6 +318,16 @@ int rvl_pool_write(const char *index_bin,const char *core_bin,const char *times,
     int64_t lower[RVL_PLAN_TARGETS];
     rc=rvl_gop_times(times,idx.numerator,idx.denominator,lower,&n);
     if(rc<0)goto done;
+    int certified=want_cfr24&&idx.cfr24_shape&&idx.numerator==1&&idx.denominator==12288;
+    if(want_cfr24==RVL_CFR24_BATCH_STRICT){
+        if(!certified){rc=-ENOTSUP;goto done;}
+        /* ceil(ceil(t*12288)/512)*512 is the already required exact CFR24 PTS.
+         * Advance only when that exact PTS is itself an audited IDR, so it is not
+         * hidden behind a fractional caller timestamp in the preceding GOP.
+         * Strict batch/session has no standard semantic fallback. */
+        rc=rvl_gop_advance_cfr24_idr(lower,n,idx.anchors,idx.count);
+        if(rc<0)goto done;
+    }
     const uint64_t slop=1+(uint64_t)idx.denominator/(24*(uint64_t)idx.numerator);
     struct rvl_plan job;
     rc=rvl_plan_make(&job,lower,n,idx.anchors,idx.count,(uint64_t)file.st_size,slop);
@@ -334,9 +344,7 @@ int rvl_pool_write(const char *index_bin,const char *core_bin,const char *times,
 #endif
     /* Separate anonymous inodes for retryable CFR attempts. Even if a
      * killed grandchild is in the kernel, it cannot touch fallback files. */
-    int certified=want_cfr24&&idx.cfr24_shape&&idx.numerator==1&&idx.denominator==12288;
     if(want_cfr24)completed=certified?RVL_ROUTE_CFR24:RVL_ROUTE_INELIGIBLE;
-    if(want_cfr24==RVL_CFR24_BATCH_STRICT&&!certified){rc=-ENOTSUP;goto done;}
     if(certified){
         h0=temporary(stage);t0=temporary(stage);
         if(dual)l0=temporary(stage);
