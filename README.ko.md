@@ -1,5 +1,17 @@
 # Rattle Video Lab
 
+## 패딩이 있는 4K I420 → 1080p·540p NV12: 1.34~1.42배
+
+동일하게 네 작업으로 나눈 FFmpeg 9.1 libswscale 기준 대비, 파일을
+읽어 두 결과물을 저장하는 작업에서 중앙 배속 1.34~1.42배를 기록했습니다.
+별도 영상까지 포함한 80,640프레임의 출력 바이트가 모두 일치했습니다.
+Linux x86-64 AVX2의 4096/2048/2048 행 간격 원시 입력과 고정 감마
+0.8에 대한 결과이며 H.264 변환 속도가 아닙니다.
+
+![최적 기준 대비 네 작업 병렬 처리 속도 및 95% 구간.](assets/alpha18-padded-vs-ffmpeg.svg)
+
+[Linux 다운로드](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.18) · [빠른 시작](RAW-PADDED.ko.md) · [측정 조건 및 원자료](BENCHMARK-PADDED-ALPHA18.md)
+
 ## 4K 원시 영상 감마·두 해상도 동시 출력: FFmpeg 9.1 대비 1.44~1.46배
 
 4K CENTER I420 파일 하나에서 **1080p와 540p NV12**를 만들고, 각 해상도의
