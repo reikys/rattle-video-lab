@@ -1,0 +1,172 @@
+// 4K CENTER I420 with genuine input strides; dual exact NV12 with numeric gamma08.
+// Held file and byte-layout validation belong to the Linux launcher/worker bridge.
+// Native Rattle O3 specialization; compiled without a formal correctness theorem.
+use core::simd::prelude::{SimdPartialEq, SimdPartialOrd, Select};
+use core::simd::{u8x32, u8x16, u16x16, u32x8, ToBytes};
+
+#[inline(always)]
+fn paired_bytes(row: u8x32) -> u16x16 {
+    let pair = u16x16::from_le_bytes(row);
+    (pair & u16x16::splat(255)) + (pair >> u16x16::splat(8))
+}
+
+#[inline(always)]
+fn sixteen_boxes(src: &[u8], first: usize, second: usize) -> u16x16 {
+    let a = u8x32::from_slice(src.split_at(first).1);
+    let b = u8x32::from_slice(src.split_at(second).1);
+    (paired_bytes(a) + paired_bytes(b) + u16x16::splat(2)) >> u16x16::splat(2)
+}
+
+unsafe extern "C" {
+    fn rvl_h264_open() -> i32;
+    fn rvl_h264_next() -> i32;
+    fn rvl_h264_close();
+    fn rvl_h264_plane(i: u32) -> *const u8;
+    fn rvl_h264_stride(i: u32) -> usize;
+    fn rvl_h264_write(fd: u32, data: *const u8, length: usize) -> i32;
+}
+
+// Fixed full-domain luma code-value gamma 0.8, applied after each scale.
+
+
+const W: usize = 3840;
+const H: usize = 2160;
+const HI_Y: usize = 1920*1080;
+const LO_Y: usize = 960*540;
+const HI_FRAME: usize = HI_Y*3/2;
+const LO_FRAME: usize = LO_Y*3/2;
+const MAP_BYTES: usize = ((HI_FRAME + LO_FRAME + 4095)/4096)*4096;
+// 4 KiB Linux page granularity. Stage0 can materialize several copies of a
+// large local array, exceeding its fixed 8 MiB stack before main reads input.
+
+
+// Exact decomposition of the numeric gamma08 table; independently verified for all 256 codes.
+#[inline(always)]
+fn gamma_vector(samples: u16x16) -> u8x16 {
+    let lo = (samples & u16x16::splat(15)).cast::<u8>();
+    let hi = (samples >> u16x16::splat(4)).cast::<u8>();
+    let base = u8x16::from_array([0, 28, 48, 67, 84, 101, 117, 132, 147, 161, 176, 190, 203, 217, 230, 243]).swizzle_dyn(hi).cast::<u16>();
+    let slope = u8x16::from_array([0, 81, 75, 65, 65, 60, 57, 57, 58, 57, 55, 55, 52, 53, 50, 50]).swizzle_dyn(hi).cast::<u16>();
+    let bias = u8x16::from_array([0, 56, 62, 59, 61, 60, 42, 56, 26, 56, 9, 0, 56, 4, 40, 40]).swizzle_dyn(hi).cast::<u16>();
+    let shift = ((slope * lo.cast::<u16>() + bias) >> u16x16::splat(6)) + base;
+    let corrected = shift - samples.simd_eq(u16x16::splat(17)).select(u16x16::splat(1), u16x16::splat(0));
+    samples.simd_lt(u16x16::splat(16)).select(u8x16::from_array([0, 3, 5, 7, 9, 11, 13, 14, 16, 18, 19, 21, 22, 24, 25, 26]).swizzle_dyn(lo).cast::<u16>(), corrected).cast::<u8>()
+}
+
+fn box4(src: &[u8], a: usize, b: usize, i: usize) -> u8 {
+    (((src[a+i] as u32)+(src[a+i+1] as u32)+
+      (src[b+i] as u32)+(src[b+i+1] as u32)+2)>>2) as u8
+}
+
+fn cascade_plane(src: &[u8], w: usize, h: usize, stride: usize, half: &mut [u8], quarter: &mut [u8]) -> bool {
+    let hw = w/2;
+    let qw = w/4;
+    let mut hi = 0usize;
+    let mut qi = 0usize;
+    let mut y = 0usize;
+    while y < h/4 {
+        if hi + 2*hw > half.len() || qi + qw > quarter.len() { return false; }
+        let a = 4*y*stride;
+        let b = a+stride;
+        let c = b+stride;
+        let d = c+stride;
+        let mut x = 0usize;
+        while x < qw {
+            let i = 4*x;
+            let top = sixteen_boxes(src, a+i, b+i);
+            let bottom = sixteen_boxes(src, c+i, d+i);
+            let bands = u32x8::from_le_bytes((top+bottom).to_le_bytes());
+            let small = (((bands & u32x8::splat(65535)) + (bands >> u32x8::splat(16)) +
+                          u32x8::splat(2)) >> u32x8::splat(2)).cast::<u16>().resize::<16>(0);
+            gamma_vector(top).copy_to_slice(half.split_at_mut(hi+2*x).1);
+            gamma_vector(bottom).copy_to_slice(half.split_at_mut(hi+hw+2*x).1);
+            gamma_vector(small).extract::<0,8>().copy_to_slice(quarter.split_at_mut(qi+x).1);
+            x += 8;
+        }
+        hi += 2*hw;
+        qi += qw;
+        y += 1;
+    }
+    hi == half.len() && qi == quarter.len()
+}
+
+fn cascade_uv(u: &[u8], v: &[u8], w: usize, h: usize, us: usize, vs: usize, half: &mut [u8], quarter: &mut [u8]) -> bool {
+    let hw = w/2;
+    let qw = w/4;
+    let mut hi = 0usize;
+    let mut qi = 0usize;
+    let mut y = 0usize;
+    while y < h/4 {
+        if hi + 2*w > half.len() || qi + hw > quarter.len() { return false; }
+        
+        let mut x = 0usize;
+        while x < qw {
+            let i = 4*x;
+            let mut lane = 0usize;
+            while lane < 2 {
+                let src = if lane == 0 { u } else { v };
+                let stride = if lane == 0 { us } else { vs };
+                let a = 4*y*stride;
+                let b = a+stride;
+                let c = b+stride;
+                let d = c+stride;
+                let p0 = box4(src, a, b, i);
+                let p1 = box4(src, a, b, i+2);
+                let p2 = box4(src, c, d, i);
+                let p3 = box4(src, c, d, i+2);
+                half[hi+4*x+lane] = p0;
+                half[hi+4*x+lane+2] = p1;
+                half[hi+w+4*x+lane] = p2;
+                half[hi+w+4*x+lane+2] = p3;
+                let sum = (p0 as u32)+(p1 as u32)+(p2 as u32)+(p3 as u32);
+                quarter[qi+2*x+lane] = ((sum+2)>>2) as u8;
+                lane += 1;
+            }
+            x += 1;
+        }
+        hi += 2*w;
+        qi += hw;
+        y += 1;
+    }
+    hi == half.len() && qi == quarter.len()
+}
+
+fn write_exact(fd: u32, data: &[u8]) -> bool {
+    (unsafe { rvl_h264_write(fd, data.as_ptr(), data.len()) }) == 0
+}
+fn main() -> u8 {
+    if (unsafe { rvl_h264_open() }) != 0 { unsafe { rvl_h264_close(); } return 2; }
+    let p = unsafe { core::operations::map_pages(MAP_BYTES) };
+    if p.is_null() { unsafe { rvl_h264_close(); } return 5; }
+    let memory = unsafe { core::slice::from_raw_parts_mut(p, MAP_BYTES) };
+    let result = filter(memory);
+    unsafe { core::operations::unmap_pages(p, MAP_BYTES); }
+    unsafe { rvl_h264_close(); }
+    result
+}
+fn filter(memory: &mut [u8]) -> u8 {
+    let (half, tail) = memory.split_at_mut(HI_FRAME);
+    let (quarter, _) = tail.split_at_mut(LO_FRAME);
+    loop {
+        let n = unsafe { rvl_h264_next() };
+        if n == 0 { return 0; }
+        if n != 1 { return 5; }
+        let ys = unsafe { rvl_h264_stride(0) };
+        let us = unsafe { rvl_h264_stride(1) };
+        let vs = unsafe { rvl_h264_stride(2) };
+        let yp = unsafe { rvl_h264_plane(0) };
+        let up = unsafe { rvl_h264_plane(1) };
+        let vp = unsafe { rvl_h264_plane(2) };
+        if yp.is_null() || up.is_null() || vp.is_null() { return 5; }
+        let y = unsafe { core::slice::from_raw_parts(yp, (H-1)*ys + W) };
+        let u = unsafe { core::slice::from_raw_parts(up, (H/2-1)*us + W/2) };
+        let v = unsafe { core::slice::from_raw_parts(vp, (H/2-1)*vs + W/2) };
+        {
+            let (hi_y, hi_uv) = half.split_at_mut(HI_Y);
+            let (lo_y, lo_uv) = quarter.split_at_mut(LO_Y);
+            if !cascade_plane(y, W, H, ys, hi_y, lo_y) { return 5; }
+            if !cascade_uv(u, v, W/2, H/2, us, vs, hi_uv, lo_uv) { return 5; }
+        }
+        if !write_exact(1, half) || !write_exact(4, quarter) { return 5; }
+    }
+}

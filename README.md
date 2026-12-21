@@ -1,5 +1,17 @@
 # Rattle Video Lab
 
+## Padded 4K I420 to dual NV12: 1.34–1.42× vs equally parallel FFmpeg 9.1 libswscale
+
+The Linux alpha.18 release accepts explicit 4096/2048/2048-byte Y/U/V row
+strides and writes 1080p and 540p NV12 with fixed gamma-0.8 luma. Across
+five real-derived clips, including a separately measured new scene, all
+80,640 timed output frames were byte-identical. This is padded raw
+preprocessing, not H.264 transcoding.
+
+![Paired file-to-file speed versus the fastest tested reference, with 95% intervals.](assets/alpha18-padded-vs-ffmpeg.svg)
+
+[Download for Linux](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.18) · [Quick start](RAW-PADDED.md) · [Benchmarks and data](BENCHMARK-PADDED-ALPHA18.md) · [한국어](RAW-PADDED.ko.md)
+
 ## 4K gamma + dual NV12 previews: 1.44–1.46× vs tuned FFmpeg 9.1
 
 Read one **4K packed CENTER I420** file and write **1080p and 540p NV12**

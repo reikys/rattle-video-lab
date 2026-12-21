@@ -1,0 +1,103 @@
+{
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "logical_cpus": 4,
+  "launcher": "ce0cdf66e9a787480fcd89c832bdf96e465fae7ef24c4024507e2f57d3e2d960",
+  "worker": "bee6e393698be0a382b42e4d70b80cc1a53d1b470fbe7bd66ada6a4ba4a86124",
+  "archive_sha256": "416c034229c16b7a57550345e3c5c14306d0ea357b7d3f1efa36f474c256a7ef",
+  "expected_comparator_hashes": {
+    "direct_pread": "ce831ac23880d804087350fe33ddb85698a6809d7afa699bd5eadcf3c7c754e8",
+    "direct_mmap": "e181e21464674656fcdb61a2e02b31556ed46d2499383f51b50c479d440f69d0"
+  },
+  "inputs": {
+    "cloud": {
+      "frames": 120,
+      "bytes": 1592524800,
+      "source": "066d51f3e7551886517e325fcd4d7ecc0ca9e0aa63eac25e7f959913875d5586",
+      "packed_reference": "32a5ec37126684dec26254efe1c488ef9be3132160cbfbee43e520697e9d4439",
+      "padded": "555441cff7791c054ffc031f4bdc538152eb19421103fb2920e29412f91e3c01",
+      "strides": [
+        4096,
+        2048,
+        2048
+      ],
+      "expected_outputs": [
+        "7798397311afe580cbcfb2719f46c897d55084512ebf83ddf960e3eb4521760c",
+        "8d40df0bd6997a317fe88105d2cb98c1c9cb26b2d5ac1b8e5e563efdd62aeb50"
+      ],
+      "provenance": "https://commons.wikimedia.org/wiki/File:Cloud_timelapse.webm",
+      "input_rate": "24"
+    },
+    "rhine": {
+      "frames": 120,
+      "bytes": 1592524800,
+      "source": "d29488de27234fd7634969ec0760f42350051363affda7504fbcdae10b3085b2",
+      "packed_reference": "b5234d7569024563556f01cecd238ac159fcd537d78e830b7761fc0266bad577",
+      "padded": "ee683b564f28a8134d99d649971013f163116569f70ff1b367c4f233480550c6",
+      "strides": [
+        4096,
+        2048,
+        2048
+      ],
+      "expected_outputs": [
+        "4ba55ef7fee8f523a353c94f361f5f3cdade5b0dd01895e7819a180318eff486",
+        "c183d49625143c44147b99db46bb9347a9f8bb5cbeca178e6170e6155497eb32"
+      ],
+      "provenance": "https://commons.wikimedia.org/wiki/File:Rhine-aerial_140426.webm",
+      "input_rate": "24"
+    },
+    "florian": {
+      "frames": 120,
+      "bytes": 1592524800,
+      "source": "81ce6c1fe1b47ad06de7a53771760f5029fd34a01f04e4a27fa79a71391f9711",
+      "packed_reference": "46221e4427921ab74a9d261cf625e7b29eb33ab5e82aafded9a29eb003aa0243",
+      "padded": "dff797daea50d3fbcb590cb129c4336dfedcd8e169360e3e376b5718180ccbd7",
+      "strides": [
+        4096,
+        2048,
+        2048
+      ],
+      "expected_outputs": [
+        "82f39ba120e0894212e8e658df3a766debe42c671ec8e8748c0c3aaf2bbbd896",
+        "4f5cd434173e373dcc9d6d063e32b099d9998edf75c43cf8a6a9aa32bde5d164"
+      ],
+      "provenance": "https://commons.wikimedia.org/wiki/File:2160p_Demo_-_3840x2160_pixel_4k_Video_-_a_timelapse_project_by_Florian_Friedrich.webm",
+      "input_rate": "24"
+    },
+    "aurora": {
+      "frames": 120,
+      "bytes": 1592524800,
+      "source": "fa080ede4119cae342dae5c041e43fc78c7b9f2d4dcc5adeafc264949049d0de",
+      "packed_reference": "c14f7ddc8bf62f5104ab27cad11656ab8c6b841ca9fc1fc549f9e1485d3cd169",
+      "padded": "8a41ccd886b4719f6e46bf2d93608c5156d7c3e5e9de67b0f2e8731181488711",
+      "strides": [
+        4096,
+        2048,
+        2048
+      ],
+      "expected_outputs": [
+        "8c03ed9adcbd06dc6868b1de58da8ce01e6a669f296c96ff610442075eb10351",
+        "ff296babd964446eeca179111f3718a784fd0f5d38e4bfd0f8b8f570ca6a2e9c"
+      ],
+      "provenance": "https://science.nasa.gov/svs/aurora-australis-as-seen-from-iss/",
+      "input_rate": "25"
+    },
+    "issview": {
+      "frames": 120,
+      "bytes": 1592524800,
+      "source": "2a1a22185d14ca07176e6c2d071874ab5a091d4687ebd502316161136f560362",
+      "packed_reference": "d471e7141b2dcb4281ad8a8bb122e2d80f491c2b4268d9e0d1abb259c70cc223",
+      "padded": "2d756152725f31644d60713920000ae8a4932ca49dfb160ff07c7cd8fdfc9684",
+      "strides": [
+        4096,
+        2048,
+        2048
+      ],
+      "expected_outputs": [
+        "a4843bd4fa7d444cac998d3f16a94dacc89055d520429fd5e9f206493fbb5bd3",
+        "90e824d52039d75753e05cf6db406813aaa6c766346382bfa571f2e505720962"
+      ],
+      "provenance": "https://science.nasa.gov/svs/4k-video-from-the-iss-april-2016/",
+      "input_rate": "24000/1001"
+    }
+  }
+}
