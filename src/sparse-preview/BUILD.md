@@ -103,3 +103,11 @@ or `standard_retried`. Do not attribute a speedup to an ineligible or retried jo
 Retries use separate attempt files and the original deadline. Standard output(s),
 PTS checking, and no-clobber semantics are unchanged. No CFR behavior is enabled
 by the default or by explicit `--decode-mode standard`.
+
+## Foreground preview sessions
+
+The alpha.14 launcher adds the opt-in stdin-driven bounded session. Build with the same command above and run the additional fixed-slot cache tests:
+
+    bash ../../tools/sparse-preview/session-tests/run-unit.sh
+
+This does not rebuild or change the native Rattle core or the indexed scanner. See the repository's SESSION-PREVIEW.md for inputs, Linux requirements, result files, and retry semantics. In addition to the existing kernel prerequisites, sessions require Linux openat2 (no symlinks), anonymous O_TMPFILE on the private destination filesystem, and a stable trusted installation, including companion executables and libraries. The Windows and macOS paths are not verified.

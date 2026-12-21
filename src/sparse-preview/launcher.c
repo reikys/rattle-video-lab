@@ -205,17 +205,20 @@ static int pts_manifest(int trace,int out,int count)
     return good?0:-1;
 }
 #include "batch-cli.h"
+#include "session-cli.h"
 int main(int argc,char **argv)
 {
     if(argc>=2&&!strcmp(argv[1],"batch"))return rvl_batch_main(argc-1,argv+1);
+    if(argc>=2&&!strcmp(argv[1],"session"))return rvl_session_main(argc-1,argv+1);
     if(argc==2&&!strcmp(argv[1],"--help")){
         puts("rvl-preview --input FILE --times NUM/DEN[,NUM/DEN] --output-dir NEW_DIRECTORY [--chroma center|left] [--outputs 1080|dual] [--parallel 4] [--decode-mode standard|cfr24]");
+        puts("See rvl-preview batch --help or rvl-preview session --help for exact multi-request modes.");
         puts("cfr24 is opt-in and requires --parallel 4; otherwise supported, ineligible inputs use standard decode.");
         puts("Linux AVX2 preview for progressive 4K H.264 MP4; CENTER is default, LEFT requires --chroma left and explicit BT.709 limited range. No chroma conversion.");
         return 0;
     }
     if(argc==2&&!strcmp(argv[1],"--version")){
-        puts("rvl-preview 0.1.0-alpha.13 (Linux indexed preview CLI)");
+        puts("rvl-preview 0.1.0-alpha.14 (Linux indexed preview CLI)");
         return 0;
     }
     const char *source=NULL,*times=NULL,*dest=NULL,*chroma=NULL,*outputs=NULL,*parallel=NULL,*decode_mode=NULL;
