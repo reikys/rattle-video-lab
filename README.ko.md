@@ -1,5 +1,15 @@
 # Rattle Video Lab
 
+## 같은 4K 영상에서 미리보기 요청 일괄 처리
+
+London과 Rhine Falls 실사 영상에서 겹치는 1080p 미리보기 요청 두 건을 처리할 때, alpha.13은 같은 일괄 최적화를 적용한 FFmpeg 9.1 대비 각각 **1.63배**, **1.78배**였습니다(짝비교 95% 구간 각각 1.52–1.73배, 1.69–1.89배). 픽셀과 PTS는 모든 실행에서 일치했습니다. Linux x86-64 AVX2와 지정된 CFR24 H.264 입력을 지원하며, 범용 인코딩 비교가 아닙니다.
+
+![alpha.13 일괄 미리보기의 FFmpeg 대비 짝비교 배속](assets/alpha13-batch-vs-ffmpeg.svg)
+
+[Linux alpha.13](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.13) · [실행 예시·원자료·제약](BENCHMARK-BATCH-ALPHA13.md) · [English](README.md)
+
+## 별도 alpha.12 단일 미리보기 결과
+
 **4K H.264 영상의 32개 시점을 1080p와 540p로 뽑는 전체 작업에서 최적화 FFmpeg 9.1 대비 1.76~1.85배.** alpha.12 배포용 바이너리로 동일한 논리 CPU 4개에서 두 NASA 영상의 픽셀과 PTS가 모두 일치했습니다. 두 영상의 중앙 실행시간은 각각 **9.36초 대 15.93초**, **14.24초 대 24.50초**였습니다. 배속은 실행별 짝비교 중앙값입니다.
 
 ![실사 두 건에서 4K 미리보기 전체 실행시간과 FFmpeg 대비 짝비교 배속](assets/cfr24-vs-ffmpeg.svg)
@@ -61,6 +71,7 @@ Linux x86-64-v3(AVX2), glibc 2.34+, 마운트된 `/proc`이 필요합니다.
 영상 디코딩·인코딩, 컨테이너·오디오 처리, 네이티브 macOS·Windows는
 지원하지 않습니다. 위 배속은 FFmpeg 전체 파이프라인 비교가 아닙니다.
 별도의 [H.264 미리보기](SPARSE-PREVIEW.md)는 Linux AVX2와 glibc 2.35 이상이 필요합니다.
+
 
 
 

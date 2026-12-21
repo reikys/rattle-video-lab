@@ -1,0 +1,13 @@
+{
+  "scope": "same independent deliverables and same union-plus-scatter for all FFmpeg controls",
+  "screen_medians": {
+    "group22": 14.69208732,
+    "group41": 14.397007411,
+    "stream31": 13.500665181,
+    "stream42": 16.715433784
+  },
+  "selected": [
+    "stream31",
+    "group41"
+  ]
+}

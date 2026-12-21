@@ -336,6 +336,7 @@ int rvl_pool_write(const char *index_bin,const char *core_bin,const char *times,
      * killed grandchild is in the kernel, it cannot touch fallback files. */
     int certified=want_cfr24&&idx.cfr24_shape&&idx.numerator==1&&idx.denominator==12288;
     if(want_cfr24)completed=certified?RVL_ROUTE_CFR24:RVL_ROUTE_INELIGIBLE;
+    if(want_cfr24==RVL_CFR24_BATCH_STRICT&&!certified){rc=-ENOTSUP;goto done;}
     if(certified){
         h0=temporary(stage);t0=temporary(stage);
         if(dual)l0=temporary(stage);
@@ -365,6 +366,7 @@ again:
         if(rc<0)goto done;
     }
     rc=rvl_run_bounded_jobs_until(job.count,4,worker,&p,cancelled,deadline);
+    if(rc==-ENODATA&&certified&&want_cfr24==RVL_CFR24_BATCH_STRICT){rc=-ENOTSUP;goto done;}
     if(rc==-ENODATA&&certified&&!(cancelled&&*cancelled)){
         if(!input_version_matches(input,&file)){rc=-ESTALE;goto done;}
         close_attempt_traces(&p);

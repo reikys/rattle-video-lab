@@ -1,5 +1,25 @@
 # Rattle Video Lab
 
+## Batch overlapping 4K preview requests
+
+**1.63–1.78× the speed of optimized FFmpeg 9.1 for two overlapping 4K preview jobs.** Across separate London and Rhine Falls inputs, the paired 95% intervals were 1.52–1.73× and 1.69–1.89×. Alpha.13 publishes separate 1080p I420 output and PTS for each job. The FFmpeg baseline used the same deduplicated 12 times and generated the same two confirmed output sets. This is a scoped Linux x86-64 AVX2 preview tool, not a general-purpose transcoder.
+
+![Paired speedups for alpha.13 batch previews](assets/alpha13-batch-vs-ffmpeg.svg)
+
+[Linux alpha.13](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.13) · [Exact command, measurements and limits](BENCHMARK-BATCH-ALPHA13.md) · [한국어](README.ko.md)
+
+**Ask your agent:** “Make two 1080p preview sets from the same 4K clip. Reuse overlapping timestamps and return both PTS manifests.”
+
+```sh
+printf 'first\t0/1,1/8,1/4\nsecond\t1/8,1/4,1/2\n' > requests.tsv
+./bin/rvl-preview batch --input sample-left/clip.mp4 --manifest requests.tsv \
+  --chroma left --output-dir batch-demo
+```
+
+The included sample returns `{"ok":true,"jobs":2,"unique_frames":4,"decode_route":"cfr24"}` and three exact frames per job. Ineligible input is rejected without running a standard fallback. Use `./bin/rvl-preview batch --help` for constraints.
+
+## Separate alpha.12 single-preview results
+
 **1.76–1.85× the speed of optimized FFmpeg 9.1 for selected 4K H.264 previews.** Alpha.12 reads a local MP4 and writes the same 1080p and 540p I420 frames and timestamps. On two 60-second NASA clips, each with 32 requests and four AMD EPYC 7763 logical CPUs, the median wall times were **9.36 vs 15.93 s** and **14.24 vs 24.50 s**. The speedup is the paired median, not the quotient of those separate medians.
 
 ![Two real 4K H.264 preview tests: Rattle 9.36 s vs FFmpeg 15.93 s on ISS, and 14.24 s vs 24.50 s on SDO. Paired 1.85× and 1.76×.](assets/cfr24-vs-ffmpeg.svg)
@@ -168,6 +188,7 @@ without application proof checking. It does not accept compressed media or
 containers, process audio or timestamps, or ship native macOS/Windows
 binaries. The separate [H.264 sparse-preview package](SPARSE-PREVIEW.md)
 requires Linux AVX2 and glibc 2.35 or later. [Release notes](RELEASE-NOTES.md).
+
 
 
 
