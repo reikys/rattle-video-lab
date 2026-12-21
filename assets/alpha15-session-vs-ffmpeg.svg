@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="445" viewBox="0 0 720 445" role="img" aria-labelledby="ttl desc" font-family="Arial, Helvetica, Liberation Sans, sans-serif" style="font-variant-numeric:tabular-nums">
+<title id="ttl">Concurrent previews: 1.38× matched FFmpeg</title><desc id="desc">Final alpha.15. Two 4K H.264 sources, four shared logical CPUs. Paired speedups with 95% intervals, 12 blocks. FFmpeg and native Rattle used equivalent frame reuse. Exact frames and timestamps.</desc>
+<rect width="720" height="445" fill="#FFFFFF"/>
+<text x="39" y="53" font-size="36" font-weight="700" fill="#171717" text-anchor="start">1.38× speedup on concurrent previews</text>
+<text x="40" y="89" font-size="25" font-weight="400" fill="#5E6462" text-anchor="start">Two 4K H.264 sources · four shared CPUs</text>
+<text x="40" y="121" font-size="25" font-weight="400" fill="#5E6462" text-anchor="start">FFmpeg got the same frame reuse</text>
+<text x="40" y="172" font-size="25" font-weight="700" fill="#171717" text-anchor="start">FFmpeg 9.1 · stream42</text>
+<text x="682" y="172" font-size="25" font-weight="700" fill="#1F6F5F" text-anchor="end">1.38×  [1.30–1.47]</text>
+<line x1="84.81" y1="182" x2="84.81" y2="202" stroke="#A7AEAA" stroke-width="1.7"/>
+<line x1="371.36" y1="192" x2="525.12" y2="192" stroke="#1F6F5F" stroke-width="4"/>
+<line x1="371.36" y1="186" x2="371.36" y2="198" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="525.12" y1="186" x2="525.12" y2="198" stroke="#1F6F5F" stroke-width="2"/>
+<circle cx="441.96" cy="192" r="7" fill="#1F6F5F"/>
+<text x="40" y="244" font-size="25" font-weight="400" fill="#171717" text-anchor="start">FFmpeg 9.1 · stream31</text>
+<text x="682" y="244" font-size="25" font-weight="400" fill="#67726F" text-anchor="end">1.44×  [1.35–1.48]</text>
+<line x1="84.81" y1="254" x2="84.81" y2="274" stroke="#A7AEAA" stroke-width="1.7"/>
+<line x1="412.79" y1="264" x2="542.52" y2="264" stroke="#67726F" stroke-width="3"/>
+<line x1="412.79" y1="258" x2="412.79" y2="270" stroke="#67726F" stroke-width="2"/>
+<line x1="542.52" y1="258" x2="542.52" y2="270" stroke="#67726F" stroke-width="2"/>
+<circle cx="497.17" cy="264" r="6" fill="#67726F"/>
+<text x="40" y="316" font-size="25" font-weight="400" fill="#171717" text-anchor="start">Rattle alpha.13 · no cache</text>
+<text x="682" y="316" font-size="25" font-weight="400" fill="#67726F" text-anchor="end">1.26×  [1.19–1.38]</text>
+<line x1="84.81" y1="326" x2="84.81" y2="346" stroke="#A7AEAA" stroke-width="1.7"/>
+<line x1="266.79" y1="336" x2="443.76" y2="336" stroke="#67726F" stroke-width="3"/>
+<line x1="266.79" y1="330" x2="266.79" y2="342" stroke="#67726F" stroke-width="2"/>
+<line x1="443.76" y1="330" x2="443.76" y2="342" stroke="#67726F" stroke-width="2"/>
+<circle cx="327.42" cy="336" r="6" fill="#67726F"/>
+<line x1="47" y1="367" x2="652" y2="367" stroke="#C5CCC9" stroke-width="1.5"/>
+<line x1="84.81" y1="367" x2="84.81" y2="375" stroke="#A7AEAA" stroke-width="1.5"/>
+<text x="84.81" y="401" font-size="24" font-weight="400" fill="#5E6462" text-anchor="middle">1.0×</text>
+<line x1="273.87" y1="367" x2="273.87" y2="375" stroke="#A7AEAA" stroke-width="1.5"/>
+<text x="273.87" y="401" font-size="24" font-weight="400" fill="#5E6462" text-anchor="middle">1.2×</text>
+<line x1="462.94" y1="367" x2="462.94" y2="375" stroke="#A7AEAA" stroke-width="1.5"/>
+<text x="462.94" y="401" font-size="24" font-weight="400" fill="#5E6462" text-anchor="middle">1.4×</text>
+<line x1="652.0" y1="367" x2="652.0" y2="375" stroke="#A7AEAA" stroke-width="1.5"/>
+<text x="652.0" y="401" font-size="24" font-weight="400" fill="#5E6462" text-anchor="middle">1.6×</text>
+<text x="40" y="432" font-size="24" font-weight="400" fill="#5E6462" text-anchor="start">Paired median · 95% interval · 12 matched blocks</text>
+</svg>

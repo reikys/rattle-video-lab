@@ -1,0 +1,267 @@
+{
+  "freeze": {
+    "orders": {
+      "london-holdout": {
+        "boundary": [
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "public",
+            "candidate"
+          ]
+        ],
+        "ordinary": [
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "candidate",
+            "public"
+          ]
+        ]
+      },
+      "foster-holdout": {
+        "boundary": [
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "public",
+            "candidate"
+          ]
+        ],
+        "ordinary": [
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "public",
+            "candidate"
+          ],
+          [
+            "candidate",
+            "public"
+          ],
+          [
+            "candidate",
+            "public"
+          ]
+        ]
+      }
+    },
+    "public": "568985bf169267fd2d04407357dd36ad9bbfddcadc263a535297917ec22a7946",
+    "candidate": "be9476a1215ebca2dc964b3674edb805c99fe4dc9aa57bac55b129c04f694d7f",
+    "protocol": "Private before-IDR regression fix comparison. Same requested rational strings in both executables, 12 AB/BA per independent clip after warmups. Secondary ordinary targets [0,3,6,9] exact check ten pairs. Output oracle independently decoded. Not a general or optimized FFmpeg speed claim."
+  },
+  "summary": {
+    "london-holdout/boundary": {
+      "pairs": 12,
+      "exact": true,
+      "speedup": 11.92085620869934,
+      "ci95": [
+        11.107450679160717,
+        12.951520951583806
+      ],
+      "median_wall_s": {
+        "public": 5.054571429499999,
+        "candidate": 0.4302879975
+      },
+      "median_cpu_s": {
+        "public": 9.815,
+        "candidate": 0.765
+      }
+    },
+    "london-holdout/ordinary": {
+      "pairs": 10,
+      "exact": true,
+      "speedup": 0.9685141387814455,
+      "ci95": [
+        0.8803191743452333,
+        1.0311107334137501
+      ],
+      "median_wall_s": {
+        "public": 2.7272871690000002,
+        "candidate": 2.8467675354999997
+      },
+      "median_cpu_s": {
+        "public": 5.404999999999999,
+        "candidate": 5.465
+      }
+    },
+    "foster-holdout/boundary": {
+      "pairs": 12,
+      "exact": true,
+      "speedup": 4.524758905999695,
+      "ci95": [
+        3.9750048760398884,
+        5.0055419516983655
+      ],
+      "median_wall_s": {
+        "public": 3.7079675915,
+        "candidate": 0.845265881
+      },
+      "median_cpu_s": {
+        "public": 8.879999999999999,
+        "candidate": 1.75
+      }
+    },
+    "foster-holdout/ordinary": {
+      "pairs": 10,
+      "exact": true,
+      "speedup": 1.0651038299618838,
+      "ci95": [
+        0.8723095574562002,
+        1.220846855126349
+      ],
+      "median_wall_s": {
+        "public": 2.9090985744999998,
+        "candidate": 2.7548227275
+      },
+      "median_cpu_s": {
+        "public": 7.365,
+        "candidate": 7.27
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="368" viewBox="0 0 720 368" role="img" aria-labelledby="ttl desc" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<title id="ttl">Faster keyframe-adjacent previews</title><desc id="desc">Version 0.1.0-alpha.15 versus alpha.14, two real clips, runtime paired medians and 95 percent bootstrap intervals. Optimized strict IDR-specific path; not a speedup against FFmpeg.</desc>
+<rect width="720" height="368" fill="#FFFFFF"/>
+<text x="42" y="52" font-size="37" font-weight="700" fill="#171717" text-anchor="start">Faster keyframe-adjacent previews</text>
+<text x="42" y="91" font-size="25" font-weight="400" fill="#5E6462" text-anchor="start">Alpha.15 vs alpha.14 · same frames and timestamps</text>
+<text x="42" y="123" font-size="25" font-weight="400" fill="#5E6462" text-anchor="start">Three 1080p previews per clip</text>
+<text x="42" y="176" font-size="28" font-weight="700" fill="#171717" text-anchor="start">London Timelapse</text>
+<text x="680" y="176" font-size="25" font-weight="700" fill="#1F6F5F" text-anchor="end">11.92× [11.11–12.95]</text>
+<line x1="546.9849471834309" y1="198" x2="638.7528536536194" y2="198" stroke="#1F6F5F" stroke-width="4"/>
+<line x1="546.9849471834309" y1="191" x2="546.9849471834309" y2="205" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="638.7528536536194" y1="191" x2="638.7528536536194" y2="205" stroke="#1F6F5F" stroke-width="2"/>
+<circle cx="587.4630806218885" cy="198" r="7" fill="#1F6F5F"/>
+<text x="42" y="249" font-size="28" font-weight="700" fill="#171717" text-anchor="start">Foster City Lagoon</text>
+<text x="680" y="249" font-size="25" font-weight="700" fill="#1F6F5F" text-anchor="end">4.52× [3.98–5.01]</text>
+<line x1="192.04748674466217" y1="271" x2="243.33090657270606" y2="271" stroke="#1F6F5F" stroke-width="4"/>
+<line x1="192.04748674466217" y1="264" x2="192.04748674466217" y2="278" stroke="#1F6F5F" stroke-width="2"/>
+<line x1="243.33090657270606" y1="264" x2="243.33090657270606" y2="278" stroke="#1F6F5F" stroke-width="2"/>
+<circle cx="219.4053250859691" cy="271" r="7" fill="#1F6F5F"/>
+<line x1="44" y1="296" x2="676" y2="296" stroke="#C8D0CB" stroke-width="1.5"/>
+<line x1="44.0" y1="296" x2="44.0" y2="305" stroke="#C8D0CB" stroke-width="1.5"/>
+<text x="44.0" y="329" font-size="24" font-weight="400" fill="#5E6462" text-anchor="middle">1×</text>
+<line x1="193.29133858267718" y1="296" x2="193.29133858267718" y2="305" stroke="#C8D0CB" stroke-width="1.5"/>
+<text x="193.29133858267718" y="329" font-size="24" font-weight="400" fill="#5E6462" text-anchor="middle">4×</text>
+<line x1="342.58267716535437" y1="296" x2="342.58267716535437" y2="305" stroke="#C8D0CB" stroke-width="1.5"/>
+<text x="342.58267716535437" y="329" font-size="24" font-weight="400" fill="#5E6462" text-anchor="middle">7×</text>
+<line x1="491.8740157480315" y1="296" x2="491.8740157480315" y2="305" stroke="#C8D0CB" stroke-width="1.5"/>
+<text x="491.8740157480315" y="329" font-size="24" font-weight="400" fill="#5E6462" text-anchor="middle">10×</text>
+<line x1="641.1653543307087" y1="296" x2="641.1653543307087" y2="305" stroke="#C8D0CB" stroke-width="1.5"/>
+<text x="641.1653543307087" y="329" font-size="24" font-weight="400" fill="#5E6462" text-anchor="middle">13×</text>
+<text x="42" y="357" font-size="24" font-weight="400" fill="#5E6462" text-anchor="start">Paired median · 95% interval · 12 pairs per clip</text>
+</svg>

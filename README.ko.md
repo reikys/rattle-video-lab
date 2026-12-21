@@ -1,6 +1,22 @@
 # Rattle Video Lab
 
-## 동시 미리보기 세션
+## alpha.15 동시 4K 미리보기
+
+**동일한 재사용을 적용한 최적화 FFmpeg 9.1 대비 1.38배** (짝비교 95% 구간 **1.30–1.47배**). 두 영상의 동시 처리에서 논리 CPU 네 개를 공유했을 때, 전체 소요시간 중앙값은 **16.55초 → 11.69초**, 짝비교 CPU 시간은 51% 감소했습니다. 정확한 1080p 픽셀·원본 PTS 결과입니다. 범용 인코딩 비교가 아닙니다.
+
+![같은 재사용을 적용한 도구의 alpha.15 동시 처리 짝비교](assets/alpha15-session-vs-ffmpeg.svg)
+
+[Linux alpha.15 다운로드](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.15) · [실행법](SESSION-PREVIEW.md) · [현재 벤치마크와 제한](BENCHMARK-SESSION-ALPHA15.md) · [English](README.md)
+
+## alpha.15: 키프레임 직전 요청의 불필요한 디코딩 제거
+
+지정된 키프레임을 출력하는데도 이전 구간을 다시 읽던 동작을 고쳤습니다. 두 실사 영상에서 같은 요청을 비교한 결과, alpha.14 대비 **11.92배**, **4.52배** 빨랐고 픽셀과 원본 타임스탬프는 일치했습니다. 엄격한 배치·세션의 키프레임 선택에 한정됩니다. 키프레임을 선택하지 않는 요청의 계획 값과 기존 단발 미리보기 경로는 바뀌지 않았습니다. 이 수치는 FFmpeg 대비가 아닙니다.
+
+[Linux alpha.15 다운로드](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.15) · [비교 방법과 적용 범위](BENCHMARK-IDR-ALPHA15.md) · [English](README.md)
+
+![키프레임 직전 요청: alpha.15와 alpha.14 비교](assets/idr-boundary-alpha15.svg)
+
+## 별도 alpha.14 동시 미리보기 결과
 
 **동일한 캐시 조건의 최적화 FFmpeg 9.1 대비 1.37배** (짝비교 95% 구간 **1.23–1.45배**). 4K H.264 영상 두 개의 미리보기 요청을 논리 CPU 네 개에 함께 실행했을 때, 중앙값은 **15.18초 → 11.13초**, 짝비교 CPU 시간은 49% 감소했습니다. 처음 사용한 실사 영상을 포함해 픽셀과 원본 타임스탬프가 일치했습니다.
 
