@@ -1,5 +1,15 @@
 # Rattle Video Lab
 
+## 동시 미리보기 세션
+
+**동일한 캐시 조건의 최적화 FFmpeg 9.1 대비 1.37배** (짝비교 95% 구간 **1.23–1.45배**). 4K H.264 영상 두 개의 미리보기 요청을 논리 CPU 네 개에 함께 실행했을 때, 중앙값은 **15.18초 → 11.13초**, 짝비교 CPU 시간은 49% 감소했습니다. 처음 사용한 실사 영상을 포함해 픽셀과 원본 타임스탬프가 일치했습니다.
+
+![동시 미리보기: alpha.14와 최적화 FFmpeg의 짝비교](assets/alpha14-session-vs-ffmpeg.svg)
+
+[Linux alpha.14 다운로드](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.14) · [세션 실행법](SESSION-PREVIEW.md) · [검증과 원자료](BENCHMARK-SESSION-ALPHA14.md) · [English](README.md)
+
+세션 하나당 변경되지 않는 인증된 4K CFR24 H.264 입력 하나를 사용합니다. 각 작업은 별도 1080p I420 파일과 타임스탬프 JSON을 기록합니다. Linux x86-64 AVX2 전용이며, 범용 인코딩 비교는 아닙니다.
+
 ## 같은 4K 영상에서 미리보기 요청 일괄 처리
 
 London과 Rhine Falls 실사 영상에서 겹치는 1080p 미리보기 요청 두 건을 처리할 때, alpha.13은 같은 일괄 최적화를 적용한 FFmpeg 9.1 대비 각각 **1.63배**, **1.78배**였습니다(짝비교 95% 구간 각각 1.52–1.73배, 1.69–1.89배). 픽셀과 PTS는 모든 실행에서 일치했습니다. Linux x86-64 AVX2와 지정된 CFR24 H.264 입력을 지원하며, 범용 인코딩 비교가 아닙니다.

@@ -1,5 +1,15 @@
 # Rattle Video Lab
 
+## Concurrent preview sessions
+
+**1.37× the speed of optimized FFmpeg 9.1** for two concurrent 4K H.264 preview sessions with the same frame reuse (95% paired interval **1.23–1.45×**). Median time was **11.13 s vs 15.18 s**, with 49% less paired CPU time. Both clients share four logical CPUs. All output pixels and source timestamps matched, including a new real-video holdout.
+
+![Matched alpha.14 concurrent preview speedup](assets/alpha14-session-vs-ffmpeg.svg)
+
+[Linux alpha.14](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.14) · [Session quick start](SESSION-PREVIEW.md) · [Benchmark and raw data](BENCHMARK-SESSION-ALPHA14.md) · [한국어](README.ko.md)
+
+One immutable, certified 4K CFR24 H.264 source per local session. The tool writes separate exact 1080p I420 previews and timestamp JSON. Linux x86-64 AVX2 only; these measurements don't describe general transcoding.
+
 ## Batch overlapping 4K preview requests
 
 **1.63–1.78× the speed of optimized FFmpeg 9.1 for two overlapping 4K preview jobs.** Across separate London and Rhine Falls inputs, the paired 95% intervals were 1.52–1.73× and 1.69–1.89×. Alpha.13 publishes separate 1080p I420 output and PTS for each job. The FFmpeg baseline used the same deduplicated 12 times and generated the same two confirmed output sets. This is a scoped Linux x86-64 AVX2 preview tool, not a general-purpose transcoder.
