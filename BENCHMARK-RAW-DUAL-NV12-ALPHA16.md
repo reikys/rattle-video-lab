@@ -1,7 +1,8 @@
 # 4K raw I420 to 1080p and 540p NV12: alpha.16 vs FFmpeg 9.1
 
-**1.32–1.33× paired median speed on two real-derived inputs**, against the
-stronger of the two finalist FFmpeg settings. This is file-to-file scaling and
+**1.28–1.32× paired median speed on the 2160p Demo fixture**, measured in
+two runs against the stronger of the two finalist FFmpeg settings. The Cloud
+speed advantage was inconclusive on replay. This is file-to-file scaling and
 packing, not a kernel-only measurement and not a compressed-video benchmark.
 
 ![Paired ratios with 95% intervals and actual latencies. The Cloud p95 is slower with Rattle.](assets/alpha16-raw-nv12-vs-ffmpeg.svg)
@@ -20,6 +21,19 @@ were byte-identical to the FFmpeg oracle for all **1,728 timed output frames**
 across two clips and all three lanes. There is no measured compression quality
 or bitrate because these are packed raw bytes.
 
+## Same-host replay
+
+| Input | Rattle median / p95 | FFmpeg median / p95 | Paired speed (95% CI) | CPU-s Rattle / FFmpeg | Peak RSS KiB Rattle / FFmpeg |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Cloud timelapse | 74.81 / 129.77 ms | 83.20 / 113.68 ms | 1.10× [0.79, 1.34] | 0.0585 / 0.1483 | 15,232 / 85,422 |
+| 2160p Demo | 62.56 / 102.85 ms | 83.37 / 137.72 ms | 1.28× [1.23, 1.42] | 0.0518 / 0.1654 | 17,532 / 93,400 |
+
+A fresh replay on the same host used the same binaries, fixtures and trial
+layout. The 4/4 graph/scale finalist was the stronger paired control on the
+2160p Demo replay; the first run used 1/4. All 1,728 timed outputs again matched
+byte for byte. Cloud did not confirm a speed advantage and its p95 was slower
+on both runs. This is repeatability on one host, not cross-host validation.
+
 ## Controls and scope
 
 Native Rattle O3, compiler and source pinned in the
@@ -37,7 +51,7 @@ transcoding claim.
 
 Screened FFmpeg filter/scale threading 1/1, 2/2, 4/4 and 1/4. Used 1 graph
 thread/4 swscale threads and 4/4 in the formal comparison; report the one with
-the smaller paired median speedup (1/4 for both clips). Each clip has one
+the smaller paired median speedup in each input and run. Each clip has one
 excluded warm-up per lane and 12 balanced three-lane blocks. Ratios are the
 median of paired wall-time ratios with percentile intervals from 30,000 paired
 bootstrap resamples, not ratios of the separate wall-time medians. Native
@@ -50,7 +64,9 @@ full-size planar intermediate and traversing it again to pack.
 [Expected output hashes](docs/evidence/alpha16/oracle.json) ·
 [Prescreen](docs/evidence/alpha16/screen.json) ·
 [Per-run wall time, CPU and RSS](docs/evidence/alpha16/runs.jsonl) ·
-[Summary and paired ratios](docs/evidence/alpha16/summary.json).
+[Summary and paired ratios](docs/evidence/alpha16/summary.json) ·
+[Replay runs](docs/evidence/alpha16/replay-runs.jsonl) ·
+[Replay summary](docs/evidence/alpha16/replay-summary.json).
 
 - [Cloud timelapse](https://commons.wikimedia.org/wiki/File:Cloud_timelapse.webm),
   John Fowler, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).

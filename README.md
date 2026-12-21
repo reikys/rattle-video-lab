@@ -1,15 +1,15 @@
 # Rattle Video Lab
 
-## 4K raw to two NV12 previews: 1.32–1.33× vs tuned FFmpeg 9.1
+## 4K raw to two NV12 previews: 1.28–1.32× on 2160p Demo
 
 Read one 4K CENTER-sited I420 file and write exact **1080p and 540p NV12**
-together. On two real-derived 12-frame inputs, the native Rattle O3 alpha
-completed this file-to-file job in **61.53–65.38 ms**, versus **80.36–80.95 ms**
-for tuned FFmpeg 9.1. This is raw inference/preview preprocessing, not H.264
-decoding or general transcoding. Linux x86-64 AVX2 only. Cloud p95 was slightly
-slower in Rattle.
+together. Native Rattle O3 was **1.28–1.32× the speed of tuned FFmpeg 9.1**
+on two runs of the 2160p Demo fixture (95% lower bounds 1.23 and 1.24,
+respectively). Pixel bytes matched on both fixtures. The Cloud fixture did
+not reproduce a clear wall-time win and had slower p95 in both runs. Raw
+preprocessing only; Linux x86-64 AVX2. This is not H.264 transcoding.
 
-![Alpha.16 raw NV12. Cloud: 1.33× (95% CI 1.06–1.87); 2160p Demo: 1.32× (1.24–1.51).](assets/alpha16-raw-nv12-vs-ffmpeg.svg)
+![FFmpeg comparison across initial and repeat runs. 2160p Demo repeats the speed advantage; Cloud does not.](assets/alpha16-raw-nv12-vs-ffmpeg.svg)
 
 [Download for Linux](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.16) · [Quick start](RAW-DUAL-NV12.md) · [Benchmarks and raw evidence](BENCHMARK-RAW-DUAL-NV12-ALPHA16.md) · [한국어](README.ko.md)
 
