@@ -1,6 +1,16 @@
 # Rattle Video Lab
 
-## Concurrent 4K previews on alpha.15
+## Concurrent 4K previews on the alpha.15 release
+
+**1.23× the speed of grouped FFmpeg 9.1** (paired 95% interval **1.20–1.26×**). The actual Linux download took **6.62 s vs 8.22 s** for two simultaneous 4K-to-1080p preview sessions with equal frame reuse on four logical CPUs. Both tools wrote identical pixels and source timestamps.
+
+![Actual alpha.15 took 6.62 seconds against 8.22 seconds for grouped FFmpeg, a paired 1.23×.](assets/alpha15-public-vs-grouped.svg)
+
+[Linux alpha.15](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.15) · [Archive quick start](SESSION-PREVIEW.md) · [Measured release, raw data, and scope](BENCHMARK-PUBLIC-GROUPED-ALPHA15.md) · [한국어](README.ko.md)
+
+The **1.97×** result used one FFmpeg launch per missing timestamp; grouping those seeks was faster, so **1.23×** is the more useful comparison. Neither is a general transcoding result.
+
+## Separate alpha.15 candidate-build result
 
 **1.38× the speed of optimized FFmpeg 9.1** with the same frame reuse (paired 95% interval **1.30–1.47×**). Two concurrent preview clients sharing four logical CPUs: **11.69 s vs 16.55 s**, with 51% less paired CPU time; exact 1080p pixels and source PTS. This is not a general transcoder.
 

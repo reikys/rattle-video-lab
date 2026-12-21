@@ -1,6 +1,16 @@
 # Rattle Video Lab
 
-## alpha.15 동시 4K 미리보기
+## alpha.15 공개본의 동시 4K 미리보기
+
+**요청을 묶어 디코딩한 FFmpeg 9.1 대비 1.23배** (짝비교 95% 구간 **1.20–1.26배**). 두 실사 4K 영상에서 1080p 미리보기를 동시에 뽑았고, 같은 캐시와 논리 CPU 네 개를 사용했습니다. 공개본과 FFmpeg의 전체 시간 중앙값은 **6.62초 대 8.22초**였으며 픽셀과 원본 타임스탬프는 모두 일치했습니다.
+
+![공개 alpha.15 6.62초, 묶음 FFmpeg 8.22초. 짝비교 1.23배.](assets/alpha15-public-vs-grouped.svg)
+
+[Linux alpha.15 다운로드](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.15) · [실행법](SESSION-PREVIEW.md) · [측정과 원자료](BENCHMARK-PUBLIC-GROUPED-ALPHA15.md) · [English](README.md)
+
+시점별로 FFmpeg를 따로 실행한 비교는 **1.97배**였습니다. 이보다 빠른 묶음 디코딩 기준을 대표 수치로 사용합니다. 전체 영상 변환 수치는 아닙니다.
+
+## 별도 alpha.15 검증 빌드 결과
 
 **동일한 재사용을 적용한 최적화 FFmpeg 9.1 대비 1.38배** (짝비교 95% 구간 **1.30–1.47배**). 두 영상의 동시 처리에서 논리 CPU 네 개를 공유했을 때, 전체 소요시간 중앙값은 **16.55초 → 11.69초**, 짝비교 CPU 시간은 51% 감소했습니다. 정확한 1080p 픽셀·원본 PTS 결과입니다. 범용 인코딩 비교가 아닙니다.
 

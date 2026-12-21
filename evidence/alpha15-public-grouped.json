@@ -1,0 +1,238 @@
+{
+  "hardware": {
+    "model": "AMD EPYC 7763 64-Core Processor",
+    "affinity": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "kind": "Formal same-host archive replay against preselected grouped 3/1 and 4/2 FFmpeg 9.1 lanes. Independent screening rows excluded.",
+  "inputs": {
+    "London": "e5c88d62b3230f86801a06789f4a1b260f93812b8e682c52839cca9479083146",
+    "Foster": "d77598acd92bd9ceed3fa4c8d7f5f45e39f1a1d3d65fd165e5f5dcb29c7852ad"
+  },
+  "cpu": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "requests": {
+    "London": [
+      "1/3",
+      "113/60",
+      "103/30",
+      "299/60",
+      "98/15",
+      "97/12",
+      "289/30",
+      "671/60",
+      "191/15",
+      "857/60",
+      "95/6",
+      "1043/60"
+    ],
+    "Foster": [
+      "1/3",
+      "107/96",
+      "91/48",
+      "257/96",
+      "83/24",
+      "407/96",
+      "241/48",
+      "557/96",
+      "79/12",
+      "707/96",
+      "391/48",
+      "857/96"
+    ]
+  },
+  "recipe": [
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      4,
+      5,
+      6,
+      7
+    ],
+    [
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  ],
+  "orders": [
+    [
+      "group42",
+      "group31",
+      "package"
+    ],
+    [
+      "group31",
+      "package",
+      "group42"
+    ],
+    [
+      "package",
+      "group42",
+      "group31"
+    ],
+    [
+      "group42",
+      "package",
+      "group31"
+    ],
+    [
+      "group31",
+      "group42",
+      "package"
+    ],
+    [
+      "package",
+      "group31",
+      "group42"
+    ],
+    [
+      "group31",
+      "package",
+      "group42"
+    ],
+    [
+      "group42",
+      "group31",
+      "package"
+    ],
+    [
+      "package",
+      "group42",
+      "group31"
+    ],
+    [
+      "package",
+      "group31",
+      "group42"
+    ],
+    [
+      "group31",
+      "group42",
+      "package"
+    ],
+    [
+      "group42",
+      "package",
+      "group31"
+    ]
+  ],
+  "ffmpeg": {
+    "group31": [
+      3,
+      1
+    ],
+    "group42": [
+      4,
+      2
+    ]
+  },
+  "publication_gate": {
+    "paired_median_min": 1.2,
+    "lower95_gt": 1
+  },
+  "n": 12,
+  "wake_policy": "Resume only complete three-lane matched blocks. Each actual restarted segment warms every arm. Incomplete block is discarded in its entirety and retried in same registered order. Never pair across segments. CPU affinity and exact pinned digests invariant.",
+  "scope": "Two simultaneous adaptive 4K clips, exact 1080p PTS and byte validation, four shared CPUs, same five cache hits per clip, and durable publish. Does not establish broader video, machine or workload generality.",
+  "archive_launcher_sha256": "1321fe053704f417b2cc0b950b6fb1337c026f532b04f4ea24dbf86f18716cc5",
+  "ffmpeg_executable_sha256": "128de48ec204ea199e411bb6dd8509bc5038d02b8a2ad76f8a5761daa468657a",
+  "fixtures_provenance": "New normalizations of the same two source films, not the original frozen hashes or a second held-out draw.",
+  "control": "group42",
+  "results": {
+    "group31": {
+      "paired_wall_ratio": 1.2683891698478016,
+      "ci95": [
+        1.2152189880528876,
+        1.3032678199828425
+      ],
+      "paired": [
+        1.190744041430884,
+        1.2189843317244644,
+        1.1859588094469342,
+        1.3164615111515507,
+        1.280778258706747,
+        1.2586985519935185,
+        1.2780797877020844,
+        1.2900741288141342,
+        1.2535900386745806,
+        1.320699911262785,
+        1.2114536443813109,
+        1.36063935852302
+      ]
+    },
+    "group42": {
+      "paired_wall_ratio": 1.2273606908961099,
+      "ci95": [
+        1.1987602644915976,
+        1.256968032502646
+      ],
+      "paired": [
+        1.2029978949717086,
+        1.2386938537983703,
+        1.271210751624275,
+        1.2232929869877904,
+        1.2768108368606303,
+        1.2314283948044293,
+        1.1945226340114865,
+        1.2427253133810172,
+        1.206865154408202,
+        1.1803720075803263,
+        1.1865434789918465,
+        1.3677974580637684
+      ]
+    }
+  },
+  "gate": true,
+  "lanes": {
+    "package": {
+      "wall_median": 6.624860176,
+      "cpu_median": 16.808764999999973,
+      "wall_p95": 7.0745750547499995,
+      "first_p95": {
+        "London": 0.56335466285,
+        "Foster": 2.1713191257499997
+      }
+    },
+    "group31": {
+      "wall_median": 8.355898576000001,
+      "cpu_median": 28.15648750000001,
+      "wall_p95": 8.7737667588,
+      "first_p95": {
+        "London": 0.94008766365,
+        "Foster": 2.57286532325
+      }
+    },
+    "group42": {
+      "wall_median": 8.2237321695,
+      "cpu_median": 28.973309500000024,
+      "wall_p95": 8.7612924636,
+      "first_p95": {
+        "London": 0.8386801298,
+        "Foster": 2.72217746315
+      }
+    }
+  },
+  "exact_outputs": 1224,
+  "paired_ci": "Percentile bootstrap over paired block ratios; 30000 resamples. Independent 60000-resample audit matched stated limits."
+}
