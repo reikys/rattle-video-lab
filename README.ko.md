@@ -1,5 +1,17 @@
 # Rattle Video Lab
 
+## 4K 원시 영상 감마·두 해상도 동시 출력: FFmpeg 9.1 대비 1.44~1.46배
+
+4K CENTER I420 파일 하나에서 **1080p와 540p NV12**를 만들고, 각 해상도의
+밝기 값에 고정 감마 0.8을 적용합니다. 별도 검증용 Rhine aerial을 포함한
+실사 기반 입력 세 종에서 **5,760개 출력 프레임이 바이트 단위로 일치**했습니다.
+Linux x86-64 AVX2 전용입니다. 감마 옵션을 켠 경우의 비교이며, 기본 모드나
+H.264 변환 속도를 뜻하지 않습니다.
+
+![alpha.17과 최적화 FFmpeg 9.1의 짝비교 1.44~1.46배. 95% 신뢰구간 포함.](assets/alpha17-gamma-vs-ffmpeg.svg)
+
+[Linux 다운로드](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.17) · [실행법](RAW-DUAL-NV12-GAMMA.md) · [측정과 원자료](BENCHMARK-RAW-GAMMA-ALPHA17.md) · [English](README.md)
+
 ## 4K 원시 영상에서 NV12 두 해상도 동시 출력: 2160p Demo에서 1.28~1.32배
 
 4K CENTER I420 파일 하나를 읽어 **1080p·540p NV12**를 함께 생성합니다.
