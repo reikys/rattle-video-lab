@@ -1,5 +1,17 @@
 # Rattle Video Lab
 
+## Padded 4K to dual NV12 without luma remapping: 1.39–1.51× vs equally parallel libswscale
+
+Linux alpha.19 supports padding without requiring gamma. Read 4K CENTER
+I420 rows at 4096/2048/2048 bytes and write 1080p and 540p NV12. Against
+the strongest tested FFmpeg 9.1 libswscale path with the same four
+partitions, all 59,520 timed output frames matched. This is raw
+preprocessing, not H.264 transcoding. Optional gamma remains available.
+
+![No-gamma padded raw preview speed versus the strongest reference, with 95% intervals.](assets/alpha19-padded-plain-vs-ffmpeg.svg)
+
+[Download for Linux](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.19) · [Quick start](RAW-PADDED-PLAIN.md) · [Benchmarks and raw data](BENCHMARK-PADDED-ALPHA19.md) · [한국어](RAW-PADDED-PLAIN.ko.md)
+
 ## Padded 4K I420 to dual NV12: 1.34–1.42× vs equally parallel FFmpeg 9.1 libswscale
 
 The Linux alpha.18 release accepts explicit 4096/2048/2048-byte Y/U/V row

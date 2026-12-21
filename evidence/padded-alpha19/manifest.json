@@ -1,0 +1,108 @@
+{
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "logical_cpus": 4,
+  "launcher": "ce7f3ac6861f4f9d00f258db8cec553d69786bc48d0c612c394da08964d8258a",
+  "worker": "12a9f915b5c41acf52a5948138d73e6fefa3fec30d18c659980341525bdb6273",
+  "archive_sha256": "1baca0f997a96bec918168d8dddcaf56be24af3a4f710bfde11b439f92f0d082",
+  "luma_remap": false,
+  "expected_comparator_hashes": {
+    "direct_pread": "8078954b20334a06dccecd51973fcd86b080bb12e3ab0a410fb49eeaddb7baa0",
+    "direct_mmap": "673e449618f07a12679dd21f684f553c02447a98262c981b199054e7e876a709"
+  },
+  "inputs": {
+    "cloud": {
+      "frames": 120,
+      "bytes": 1592524800,
+      "strides": [
+        4096,
+        2048,
+        2048
+      ],
+      "source": "066d51f3e7551886517e325fcd4d7ecc0ca9e0aa63eac25e7f959913875d5586",
+      "padded": "555441cff7791c054ffc031f4bdc538152eb19421103fb2920e29412f91e3c01",
+      "packed_reference": "32a5ec37126684dec26254efe1c488ef9be3132160cbfbee43e520697e9d4439",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Cloud_timelapse.webm",
+      "input_rate": "24",
+      "expected_outputs": [
+        "c4edfa7fd330140da9a21c77827e968915df360bdc4346558e22c6adfaf538d5",
+        "38f320b1035dd15c964edb0c45f12e2f0118bea098eeec5ef835b738b8cb840a"
+      ]
+    },
+    "rhine": {
+      "frames": 120,
+      "bytes": 1592524800,
+      "strides": [
+        4096,
+        2048,
+        2048
+      ],
+      "source": "d29488de27234fd7634969ec0760f42350051363affda7504fbcdae10b3085b2",
+      "padded": "ee683b564f28a8134d99d649971013f163116569f70ff1b367c4f233480550c6",
+      "packed_reference": "b5234d7569024563556f01cecd238ac159fcd537d78e830b7761fc0266bad577",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Rhine-aerial_140426.webm",
+      "input_rate": "24",
+      "expected_outputs": [
+        "c4a1a2bac3a627392eaa7c88d83326322a03d1c97f35e10991b95567a1d249e7",
+        "671ef3f7b322893d6371d5ed42b181c21db8c3db18bd8f47d61a9a6f4e67684c"
+      ]
+    },
+    "florian": {
+      "frames": 120,
+      "bytes": 1592524800,
+      "strides": [
+        4096,
+        2048,
+        2048
+      ],
+      "source": "81ce6c1fe1b47ad06de7a53771760f5029fd34a01f04e4a27fa79a71391f9711",
+      "padded": "dff797daea50d3fbcb590cb129c4336dfedcd8e169360e3e376b5718180ccbd7",
+      "packed_reference": "46221e4427921ab74a9d261cf625e7b29eb33ab5e82aafded9a29eb003aa0243",
+      "provenance": "https://commons.wikimedia.org/wiki/File:2160p_Demo_-_3840x2160_pixel_4k_Video_-_a_timelapse_project_by_Florian_Friedrich.webm",
+      "input_rate": "24",
+      "expected_outputs": [
+        "539eb62e35a6c1ae586d000217dd3927af9785d838ad83aa6c8d91e637ce24ee",
+        "0269daf303645a40e28595dcf1e12f9ef29e8523ce01b5ca9e3192fe67c07e81"
+      ]
+    },
+    "aurora": {
+      "frames": 120,
+      "bytes": 1592524800,
+      "strides": [
+        4096,
+        2048,
+        2048
+      ],
+      "source": "fa080ede4119cae342dae5c041e43fc78c7b9f2d4dcc5adeafc264949049d0de",
+      "padded": "8a41ccd886b4719f6e46bf2d93608c5156d7c3e5e9de67b0f2e8731181488711",
+      "packed_reference": "c14f7ddc8bf62f5104ab27cad11656ab8c6b841ca9fc1fc549f9e1485d3cd169",
+      "provenance": "https://science.nasa.gov/svs/aurora-australis-as-seen-from-iss/",
+      "input_rate": "25",
+      "expected_outputs": [
+        "63538d8050a8e6be1227728d7c16732346262d18779bf121fad7339bfe22d86d",
+        "ad07a582ee53e079fa94121416ce90ca77dde37fe75eb223a2acc01a55b54698"
+      ]
+    },
+    "plainholdout": {
+      "frames": 120,
+      "bytes": 1592524800,
+      "strides": [
+        4096,
+        2048,
+        2048
+      ],
+      "source": "2a1a22185d14ca07176e6c2d071874ab5a091d4687ebd502316161136f560362",
+      "padded": "9bcaea719d26adad85230f2bbc2039e8504c23788d5cdc21cd32b35d2efcbb45",
+      "packed_reference": "a301d178225f2884e18a46b9020434cb440c6f1c1d3587cea835b2b4174b9350",
+      "provenance": "https://science.nasa.gov/svs/4k-video-from-the-iss-april-2016/",
+      "input_rate": "24000/1001",
+      "expected_outputs": [
+        "259a81829fc70f76a218259845ad5d94e30f7a16ecbca300e6568e8fa17d36c4",
+        "b864c1c40e142087ae0fec49719543dbc219c18ee29f5c039f422da48a625252"
+      ],
+      "offset_s": 26,
+      "primary_source": "https://commons.wikimedia.org/wiki/File:Beach_Seaweed_1_2018-06-17.webm",
+      "primary_eligibility_note": "primary source lacked qualifying original geometry, chroma or cadence",
+      "source_loc": "left"
+    }
+  }
+}
