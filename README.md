@@ -1,5 +1,17 @@
 # Rattle Video Lab
 
+## One 1080p NV12 file, 1.61× vs optimized FFmpeg 9.1 on a warm input
+
+Use the new `--half-only` option to convert padded 4K LEFT I420 to one 1080p NV12 file without writing a 540p companion. The two-resolution mode is unchanged.
+
+The packaged native Rattle O3 binary took **83.4 ms** vs **135.6 ms** for a tuned direct FFmpeg 9.1 libswscale path: **1.61×** paired median [1.56, 1.91] with warm input pages. The test used 24 balanced pairs on four AMD EPYC 7763 logical CPUs. All timed 1080p outputs matched byte for byte. The timed work ran from file input through durable file output.
+
+![Median whole-file latency for the same padded LEFT 1080p output, warm and cold](assets/alpha21-padded-left-1080.svg)
+
+[Download for Linux](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.21) · [Quick start and agent CLI](RAW-PADDED-LEFT-1080.md) · [Benchmarks and raw data](BENCHMARK-PADDED-LEFT-1080.md) · [한국어](RAW-PADDED-LEFT-1080.ko.md)
+
+Cold input is a separate condition; these results are **not** a general cold-storage, H.264, macOS, Windows, or optimized C speed claim.
+
 ## Padded LEFT 4K to dual NV12: 1.54–2.06× vs FFmpeg 9.1
 
 Alpha.20 converts explicitly LEFT-sited padded I420 to 1080p and 540p

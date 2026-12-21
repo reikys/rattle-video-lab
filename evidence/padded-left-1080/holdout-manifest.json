@@ -1,0 +1,26 @@
+{
+  "frames": 72,
+  "bytes": 955514880,
+  "strides": [
+    4096,
+    2048,
+    2048
+  ],
+  "padded": "5fbd9ff228bb61e72a0959481077073a0f29af3eac6a3fa3436ddd3a6c734f07",
+  "source_sha256": "bf2622fc1933d58c00987571f20667d65f8b751d4eb25bed9c7b4e67c98dadc9",
+  "decoded_sha256": "50537a59e95c0538d445fa5cb760d3db8805612773c1c3482f58129e5a304e95",
+  "expected_outputs": [
+    "8472f22a53d95df035a4c4ca61cf4b17b2a8463514adaf8f28f1817340970226",
+    "9c2e5670a3820fa0ae2c074ebe25a9cd51c9c532fb0e430b7a4f21d5b1a57ae5"
+  ],
+  "source_start_s": 12,
+  "source_meta": {
+    "width": 3840,
+    "height": 2160,
+    "pix_fmt": "yuv420p",
+    "chroma_location": "left",
+    "field_order": "progressive",
+    "avg_frame_rate": "30000/1001"
+  },
+  "input_rate": "30000/1001"
+}

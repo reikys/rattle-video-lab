@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="535" viewBox="0 0 480 535" role="img" aria-labelledby="title desc">
+<title id="title">Padded 4K LEFT to one 1080p NV12 output</title>
+<desc id="desc">warm input: FFmpeg 9.1 libswscale, 135.6 milliseconds, Independent C, 90.1 milliseconds, Rattle O3, 83.4 milliseconds.  cold input: FFmpeg 9.1 libswscale, 320.0 milliseconds, Independent C, 254.5 milliseconds, Rattle O3, 264.1 milliseconds.  Whole-file median wall time. Byte-identical outputs, 24 paired blocks per cache case. Uncertainty is in the adjacent performance table.</desc>
+<rect width="480" height="535" fill="#fff"/>
+<g font-family="Arial, Liberation Sans, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="25.00" y="36" font-size="25" fill="#171717" font-weight="700" text-anchor="start">Padded 4K LEFT → one 1080p file</text>
+<text x="25.00" y="63" font-size="16" fill="#5E6462" font-weight="400" text-anchor="start">3840×2160 raw I420 → 1920×1080 NV12</text>
+<text x="25.00" y="100" font-size="17" fill="#171717" font-weight="700" text-anchor="start">Whole-file median wall time (ms) · lower is better</text>
+<text x="25.00" y="135" font-size="18" fill="#171717" font-weight="700" text-anchor="start">Warm input</text>
+<line x1="25.00" y1="144" x2="455.00" y2="144" stroke="#E4E7E5" stroke-width="1"/>
+<text x="25.00" y="165" font-size="16" fill="#171717" font-weight="400" text-anchor="start">FFmpeg 9.1 libswscale</text>
+<rect x="25" y="172" width="126.76" height="6" fill="#818987"/>
+<text x="159.76" y="181" font-size="16" fill="#5E6462" font-weight="400" text-anchor="start">135.6</text>
+<text x="25.00" y="201" font-size="16" fill="#171717" font-weight="400" text-anchor="start">Independent C</text>
+<rect x="25" y="208" width="84.25" height="6" fill="#818987"/>
+<text x="117.25" y="217" font-size="16" fill="#5E6462" font-weight="400" text-anchor="start">90.1</text>
+<text x="25.00" y="237" font-size="16" fill="#171717" font-weight="700" text-anchor="start">Rattle O3</text>
+<rect x="25" y="244" width="77.94" height="6" fill="#1F6F5F"/>
+<text x="110.94" y="253" font-size="16" fill="#1F6F5F" font-weight="700" text-anchor="start">83.4</text>
+<text x="25.00" y="294" font-size="18" fill="#171717" font-weight="700" text-anchor="start">Cold input pages</text>
+<line x1="25.00" y1="303" x2="455.00" y2="303" stroke="#E4E7E5" stroke-width="1"/>
+<text x="25.00" y="324" font-size="16" fill="#171717" font-weight="400" text-anchor="start">FFmpeg 9.1 libswscale</text>
+<rect x="25" y="331" width="299.18" height="6" fill="#818987"/>
+<text x="332.18" y="340" font-size="16" fill="#5E6462" font-weight="400" text-anchor="start">320.0</text>
+<text x="25.00" y="360" font-size="16" fill="#171717" font-weight="400" text-anchor="start">Independent C</text>
+<rect x="25" y="367" width="237.97" height="6" fill="#818987"/>
+<text x="270.97" y="376" font-size="16" fill="#5E6462" font-weight="400" text-anchor="start">254.5</text>
+<text x="25.00" y="396" font-size="16" fill="#171717" font-weight="700" text-anchor="start">Rattle O3</text>
+<rect x="25" y="403" width="246.94" height="6" fill="#1F6F5F"/>
+<text x="279.94" y="412" font-size="16" fill="#1F6F5F" font-weight="700" text-anchor="start">264.1</text>
+<line x1="25.00" y1="446" x2="399.00" y2="446" stroke="#5E6462" stroke-width="1"/>
+<line x1="25.00" y1="446" x2="25.00" y2="451" stroke="#5E6462" stroke-width="1"/>
+<text x="25.00" y="468" font-size="16" fill="#5E6462" font-weight="400" text-anchor="middle">0</text>
+<line x1="118.50" y1="446" x2="118.50" y2="451" stroke="#5E6462" stroke-width="1"/>
+<text x="118.50" y="468" font-size="16" fill="#5E6462" font-weight="400" text-anchor="middle">100</text>
+<line x1="212.00" y1="446" x2="212.00" y2="451" stroke="#5E6462" stroke-width="1"/>
+<text x="212.00" y="468" font-size="16" fill="#5E6462" font-weight="400" text-anchor="middle">200</text>
+<line x1="305.50" y1="446" x2="305.50" y2="451" stroke="#5E6462" stroke-width="1"/>
+<text x="305.50" y="468" font-size="16" fill="#5E6462" font-weight="400" text-anchor="middle">300</text>
+<line x1="399.00" y1="446" x2="399.00" y2="451" stroke="#5E6462" stroke-width="1"/>
+<text x="399.00" y="468" font-size="16" fill="#5E6462" font-weight="400" text-anchor="middle">400</text>
+<text x="25.00" y="496" font-size="16" fill="#5E6462" font-weight="400" text-anchor="start">72 frames · 24 blocks / cache case · exact output bytes</text>
+<text x="25.00" y="518" font-size="16" fill="#5E6462" font-weight="400" text-anchor="start">4 logical CPUs · AMD EPYC 7763 · no codec</text>
+</g>
+</svg>

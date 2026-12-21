@@ -1,0 +1,88 @@
+[
+  {
+    "cache": "warm",
+    "ff_route": "planar41",
+    "fastest_wall_ff_route": "directy41",
+    "fastest_wall_ff_ms": 135.3649595,
+    "exact_lanes": 5,
+    "blocks": 24,
+    "ff_route_basis": "lowest paired median ratio relative to Rattle",
+    "pre_pages_max": null,
+    "results": {
+      "planar41": {
+        "wall_s": 0.13557547949999998,
+        "p95_s": 0.293088154,
+        "fps": 531.0694844343147,
+        "cpu_s": 0.38361449999999997,
+        "peak_child_rss_kib": 241852,
+        "paired_speed": 1.6128967383139945,
+        "ci95": [
+          1.5590667741238011,
+          1.9142541041785996
+        ]
+      },
+      "purec41": {
+        "wall_s": 0.09011199,
+        "p95_s": 0.22679607,
+        "fps": 799.0057704862583,
+        "cpu_s": 0.21473949999999997,
+        "peak_child_rss_kib": 236848,
+        "paired_speed": 1.1372622819220752,
+        "ci95": [
+          1.0738801763109003,
+          1.2992895924152854
+        ]
+      },
+      "rattle": {
+        "wall_s": 0.083355591,
+        "p95_s": 0.204829847,
+        "fps": 863.7692941316917,
+        "cpu_s": 0.20732299999999998,
+        "peak_child_rss_kib": 236900
+      }
+    }
+  },
+  {
+    "cache": "cold",
+    "ff_route": "planar41",
+    "fastest_wall_ff_route": "planar41",
+    "fastest_wall_ff_ms": 319.9783725,
+    "exact_lanes": 5,
+    "blocks": 24,
+    "ff_route_basis": "lowest paired median ratio relative to Rattle",
+    "pre_pages_max": 0,
+    "results": {
+      "planar41": {
+        "wall_s": 0.3199783725,
+        "p95_s": 0.515611546,
+        "fps": 225.01520786377523,
+        "cpu_s": 0.5957459999999999,
+        "peak_child_rss_kib": 241860,
+        "paired_speed": 1.2221644990364404,
+        "ci95": [
+          1.1201674639447852,
+          1.2837779334554738
+        ]
+      },
+      "purec41": {
+        "wall_s": 0.25450929850000004,
+        "p95_s": 0.300218912,
+        "fps": 282.8973260479911,
+        "cpu_s": 0.20264349999999998,
+        "peak_child_rss_kib": 236848,
+        "paired_speed": 0.9502823472097304,
+        "ci95": [
+          0.8991695333024561,
+          1.0220814021586433
+        ]
+      },
+      "rattle": {
+        "wall_s": 0.264103455,
+        "p95_s": 0.346649758,
+        "fps": 272.6204395925074,
+        "cpu_s": 0.197772,
+        "peak_child_rss_kib": 236900
+      }
+    }
+  }
+]

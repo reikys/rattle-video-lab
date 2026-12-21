@@ -1,5 +1,15 @@
 # Rattle Video Lab
 
+## 1080p만 출력하는 패딩 LEFT 경로: 캐시된 입력에서 FFmpeg 9.1 대비 1.61배
+
+새 `--half-only` 옵션은 LEFT 4K I420에서 1080p NV12만 만들고 540p 파일은 생성하지 않습니다. 기존 두 해상도 옵션은 그대로입니다.
+
+AMD EPYC 7763 논리 CPU 네 개, 같은 입력과 출력으로 파일 읽기부터 안전한 저장까지 측정했습니다. 캐시된 입력으로 24쌍을 측정한 중앙값은 Rattle **83.4ms**, 최적화한 FFmpeg **135.6ms**였으며 모든 출력 바이트가 일치했습니다. 캐시 없는 저장장치나 H.264 전체 처리에 이 배속을 적용할 수 없습니다.
+
+![같은 1080p를 만드는 원시 영상 처리의 캐시 조건별 중앙값](assets/alpha21-padded-left-1080.svg)
+
+[Linux 다운로드](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.21) · [한국어 사용법](RAW-PADDED-LEFT-1080.ko.md) · [벤치마크와 원자료](BENCHMARK-PADDED-LEFT-1080.md)
+
 ## LEFT 색차를 유지하는 4K 두 해상도 변환: FFmpeg 9.1 대비 1.54~2.06배
 
 alpha.20은 LEFT로 확인한 패딩 4K I420을 CENTER로 바꾸거나 감마를
