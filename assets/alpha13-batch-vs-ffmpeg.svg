@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="521" viewBox="0 0 720 521" role="img" aria-labelledby="head desc">
+<title id="head">Rattle batch preview vs optimized FFmpeg 9.1</title>
+<desc id="desc">London Timelapse: 1.63×, 95% interval 1.52 to 1.73×. Same 4K file, two overlapping 1080p jobs.; Rhine Falls · encode 2: 1.78×, 95% interval 1.69 to 1.89×. Same 4K file, two overlapping 1080p jobs.</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g font-family="DejaVu Sans,Arial,Helvetica,sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="47" y="55" fill="#171717" font-size="35" font-weight="650" text-anchor="start">Batch preview vs FFmpeg 9.1</text>
+<text x="47" y="94" fill="#404040" font-size="24" font-weight="400" text-anchor="start">Same 4K source · two overlapping 1080p jobs</text>
+<text x="47" y="125" fill="#404040" font-size="24" font-weight="400" text-anchor="start">Same union optimization and four logical CPUs</text>
+<line x1="47.00" y1="143.00" x2="665.00" y2="143.00" stroke="#D8D8D4" stroke-width="2"/>
+<text x="47" y="171" fill="#171717" font-size="26" font-weight="600" text-anchor="start">London Timelapse</text>
+<text x="665" y="171" fill="#171717" font-size="25" font-weight="600" text-anchor="end">1.63×  [1.52–1.73]</text>
+<line x1="76.43" y1="198.00" x2="76.43" y2="247.00" stroke="#747774" stroke-width="1.9" stroke-dasharray="5 6"/>
+<line x1="384.58" y1="219.00" x2="504.89" y2="219.00" stroke="#1F6F5F" stroke-width="4"/>
+<line x1="384.58" y1="209.00" x2="384.58" y2="229.00" stroke="#1F6F5F" stroke-width="3"/>
+<line x1="504.89" y1="209.00" x2="504.89" y2="229.00" stroke="#1F6F5F" stroke-width="3"/>
+<circle cx="444.95" cy="219" r="9" fill="#1F6F5F" stroke="#FFFFFF" stroke-width="2"/>
+<text x="47" y="276" fill="#171717" font-size="26" font-weight="600" text-anchor="start">Rhine Falls · encode 2</text>
+<text x="665" y="276" fill="#171717" font-size="25" font-weight="600" text-anchor="end">1.78×  [1.69–1.89]</text>
+<line x1="76.43" y1="303.00" x2="76.43" y2="352.00" stroke="#747774" stroke-width="1.9" stroke-dasharray="5 6"/>
+<line x1="482.21" y1="324.00" x2="602.37" y2="324.00" stroke="#1F6F5F" stroke-width="4"/>
+<line x1="482.21" y1="314.00" x2="482.21" y2="334.00" stroke="#1F6F5F" stroke-width="3"/>
+<line x1="602.37" y1="314.00" x2="602.37" y2="334.00" stroke="#1F6F5F" stroke-width="3"/>
+<circle cx="535.81" cy="324" r="9" fill="#1F6F5F" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="76.43" y1="409.00" x2="665.00" y2="409.00" stroke="#969A95" stroke-width="1.7"/>
+<line x1="76.43" y1="409.00" x2="76.43" y2="417.00" stroke="#969A95" stroke-width="1.5"/>
+<text x="76" y="444" fill="#404040" font-size="24" font-weight="400" text-anchor="middle">1.0×</text>
+<line x1="370.71" y1="409.00" x2="370.71" y2="417.00" stroke="#969A95" stroke-width="1.5"/>
+<text x="371" y="444" fill="#404040" font-size="24" font-weight="400" text-anchor="middle">1.5×</text>
+<line x1="665.00" y1="409.00" x2="665.00" y2="417.00" stroke="#969A95" stroke-width="1.5"/>
+<text x="665" y="444" fill="#404040" font-size="24" font-weight="400" text-anchor="middle">2.0×</text>
+<text x="47" y="481" fill="#404040" font-size="24" font-weight="400" text-anchor="start">Median paired speedup · 95% bootstrap interval</text>
+<text x="47" y="513" fill="#404040" font-size="24" font-weight="400" text-anchor="start">12 balanced blocks per clip · 1.0× means equal</text>
+</g></svg>

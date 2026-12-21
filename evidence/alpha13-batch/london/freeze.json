@@ -1,0 +1,110 @@
+{
+  "lanes": [
+    "rattle",
+    "stream31",
+    "stream42"
+  ],
+  "order": [
+    [
+      "stream42",
+      "rattle",
+      "stream31"
+    ],
+    [
+      "rattle",
+      "stream31",
+      "stream42"
+    ],
+    [
+      "rattle",
+      "stream42",
+      "stream31"
+    ],
+    [
+      "stream31",
+      "rattle",
+      "stream42"
+    ],
+    [
+      "stream31",
+      "rattle",
+      "stream42"
+    ],
+    [
+      "stream42",
+      "rattle",
+      "stream31"
+    ],
+    [
+      "stream42",
+      "stream31",
+      "rattle"
+    ],
+    [
+      "rattle",
+      "stream42",
+      "stream31"
+    ],
+    [
+      "stream42",
+      "stream31",
+      "rattle"
+    ],
+    [
+      "rattle",
+      "stream31",
+      "stream42"
+    ],
+    [
+      "stream31",
+      "stream42",
+      "rattle"
+    ],
+    [
+      "stream31",
+      "stream42",
+      "rattle"
+    ]
+  ],
+  "seed": 12201842,
+  "fixture": "18dc5d8e3c2513148d650b0d313e5a80984bf4819f070beb6876c5d24348290a",
+  "request_sets": {
+    "agent-a": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "agent-b": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "screen": {
+    "scope": "same independent deliverables and same union-plus-scatter for all FFmpeg controls",
+    "screen_medians": {
+      "group22": 11.473932534,
+      "group41": 10.96028668,
+      "stream31": 8.580559577,
+      "stream42": 10.274692559
+    },
+    "selected": [
+      "stream31",
+      "stream42"
+    ]
+  },
+  "protocol": "12 balanced interleaved blocks. Same exact two outputs and four CPUs. Median paired >=1.20, 95% lower >1, p95 no worse for exploratory gate. No public claim without separate holdout.",
+  "core": "5e61a3b123422c5e866a8503f579718a395051e173bdeb675413bc336ef8722b"
+}

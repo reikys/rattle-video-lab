@@ -41,7 +41,13 @@ benchmark reference.
 
 From `src/sparse-preview`, build the compiled parent:
 
-    cc -std=c11 -O2 -Wall -Wextra -Werror -DRVL_REUSE_GROUPS launcher.c native-gop-*.c -o rvl-preview
+    bash ../../tools/sparse-preview/build-batch-launcher.sh ./rvl-preview
+
+The standalone launcher includes the batch CLI; place it beside the pinned
+Rattle worker and scanner as above. Neither the standalone launcher nor the
+worker needs Python at runtime. Run the C unit tests with
+
+    bash ../../tools/sparse-preview/batch-tests/run-unit.sh
 
 Use the exact generated/pinned FFmpeg source headers. Link the imported
 objects, `bridge/avdecode_prefetch.c` (which includes `bridge/avdecode.c`)
