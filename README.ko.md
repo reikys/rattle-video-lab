@@ -1,5 +1,19 @@
 # Rattle Video Lab
 
+## 4K 원시 영상에서 NV12 두 해상도 동시 출력: 2160p Demo에서 1.28~1.32배
+
+4K CENTER I420 파일 하나를 읽어 **1080p·540p NV12**를 함께 생성합니다.
+2160p Demo 실사 입력에서 최적화한 FFmpeg 9.1 대비 **1.28~1.32배**를
+두 번의 측정에서 확인했습니다. 두 입력 모두 바이트 단위로 일치했지만,
+Cloud 영상은 두 번째 측정에서 속도 우위가 확인되지 않았고 p95는 두 번
+모두 느렸습니다. Linux x86-64 AVX2 전용이며 H.264 변환과는 별개입니다.
+
+![FFmpeg 대비 첫 측정과 재측정. 2160p Demo의 속도 우위는 재현됐지만 Cloud는 그렇지 않았습니다.](assets/alpha16-raw-nv12-vs-ffmpeg.svg)
+
+[Linux 다운로드](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.16) · [실행법](RAW-DUAL-NV12.md) · [측정과 원자료](BENCHMARK-RAW-DUAL-NV12-ALPHA16.md) · [English](README.md)
+
+H.264에서 지정 시점의 미리보기를 만들려면 아래 alpha.15를 사용하세요.
+
 ## alpha.15 공개본의 동시 4K 미리보기
 
 **요청을 묶어 디코딩한 FFmpeg 9.1 대비 1.23배** (짝비교 95% 구간 **1.20–1.26배**). 두 실사 4K 영상에서 1080p 미리보기를 동시에 뽑았고, 같은 캐시와 논리 CPU 네 개를 사용했습니다. 공개본과 FFmpeg의 전체 시간 중앙값은 **6.62초 대 8.22초**였으며 픽셀과 원본 타임스탬프는 모두 일치했습니다.

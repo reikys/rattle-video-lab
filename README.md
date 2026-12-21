@@ -1,5 +1,20 @@
 # Rattle Video Lab
 
+## 4K raw to two NV12 previews: 1.28–1.32× on 2160p Demo
+
+Read one 4K CENTER-sited I420 file and write exact **1080p and 540p NV12**
+together. Native Rattle O3 was **1.28–1.32× the speed of tuned FFmpeg 9.1**
+on two runs of the 2160p Demo fixture (95% lower bounds 1.23 and 1.24,
+respectively). Pixel bytes matched on both fixtures. The Cloud fixture did
+not reproduce a clear wall-time win and had slower p95 in both runs. Raw
+preprocessing only; Linux x86-64 AVX2. This is not H.264 transcoding.
+
+![FFmpeg comparison across initial and repeat runs. 2160p Demo repeats the speed advantage; Cloud does not.](assets/alpha16-raw-nv12-vs-ffmpeg.svg)
+
+[Download for Linux](https://github.com/reikys/rattle-video-lab/releases/tag/v0.1.0-alpha.16) · [Quick start](RAW-DUAL-NV12.md) · [Benchmarks and raw evidence](BENCHMARK-RAW-DUAL-NV12-ALPHA16.md) · [한국어](README.ko.md)
+
+For timestamped previews from compressed H.264, use alpha.15 below.
+
 ## Concurrent 4K previews on the alpha.15 release
 
 **1.23× the speed of grouped FFmpeg 9.1** (paired 95% interval **1.20–1.26×**). The actual Linux download took **6.62 s vs 8.22 s** for two simultaneous 4K-to-1080p preview sessions with equal frame reuse on four logical CPUs. Both tools wrote identical pixels and source timestamps.

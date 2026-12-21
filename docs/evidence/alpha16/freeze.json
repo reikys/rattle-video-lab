@@ -1,0 +1,99 @@
+{
+  "inputs": {
+    "cloud": "156a3d870e2772ec680e7110a12c0c36d28aa663b76f448c38e8dfbaf23bfc12",
+    "florian": "03ddbf38d01dc5581d1e9d77ad1378ab16c148ac4c9e4cd2802cca8f72f02348"
+  },
+  "frame_count": 12,
+  "launcher_sha": "3bb98fe501813ca56d20427878b2fb217452bdc3ba148d693d671aacdee35f14",
+  "engine_sha": "face10ddca9999fd20a3a29185e6bb93105dcd4438481e1a7051bd6c4b9f9094",
+  "scope": "packed 4K CENTER I420 file to exact paired 1080p and cascaded 540p NV12 files, one input, durable paired publication; no compressed video or general transcoding",
+  "screen": false,
+  "schedule": [
+    [
+      "ff44",
+      "rattle",
+      "ff41"
+    ],
+    [
+      "ff41",
+      "ff44",
+      "rattle"
+    ],
+    [
+      "rattle",
+      "ff41",
+      "ff44"
+    ],
+    [
+      "ff44",
+      "ff41",
+      "rattle"
+    ],
+    [
+      "rattle",
+      "ff44",
+      "ff41"
+    ],
+    [
+      "ff41",
+      "rattle",
+      "ff44"
+    ],
+    [
+      "rattle",
+      "ff41",
+      "ff44"
+    ],
+    [
+      "ff44",
+      "rattle",
+      "ff41"
+    ],
+    [
+      "ff41",
+      "ff44",
+      "rattle"
+    ],
+    [
+      "ff44",
+      "rattle",
+      "ff41"
+    ],
+    [
+      "rattle",
+      "ff41",
+      "ff44"
+    ],
+    [
+      "ff41",
+      "ff44",
+      "rattle"
+    ]
+  ],
+  "settings": {
+    "ff11": [
+      1,
+      1
+    ],
+    "ff22": [
+      2,
+      2
+    ],
+    "ff44": [
+      4,
+      4
+    ],
+    "ff41": [
+      4,
+      1
+    ]
+  },
+  "selected": [
+    "ff41",
+    "ff44"
+  ],
+  "gates": {
+    "both median speedup at least": 1.2,
+    "both interval lower greater than": 1.0
+  }
+}

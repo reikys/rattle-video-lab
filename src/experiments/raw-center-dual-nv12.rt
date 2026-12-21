@@ -1,0 +1,185 @@
+// Private CENTER dual NV12 cascade. MV2P stdin / MV2F inherited FD3.
+// One packed 4K I420 read, exact 1080p and cascaded 540p NV12 writes.
+// Same two rounded 2x2 operations as the CENTER I420 cascade. U and V
+// are interleaved directly in the reusable output tiles, never materialized
+// as full intermediate planar frames. Trusted parent stages both outputs.
+// Native O3 research only: no formal proof or release performance claim.
+use os::{read, write};
+
+const W: usize = 3840;
+const H: usize = 2160;
+const Y_BYTES: usize = W * H;
+const C_BYTES: usize = (W/2) * (H/2);
+const FRAME_BYTES: usize = Y_BYTES + 2*C_BYTES;
+const BATCH_BYTES: usize = 65536;
+const FRAME_MAP: usize = ((FRAME_BYTES + 4095) / 4096) * 4096;
+const MAP_BYTES: usize = FRAME_MAP + 2*BATCH_BYTES;
+// 4 KiB Linux page granularity. Stage0 can materialize several copies of a
+// large local array, exceeding its fixed 8 MiB stack before main reads input.
+
+
+fn box4(src: &[u8], a: usize, b: usize, i: usize) -> u8 {
+    (((src[a+i] as u32)+(src[a+i+1] as u32)+
+      (src[b+i] as u32)+(src[b+i+1] as u32)+2)>>2) as u8
+}
+
+fn cascade_plane(src: &[u8], w: usize, h: usize, half: &mut [u8], quarter: &mut [u8]) -> bool {
+    let hw = w/2;
+    let qw = w/4;
+    let mut hi = 0usize;
+    let mut qi = 0usize;
+    let mut y = 0usize;
+    while y < h/4 {
+        if hi + 2*hw > half.len() || qi + qw > quarter.len() {
+            if !write_exact(4, quarter.split_at(qi).0) { return false; }
+            if !write_exact(1, half.split_at(hi).0) { return false; }
+            hi = 0;
+            qi = 0;
+        }
+        let a = 4*y*w;
+        let b = a+w;
+        let c = b+w;
+        let d = c+w;
+        let mut x = 0usize;
+        while x < qw {
+            let i = 4*x;
+            let p0 = box4(src, a, b, i);
+            let p1 = box4(src, a, b, i+2);
+            let p2 = box4(src, c, d, i);
+            let p3 = box4(src, c, d, i+2);
+            half[hi+2*x] = p0;
+            half[hi+2*x+1] = p1;
+            half[hi+hw+2*x] = p2;
+            half[hi+hw+2*x+1] = p3;
+            let sum = (p0 as u32)+(p1 as u32)+(p2 as u32)+(p3 as u32);
+            quarter[qi+x] = ((sum+2)>>2) as u8;
+            x += 1;
+        }
+        hi += 2*hw;
+        qi += qw;
+        y += 1;
+    }
+    if qi != 0 && !write_exact(4, quarter.split_at(qi).0) { return false; }
+    if hi != 0 && !write_exact(1, half.split_at(hi).0) { return false; }
+    true
+}
+
+fn cascade_uv(u: &[u8], v: &[u8], w: usize, h: usize, half: &mut [u8], quarter: &mut [u8]) -> bool {
+    let hw = w/2;
+    let qw = w/4;
+    let mut hi = 0usize;
+    let mut qi = 0usize;
+    let mut y = 0usize;
+    while y < h/4 {
+        if hi + 2*w > half.len() || qi + hw > quarter.len() {
+            if !write_exact(4, quarter.split_at(qi).0) { return false; }
+            if !write_exact(1, half.split_at(hi).0) { return false; }
+            hi = 0;
+            qi = 0;
+        }
+        let a = 4*y*w;
+        let b = a+w;
+        let c = b+w;
+        let d = c+w;
+        let mut x = 0usize;
+        while x < qw {
+            let i = 4*x;
+            let mut lane = 0usize;
+            while lane < 2 {
+                let src = if lane == 0 { u } else { v };
+                let p0 = box4(src, a, b, i);
+                let p1 = box4(src, a, b, i+2);
+                let p2 = box4(src, c, d, i);
+                let p3 = box4(src, c, d, i+2);
+                half[hi+4*x+lane] = p0;
+                half[hi+4*x+lane+2] = p1;
+                half[hi+w+4*x+lane] = p2;
+                half[hi+w+4*x+lane+2] = p3;
+                let sum = (p0 as u32)+(p1 as u32)+(p2 as u32)+(p3 as u32);
+                quarter[qi+2*x+lane] = ((sum+2)>>2) as u8;
+                lane += 1;
+            }
+            x += 1;
+        }
+        hi += 2*w;
+        qi += hw;
+        y += 1;
+    }
+    if qi != 0 && !write_exact(4, quarter.split_at(qi).0) { return false; }
+    if hi != 0 && !write_exact(1, half.split_at(hi).0) { return false; }
+    true
+}
+
+// 0 complete; 1 clean EOF; 2 I/O fault; 3 truncated.
+fn read_exact_or_eof(fd: u32, buf: &mut [u8]) -> u8 {
+    let mut at = 0usize;
+    while at < buf.len() {
+        let rest = buf.split_at_mut(at).1;
+        let n = unsafe { read(fd, rest.as_mut_ptr(), rest.len()) };
+        if n == -4 { continue; } // EINTR
+        if n < 0 { return 2; }
+        if n == 0 {
+            if at == 0 { return 1; }
+            return 3;
+        }
+        let got = n as usize;
+        if got > buf.len() - at { return 2; }
+        at += got;
+    }
+    0
+}
+
+fn write_exact(fd: u32, buf: &[u8]) -> bool {
+    let mut at = 0usize;
+    while at < buf.len() {
+        let rest = buf.split_at(at).1;
+        let n = unsafe { write(fd, rest.as_ptr(), rest.len()) };
+        if n == -4 { continue; }
+        if n <= 0 { return false; }
+        let got = n as usize;
+        if got > buf.len() - at { return false; }
+        at += got;
+    }
+    true
+}
+
+fn main() -> u8 {
+    let mut header = [0u8; 8];
+    if read_exact_or_eof(0, header.as_mut_slice()) != 0 { return 2; }
+    // First three ASCII bytes are MV2; fourth chooses the input fd.
+    if header[0] != 77 || header[1] != 86 || header[2] != 50 { return 3; }
+    let in_fd = if header[3] == 80 {
+        0u32
+    } else if header[3] == 70 {
+        3u32
+    } else {
+        return 3;
+    };
+    let w = (header[4] as usize) | ((header[5] as usize) << 8);
+    let h = (header[6] as usize) | ((header[7] as usize) << 8);
+    if w != W || h != H { return 3; }
+
+    // One whole input frame and two reusable output batches, never
+    // allocate a full second frame. Only this function owns the mapping.
+    let backing = unsafe { core::operations::map_pages(MAP_BYTES) };
+    if backing.is_null() { return 5; }
+    let memory = unsafe { core::slice::from_raw_parts_mut(backing, MAP_BYTES) };
+    let (pixels, scratch) = memory.split_at_mut(FRAME_MAP);
+    let frame = pixels.split_at_mut(FRAME_BYTES).0;
+    let result = process_frames(in_fd, frame, scratch);
+    unsafe { core::operations::unmap_pages(backing, MAP_BYTES); }
+    result
+}
+
+fn process_frames(in_fd: u32, frame: &mut [u8], scratch: &mut [u8]) -> u8 {
+    let (half, quarter) = scratch.split_at_mut(BATCH_BYTES);
+    loop {
+        let state = read_exact_or_eof(in_fd, frame);
+        if state == 1 { return 0; }
+        if state != 0 { return 5; }
+        let (y, chroma) = frame.split_at(Y_BYTES);
+        let (u, v) = chroma.split_at(C_BYTES);
+        if !cascade_plane(y, W, H, half, quarter) { return 5; }
+        if !cascade_uv(u, v, W/2, H/2, half, quarter) { return 5; }
+    }
+}
