@@ -1,0 +1,36 @@
+{
+  "scope": "Only exact CFR24 1080p SDO benchmark 32 times 4 CPUs",
+  "speed_controls": [
+    "group41",
+    "stream42"
+  ],
+  "conservative": "group41",
+  "confirmed_exact": true,
+  "paired": {
+    "group41": {
+      "ratio": 1.9401582556708679,
+      "ci95": [
+        1.5605877401202348,
+        2.170440566042862
+      ]
+    },
+    "stream42": {
+      "ratio": 2.3801255204732894,
+      "ci95": [
+        2.2594608975690376,
+        2.597681576965769
+      ]
+    }
+  },
+  "medians_s": {
+    "rattle": 15.872240847499999,
+    "group41": 30.8363135895,
+    "stream42": 37.764377333
+  },
+  "p95_s": {
+    "rattle": 20.497676668449998,
+    "group41": 37.512613395349995,
+    "stream42": 46.5501600086
+  },
+  "gate": true
+}

@@ -8,6 +8,10 @@
 
 `--parallel 4 --decode-mode cfr24`는 지원 조건에 맞는 24 fps 영상의 선택적 가속입니다. JSON의 `decode_route`로 실제 사용 경로를 확인할 수 있습니다. 영상 전체 변환·인코딩 비교는 아니며, macOS와 Windows는 검증되지 않았습니다.
 
+**1080p만 출력한 별도 비교:** 같은 60초 SDO 영상에서 32개 시점을 뽑을 때 최적화 FFmpeg 9.1 대비 **1.94배**(짝비교 95% 구간 1.56~2.17배). 중앙 실행시간 15.87초 대 30.84초, 픽셀과 PTS 일치. [측정 조건·원자료·재현](BENCHMARK-POOL-ALPHA12-SINGLE1080.md)
+
+![1080p 단일 출력 실행시간 비교](assets/alpha12-single1080.svg)
+
 **4K 원시 I420에서 1080p와 540p를 한 번에 출력합니다. 단일 논리 CPU에서 FFmpeg 9.1 대비 2.42–3.29배였습니다.**
 
 **별도 NV12 변환 비교:** alpha.5는 같은 작업에서 **FFmpeg 9.1 대비 3.42배**, **첫 공개판 대비 31.4배** 빨랐습니다. [원자료](BENCHMARK-RELEASE-NV12.md).
@@ -57,6 +61,7 @@ Linux x86-64-v3(AVX2), glibc 2.34+, 마운트된 `/proc`이 필요합니다.
 영상 디코딩·인코딩, 컨테이너·오디오 처리, 네이티브 macOS·Windows는
 지원하지 않습니다. 위 배속은 FFmpeg 전체 파이프라인 비교가 아닙니다.
 별도의 [H.264 미리보기](SPARSE-PREVIEW.md)는 Linux AVX2와 glibc 2.35 이상이 필요합니다.
+
 
 
 

@@ -1,0 +1,58 @@
+{
+  "ffmpeg_sha": "128de48ec204ea199e411bb6dd8509bc5038d02b8a2ad76f8a5761daa468657a",
+  "candidate_sha": "5e61a3b123422c5e866a8503f579718a395051e173bdeb675413bc336ef8722b",
+  "fixture_sha": "001606c6dd937ffb0622d85bf7ba1598f9de22bcb728d4313735b3191625d43e",
+  "reference_rows_sha": "9c96dcdd826592a347d5de87a7646329b627b32918b6e921f9be6cb254c351d0",
+  "ffmpeg_source_sha": "4ae3618b0d38a14bb8f86a6b90de63c4b6b55d4de8e812a4900d07d2188b54de",
+  "source_scripts": {
+    "ffmpeg-dense-grouped.py": "a8fe0a87fd525b4ce31947bae2daa681ea2daae2e6aa260a294a84735ad664cc",
+    "ffmpeg-dense-select.py": "04ce6298e6b2be58ac600fa53c40c0fc44649f618776e01947083943b1549459",
+    "ffmpeg-dense-reference.py": "5f7c6610c686f0b4ea9a3175a08559eacf61a18d700c32ffd474b637968974bf"
+  },
+  "expected_output": "9b978c11e7fb2ebd85cf5de5cdf4c590fb01028637472ee0b7eeaa822a28edc1",
+  "pts": {
+    "time_base": "1/12288",
+    "pts": [
+      3072,
+      26112,
+      48640,
+      71680,
+      94208,
+      116736,
+      139776,
+      162304,
+      185344,
+      207872,
+      230400,
+      253440,
+      275968,
+      299008,
+      321536,
+      344064,
+      367104,
+      389632,
+      412672,
+      435200,
+      457728,
+      480768,
+      503296,
+      526336,
+      548864,
+      571392,
+      594432,
+      616960,
+      640000,
+      662528,
+      685056,
+      708096
+    ]
+  },
+  "toolchain": [
+    "Linux x86-64",
+    "AMD EPYC 7763",
+    "4 logical CPUs",
+    "FFmpeg 9.1 source 74e4393595cf2b5857f0da925c4e0dd74ea306e5",
+    "NASM 2.16.03",
+    "GCC 14.2.0"
+  ]
+}

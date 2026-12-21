@@ -34,6 +34,12 @@ as JSON for automation.
 
 ## Benchmarks
 
+### alpha.12: 1080p only
+
+On the same 60-second SDO footage, with 32 requested timestamps and **no 540p output**, alpha.12 measured **1.94×** against the conservative optimized FFmpeg 9.1 control (paired 95% interval 1.56–2.17×). Median elapsed time: 15.87 s vs 30.84 s on four logical CPUs; pixels and PTS matched exactly. [Single-output measurements and replay](BENCHMARK-POOL-ALPHA12-SINGLE1080.md).
+
+![Exact 1080p-only comparison: Rattle 15.87 seconds versus optimized FFmpeg 30.84 seconds.](assets/alpha12-single1080.svg)
+
 ### alpha.11: 32 timestamps, dual output
 
 [Read the 32-timestamp study and reproducible commands](BENCHMARK-POOL-ALPHA11.md). The independent seven-timestamp and [1080p-only](BENCHMARK-POOL-ALPHA10-SINGLE.md) results below use alpha.10 and are not pooled with this test.
@@ -162,6 +168,7 @@ without application proof checking. It does not accept compressed media or
 containers, process audio or timestamps, or ship native macOS/Windows
 binaries. The separate [H.264 sparse-preview package](SPARSE-PREVIEW.md)
 requires Linux AVX2 and glibc 2.35 or later. [Release notes](RELEASE-NOTES.md).
+
 
 
 
